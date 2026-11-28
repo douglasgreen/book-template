@@ -1,0 +1,361 @@
+# Working in This Repository
+
+**Purpose.** Development, build, and repository instructions for agents and developers. The writing system itself is in [`docs/`](docs/); this file explains how to run it, check it, and change it without breaking the template.
+
+**Audience.** An AI agent or developer working on the repository. Authors should start with [`README.md`](README.md) and [`docs/writing-process.md`](docs/writing-process.md).
+
+**Rule of thumb.** Book-specific content lives in the repository root, `chapters/`, `data/`, and `images/`. The invariant system lives in `docs/`, `styles/`, `tools/`, `Makefile`, and this file. Do not edit the invariant system to fit one book unless the system itself needs to change.
+
+---
+
+## 1. Document map
+
+| Document | Varies per book? | Read it when | Purpose |
+|---|---|---|---|
+| [`README.md`](README.md) | Yes | Starting or introducing the book | Brief book overview and links. Replace the demonstration when you start a real book. |
+| [`outline.md`](outline.md) | Yes | Planning, seeding, or checking scope | The book plan: argument, structure, chapter and appendix entries, budgets, conventions. |
+| [`status.md`](status.md) | Yes | Resuming work or reporting progress | The current stage, file status, production status, and blockers. Update it frequently. |
+| [`visuals.md`](visuals.md) | Yes | Planning or checking a map, figure, or image | The visual register: IDs, display numbers, owners, claims, sources, rights, captions, alt text, status. |
+| [`metadata.yaml`](metadata.yaml) | Yes | Building or uploading | Title, author, rights, language, cover alt text. |
+| [`docs/writing-process.md`](docs/writing-process.md) | No | Deciding what to do next | The stages from setup to release, with outputs and gates. The index to the rest of the system. |
+| [`docs/book-design.md`](docs/book-design.md) | No | Planning the architecture | Book structure, chapter modules, length, file naming, and Kindle-first design decisions. |
+| [`docs/style.md`](docs/style.md) | No | Drafting or editing | Prose, tense, typography, titles, italics, bold labels, cross-references, and table style. |
+| [`docs/evidence.md`](docs/evidence.md) | No | Researching or checking a claim | Source hierarchy, reading and verification, citation notes, quotations, numbers, and editorial notes. |
+| [`docs/visuals.md`](docs/visuals.md) | No | Producing a visual | Visual decisions, register fields, numbering, file layout, production, captions, alt text, rights, and QA. |
+| [`docs/data.md`](docs/data.md) | No | Building a table | Data records, contracts, ledgers, cells, statuses, source keys, verification, and table assembly. |
+| [`docs/kindle.md`](docs/kindle.md) | No | Designing for Kindle or releasing | KDP rules for format, cover, metadata, navigation, HTML/CSS, images, tables, notes, accessibility, QA, and royalties. |
+| [`docs/history.md`](docs/history.md) | No | Writing a history book | History genre conventions and a model for adding another genre document. |
+| [`AGENTS.md`](AGENTS.md) | No | Working on the build or checker | This file. |
+
+**Start here by task:**
+
+- **New book:** `README.md`, `outline.md`, `docs/writing-process.md`, the genre document.
+- **Drafting:** `docs/book-design.md`, `docs/style.md`, `docs/evidence.md`.
+- **Tables:** `docs/data.md`, `docs/kindle.md` §8.
+- **Visuals:** `docs/visuals.md`, `docs/kindle.md` §7.
+- **Release:** `docs/kindle.md`, `docs/writing-process.md` Stage 9.
+
+---
+
+## 2. Repository map
+
+```text
+.
+├── README.md                 # book-specific overview
+├── AGENTS.md                 # this file: development and build
+├── outline.md                # book-specific plan
+├── status.md                 # book-specific state
+├── visuals.md                # book-specific visual register
+├── metadata.yaml             # book-specific metadata
+├── Makefile                  # build entry points
+├── LICENSE                   # CC0 template license
+├── chapters/
+│   ├── 00-introduction.md
+│   ├── 01-chapter-1.md
+│   ├── ...
+│   └── appendix-a.md ...
+├── data/
+│   ├── README.md
+│   └── appendix-b/ ...
+├── docs/                     # invariant writing system
+├── images/
+│   ├── README.md
+│   ├── cover.md
+│   ├── source/               # editable masters (created when needed)
+│   ├── maps/
+│   ├── figures/
+│   └── photos/
+├── styles/
+│   ├── epub.css
+│   ├── html.css
+│   └── pdf.css
+├── tools/
+│   ├── check_book.py
+│   ├── test_check_book.py
+│   ├── cover.template
+│   ├── dedupe-notes.lua
+│   └── epub-links.lua
+└── build/                    # generated, not committed
+```
+
+The directories `images/source/`, `images/maps/`, `images/figures/`, and `images/photos/` are created when the first asset needs them. They are documented in [`docs/visuals.md`](docs/visuals.md#4-numbering-and-file-layout).
+
+---
+
+## 3. Commands
+
+| Command | What it does |
+|---|---|
+| `make check` | Runs `python3 tools/check_book.py --strict` over the manuscript. |
+| `make test` | Runs the checker's unit tests. |
+| `make epub` | Builds the KDP EPUB 3 without a cover. |
+| `make epub-with-cover` | Builds a wide-distribution EPUB with the cover. Requires `images/cover.jpg`. |
+| `make epubcheck` | Validates the KDP EPUB with EPUBCheck. |
+| `make epubcheck-with-cover` | Validates the with-cover EPUB. |
+| `make cover` | Builds an 80% JPEG derivative from `images/cover.jpg`. Requires ImageMagick 7. |
+| `make pdf` | Builds a US Letter PDF proof. Includes the cover when it exists. |
+| `make html` | Builds a standalone browser proof. Includes the cover when it exists. |
+| `make clean` | Removes `build/`. |
+| `make all` | Builds EPUB, validates it, and builds PDF and HTML. |
+
+The output slug defaults to the repository directory name, slugified. Override it with `make BOOK=my-book epub`. The metadata title is separate; the slug is only the output file name.
+
+All outputs go to `build/`, which is gitignored. Do not commit generated files.
+
+---
+
+## 4. Toolchain
+
+| Tool | Required? | Use |
+|---|---|---|
+| **Python 3.9+** | Yes | Checker, tests, cover-template helper if needed. |
+| **Pandoc 3.x** | Yes | EPUB, HTML, and print HTML. |
+| **GNU Make** | Yes | Build entry points. |
+| **ImageMagick 7 (`magick`)** | For cover | Cover derivative. |
+| **WeasyPrint** | For PDF | Print HTML to PDF. |
+| **EPUBCheck** | Recommended | EPUB package validation. |
+| **Kindle Previewer 4** | Manual | Kindle conversion and visual checks. Windows/macOS, or use KDP Online Previewer. |
+| **`xmllint`, `pngcheck`** | Optional | Visual asset checks. |
+
+Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
+
+---
+
+## 5. The structural checker
+
+`tools/check_book.py` is a Markdown-level checker, not a build. It verifies the things that can be established before rendering.
+
+### What it checks
+
+- **Manifest:** `chapters/00-introduction.md`; at least one chapter named `NN-chapter-N.md`; contiguous chapter numbers; at least one appendix named `appendix-a.md`, `appendix-b.md`, … with contiguous letters.
+- **Outline correspondence:** every manuscript file is linked from `outline.md`, and every `chapters/*.md` link in the outline exists. This is a warning, so `--strict` fails until the outline and files agree.
+- **Status correspondence:** every manuscript file is listed by name in `status.md`. This is a warning, so `--strict` fails until the status record covers the manifest.
+- **Headings:** exactly one level-one heading; no skipped heading levels; numbered `##` sections are sequential from 1; numbered `###` subsections are sequential within their section.
+- **Notes:** one combined namespace; descriptive keys with the correct prefix; missing, duplicate, and unused definitions; numeric keys; `ibid.`; nested references; citation notes without a “Used for:” annotation; content after the definitions; a separate Sources or References heading.
+- **Tables:** header and separator widths; row widths; empty tables; captions; textual references; bold leading cells.
+- **Typography:** straight quotation marks and apostrophes; three periods instead of an ellipsis; non-breaking spaces; hard breaks; tabs; hyphenated number ranges; double hyphens.
+- **Links:** local Markdown links resolve; heading anchors exist.
+- **Word count:** body words, excluding notes and fenced code.
+
+### What it does not check
+
+- Whether evidence supports a claim.
+- Whether a quotation matches its edition.
+- Whether a scene is documented.
+- Whether the visual register matches actual assets.
+- Whether a table fits a typeset page or a Kindle screen.
+- Whether rendered note links and return links work.
+- Whether the book is ready to publish.
+
+Those are Stage 7 and Stage 9 checks in [`docs/writing-process.md`](docs/writing-process.md). A passing checker means the Markdown is structurally sound, not that the book is checked.
+
+### Commands
+
+```bash
+python3 tools/check_book.py                  # full manifest, errors fail
+python3 tools/check_book.py --strict         # warnings also fail
+python3 tools/check_book.py --json           # machine-readable report
+python3 tools/check_book.py --quiet          # only findings and summary
+python3 tools/check_book.py chapters/01-chapter-1.md
+```
+
+Exit status is 0 when the check passes, 1 when it fails, and 2 for invalid usage. `make check` runs the strict full-manifest check.
+
+Report codes such as `note-missing-definition`, `table-ragged`, `outline-missing-entry`, and `status-missing-entry` are stable identifiers and may be cited in review notes. `INFO` findings, such as a table without a caption, are reported but never fail the run.
+
+### Tests
+
+Run the checker's tests with:
+
+```bash
+make test
+# or
+python3 -m unittest discover -s tools -p 'test_*.py'
+```
+
+Add a failing test before changing a check. Keep the checker's report codes stable; they are referenced by the docs and by review notes.
+
+---
+
+## 6. Build pipeline
+
+### Source order
+
+The Makefile reads:
+
+1. `chapters/00-introduction.md`
+2. Chapter files, sorted by numeric prefix (`01-chapter-1.md`, `02-chapter-2.md`, …)
+3. Appendix files, sorted by letter (`appendix-a.md`, `appendix-b.md`, …)
+
+Do not rely on directory listing order. If a file is missing or misnamed, the build will omit it or the checker will fail.
+
+### Pandoc
+
+The common flags are:
+
+```make
+PANDOC_FLAGS := --metadata-file=metadata.yaml --toc --toc-depth=1
+```
+
+The EPUB target adds:
+
+```make
+--split-level=1
+--lua-filter=tools/epub-links.lua
+--lua-filter=tools/dedupe-notes.lua
+--css=styles/epub.css
+```
+
+- `--split-level=1` makes each level-one heading its own spine item.
+- `epub-links.lua` strips parent-relative repository links such as `../README.md` from the EPUB. Those links are for editorial navigation, not the reader.
+- `dedupe-notes.lua` prints each distinct note once and replaces later references with a link to the first note. This reduces repeated note text but has a backlink limitation described in [`docs/kindle.md`](docs/kindle.md#93-the-repeated-note-problem). Test repeated notes in Kindle Previewer before release.
+- `styles/epub.css` deliberately leaves body typography to the reader. Do not add a body font, size, line height, color, background, or justification.
+
+### Cover policy
+
+- `make epub` builds the KDP EPUB **without** a cover. KDP adds the marketing cover uploaded during title setup.
+- `make epub-with-cover` builds a separate wide-distribution EPUB with `--epub-cover-image`. It requires `images/cover.jpg`.
+- `make pdf` and `make html` include a cover page when `images/cover.jpg` exists. The cover HTML is generated from `tools/cover.template` and `metadata.yaml`, so the alt text comes from `cover-image-alt`.
+- `make cover` builds an 80% JPEG derivative in `build/images/cover.jpg` for proofs and the with-cover edition.
+- If no cover exists, the EPUB still builds, and the PDF/HTML proofs build without a cover. Do not add a placeholder cover to the manuscript.
+
+### Styles
+
+| File | Use |
+|---|---|
+| `styles/epub.css` | Reflowable Kindle EPUB. Minimal, reader-controlled body typography. |
+| `styles/html.css` | Browser proof. Expressive, with a masthead, TOC, zebra tables, and highlighted notes. |
+| `styles/pdf.css` | US Letter PDF proof. About 500 words per page at the default settings. |
+
+Keep the EPUB sheet stricter than the proof sheets. A style that looks good in the browser may violate KDP's body-text rules.
+
+### Build outputs
+
+| Output | Path |
+|---|---|
+| KDP EPUB | `build/$(BOOK).epub` |
+| With-cover EPUB | `build/$(BOOK)-with-cover.epub` |
+| PDF | `build/$(BOOK).pdf` |
+| Browser proof | `build/$(BOOK).html` |
+| Print HTML | `build/$(BOOK)-print.html` |
+| Cover derivative | `build/images/cover.jpg` |
+
+`build/` is gitignored. Do not edit a file in `build/` and expect the change to survive; edit the source.
+
+---
+
+## 7. Repository rules
+
+1. **Keep the invariant system generic.** Do not add a book-specific chapter title, author, visual, or dataset to `docs/`, `styles/`, `tools/`, or `Makefile`. Put it in the root, `chapters/`, `data/`, or `images/`.
+2. **One H1 per manuscript file.** The H1 carries the unit number and title.
+3. **Stable file names.** Do not rename or renumber a file to repair a citation. Repair the citation and the planning records.
+4. **Stable note keys.** Use the unit prefix (`intro-`, `ch01-`, `app-a-`) and descriptive names. Do not use numeric keys.
+5. **One combined note list.** No separate `## Sources`, `## References`, or bibliography heading. Further reading is a reader's guide, not an evidence ledger.
+6. **Update coupled records together.** When scope, structure, a visual, or a table changes, update `outline.md`, the affected chapter or appendix, `status.md`, and `visuals.md` or `data/` in the same change.
+7. **Do not claim a check you did not run.** A passing `make check` is not a fact-check. An EPUB build is not a Kindle Previewer pass.
+8. **Do not commit restricted data.** Follow [`docs/data.md`](docs/data.md) and [`docs/visuals.md`](docs/visuals.md#8-rights-and-provenance).
+9. **Keep the template runnable.** `make check`, `make test`, and `make epub` should pass on a clean checkout. If you add a required file or tool, update the docs and the checker.
+10. **Prefer the dedicated tools.** Read and edit repository files with the file tools, not shell redirection, unless a shell command is the right tool for the job.
+
+---
+
+## 8. Adding a chapter
+
+1. Decide the chapter number. Append the new chapter as the next number unless the outline already reserves the slot. Inserting a chapter in the middle renumbers every later chapter and is a coordinated change; avoid it after drafting.
+2. Add the chapter entry to `outline.md` with its file link, title, claim, sections, visuals, data, bridge, and word target.
+3. Create `chapters/NN-chapter-N.md` with one H1 and the architecture headings selected in the outline.
+4. Add a row to `status.md` with status `seeded` and the initial blocker.
+5. Use the note prefix `chNN-`.
+6. Run `make check`. Resolve missing outline entries, heading sequence errors, and note warnings.
+7. Do not rename the appendices; they use letter names and stay in place.
+
+A chapter file that is added to `chapters/` without an outline entry and a status row is an incomplete change.
+
+---
+
+## 9. Adding an appendix
+
+1. Add the appendix entry to `outline.md` with its file link, purpose, contents, data or visual dependencies, and page target.
+2. Create `chapters/appendix-<next-letter>.md` with one H1.
+3. Add a row to `status.md`.
+4. Use the note prefix `app-<letter>-`.
+5. If the appendix contains data tables, create `data/appendix-<letter>/` following [`docs/data.md`](docs/data.md).
+6. If it contains visuals, add register rows to `visuals.md` following [`docs/visuals.md`](docs/visuals.md).
+7. Run `make check`. The checker requires contiguous appendix letters starting at `a`.
+
+Appendices are lettered, not numbered. Adding an appendix does not renumber the chapters or the other appendices.
+
+---
+
+## 10. Adding a genre document
+
+1. Copy `docs/history.md` to `docs/<genre>.md`.
+2. Replace the history-specific modules, evidence rules, narrative conventions, and pitfalls. Keep the links to `book-design.md`, `evidence.md`, and `visuals.md`.
+3. Add the new document to the document map in this file and to the documentation table in `README.md`.
+4. Name the genre document in `outline.md`.
+5. Do not edit `docs/history.md` to serve a different genre.
+
+The genre document should answer: which modules are required, what counts as evidence, what voice and tense are conventional, what the characteristic failures are, and what a finished unit looks like.
+
+---
+
+## 11. Adding a visual or a table
+
+### Visual
+
+1. Apply the six-question test in [`docs/visuals.md`](docs/visuals.md#2-does-the-visual-earn-its-place).
+2. Add a register row to `visuals.md`.
+3. Put the editable master in `images/source/` and the publication asset in `images/maps/`, `images/figures/`, or `images/photos/`.
+4. Add the caption, source line, credit, and alt text to the manuscript as HTML.
+5. Test at 3.5 inches and in grayscale.
+6. Run `make check` and build the EPUB/PDF to verify the image path.
+
+### Table
+
+1. Write the table's claim and contract in `data/<owner>/contract.md`.
+2. Create the ledger and cell files following [`docs/data.md`](docs/data.md).
+3. Verify every cell and record the checks.
+4. Draft the Markdown table from the verified data, with a caption, source line, and textual reference.
+5. Test at the Kindle font size and split it if it fails.
+6. Update `outline.md` and `status.md`.
+
+---
+
+## 12. Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `make check` reports `file-missing` | The Introduction, a chapter, or an appendix is not seeded. | Create the missing file or remove it from the outline. |
+| `outline-missing-entry` | A manuscript file is not linked from `outline.md`. | Add the file link to the outline. |
+| `status-missing-entry` | A manuscript file is not listed in `status.md`. | Add a status row for the file. |
+| `note-used-for` | A citation note has a URL but no `Used for:` annotation. | Add a concise “Used for:” description. |
+| `separate-sources` | A `## Sources` or `## References` heading exists. | Move the details into the combined note list and remove the heading. |
+| `note-numeric-key` | A note key is numeric. | Rename it to a descriptive key with the unit prefix. |
+| `note-duplicate-definition` | The same key is defined twice. | Keep one definition; use a distinct key for a different passage or qualification. |
+| `straight-double-quote` / `straight-apostrophe` | Typographic quotes were not converted. | Use curly quotation marks and apostrophes. |
+| `hyphen-range` | A number range uses a hyphen. | Use an en dash: 1861–65. |
+| `table-reference` | A captioned table is never cited in the text. | Cite it by number before or after the table. |
+| `table-leading-cell` | A body row's first cell is not bold. | Bold the leading cell. |
+| `make epub-with-cover` fails | `images/cover.jpg` is missing. | Add the cover master or use `make epub`. |
+| `make pdf` or `make html` has no cover | No `images/cover.jpg`. | Add the cover; the proof builders then include it. |
+| Pandoc cannot find an image | The path is wrong relative to the chapter file. | Use `../images/...` from `chapters/`. Verify in EPUB and PDF. |
+| EPUBCheck reports a missing resource | A local link points outside the EPUB package. | Use the EPUB links filter for repository links; keep reader-facing links internal. |
+| Kindle Previewer is unavailable | It runs on Windows/macOS. | Use KDP Online Previewer or a supported machine. |
+| WeasyPrint fails on fonts | A font is missing. | Install the font or change the PDF stylesheet to an available family. |
+| WeasyPrint warns about `gap` and `overflow-x` | Pandoc's default HTML template includes a small CSS block for multi-column layouts that WeasyPrint does not support. | No action; the rules are ignored and do not affect the PDF. |
+| Output file has the wrong name | The directory name is not the desired slug. | Run `make BOOK=my-book epub`. |
+
+---
+
+## 13. What not to do
+
+- Do not edit `build/` outputs; edit the source and rebuild.
+- Do not add a second outline, status table, or visual register. Keep one authoritative file of each kind.
+- Do not use `README.md` as the plan; the plan is `outline.md`.
+- Do not put book-specific content in `docs/`. Use a genre document or a root book-specific file.
+- Do not add a cover to the KDP EPUB; KDP adds the marketing cover.
+- Do not use fixed body typography in `styles/epub.css`.
+- Do not use an image of a table. Use HTML.
+- Do not claim that EPUBCheck proves the Kindle conversion will pass.
+- Do not delete a citation or a scholarly caveat to make the book look finished.
+- Do not commit secrets, restricted datasets, or third-party assets without a recorded rights basis.

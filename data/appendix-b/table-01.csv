@@ -1,0 +1,16 @@
+table_id,panel,row_id,row_label,column_id,column_label,value,display_value,unit,observation_year,universe,source_key,locator,transformation,status,note
+app-b-table-01,—,t01-01,Introduction,file_pattern,File pattern,00-introduction.md,00-introduction.md,pattern,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Stable path.
+app-b-table-01,—,t01-01,Introduction,note_prefix,Note prefix,intro-,intro-,prefix,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Descriptive keys follow the prefix.
+app-b-table-01,—,t01-01,Introduction,example,Example,[^intro-scope],[^intro-scope],example,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-02,Chapter,file_pattern,File pattern,NN-chapter-N.md,NN-chapter-N.md,pattern,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,N is the chapter number.
+app-b-table-01,—,t01-02,Chapter,note_prefix,Note prefix,chNN-,chNN-,prefix,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Use the two-digit chapter number in the key.
+app-b-table-01,—,t01-02,Chapter,example,Example,[^ch01-pandoc],[^ch01-pandoc],example,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-03,Appendix A,file_pattern,File pattern,appendix-a.md,appendix-a.md,pattern,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
+app-b-table-01,—,t01-03,Appendix A,note_prefix,Note prefix,app-a-,app-a-,prefix,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
+app-b-table-01,—,t01-03,Appendix A,example,Example,[^app-a-brief],[^app-a-brief],example,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-04,Appendix B,file_pattern,File pattern,appendix-b.md,appendix-b.md,pattern,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
+app-b-table-01,—,t01-04,Appendix B,note_prefix,Note prefix,app-b-,app-b-,prefix,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
+app-b-table-01,—,t01-04,Appendix B,example,Example,[^app-b-conventions],[^app-b-conventions],example,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-05,Appendix C,file_pattern,File pattern,appendix-c.md,appendix-c.md,pattern,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
+app-b-table-01,—,t01-05,Appendix C,note_prefix,Note prefix,app-c-,app-c-,prefix,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
+app-b-table-01,—,t01-05,Appendix C,example,Example,[^app-c-glossary],[^app-c-glossary],example,current,manuscript file,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.

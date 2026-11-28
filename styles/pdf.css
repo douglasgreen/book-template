@@ -1,0 +1,197 @@
+/*
+ * PDF proofreading stylesheet for Pandoc HTML.
+ *
+ * Intended use, from the repository root:
+ *   make pdf
+ *
+ * The Makefile builds the print HTML with this sheet already linked and
+ * then renders it with WeasyPrint. The cover is the first page when a cover
+ * image exists; the Pandoc title block is hidden in print because the cover
+ * carries the title, subtitle, and author.
+ *
+ * This sheet results in about 500 words per page at the default settings.
+ */
+
+/* === Page Setup (US Letter) === */
+@page {
+  size: letter;                 /* 8.5in x 11in (overrides WeasyPrint's A4 default) */
+  margin: 0.95in 1.1in;         /* Top/Bottom 0.95in, Left/Right 1.1in */
+
+  @bottom-center {
+    content: counter(page);
+    font-family: "Georgia", "Liberation Serif", "Times New Roman", serif;
+    font-size: 9.5pt;
+    color: #444;
+  }
+}
+
+/* The cover is a full-bleed page with no running footer. */
+@page cover {
+  size: letter;
+  margin: 0;
+
+  @bottom-center {
+    content: none;
+  }
+}
+
+/* Hide page number on the first page (cover / title page) */
+@page :first {
+  @bottom-center {
+    content: none;
+  }
+}
+
+/* === Cover === */
+.cover {
+  page: cover;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  break-after: page;
+}
+
+.cover img {
+  display: block;
+  width: auto;
+  height: 11in;
+  max-width: 8.5in;
+  margin: 0 auto;
+}
+
+/* === Base Typography === */
+html {
+  font-family: "Georgia", "Liberation Serif", "Times New Roman", serif;
+  font-size: 10.5pt;            /* Standard book body size (10.5pt–11pt) */
+  line-height: 1.4;             /* Comfortable reading density */
+  color: #111;
+  hyphens: auto;                /* Works with -M lang=en */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* The title block and contents are front matter. Start the manuscript on a
+   fresh page after them; each chapter already starts on a new page below. */
+#title-block-header {
+  break-after: page;
+}
+
+nav#TOC {
+  break-after: page;
+}
+
+/* === Paragraphs === */
+p {
+  margin: 0 0 0.55em 0;         /* Slight gap between paragraphs */
+  text-align: justify;
+  orphans: 3;                   /* Avoid stray single/double lines at page breaks */
+  widows: 3;
+}
+
+/* === Headings === */
+h1, h2, h3, h4 {
+  font-family: "Helvetica Neue", "Liberation Sans", "Arial", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+  page-break-after: avoid;      /* Never leave a heading stranded at page bottom */
+  hyphens: none;
+}
+
+h1 {
+  font-size: 20pt;
+  margin: 0 0 0.8em 0;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #ccc;
+  page-break-before: always;    /* Start each chapter on a new page */
+}
+
+h1:first-of-type {
+  page-break-before: avoid;     /* Don't insert a blank page at the very start */
+}
+
+h2 {
+  font-size: 14pt;
+  margin: 1.4em 0 0.5em 0;
+}
+
+h3 {
+  font-size: 11.5pt;
+  margin: 1.1em 0 0.4em 0;
+}
+
+/* === Book Elements (Quotes, Figures, Tables) === */
+blockquote {
+  /* Great for primary-source excerpts */
+  margin: 0.9em 1.5em;
+  padding-left: 0.9em;
+  border-left: 2.5px solid #999;
+  font-size: 9.8pt;
+  line-height: 1.35;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+
+figure {
+  margin: 1.2em 0;
+  page-break-inside: avoid;
+}
+
+figcaption {
+  font-size: 9pt;
+  font-style: italic;
+  color: #444;
+  text-align: center;
+  margin-top: 0.4em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+
+/* === Appendix reference tables === */
+/* Compact setting for wide multi-panel tables; see data/app-b/contract.md. */
+.appendix-table table {
+  font-size: 8pt;
+  line-height: 1.2;
+  page-break-inside: auto;
+}
+
+.appendix-table th,
+.appendix-table td {
+  padding: 0.18em 0.28em;
+}
+
+.appendix-table th {
+  font-size: 7.4pt;
+}
+
+.appendix-table thead {
+  display: table-header-group;
+}
+
+.appendix-table tr {
+  page-break-inside: avoid;
+}
+
+.appendix-table.keep-together table {
+  break-inside: avoid;
+}

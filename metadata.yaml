@@ -1,0 +1,13 @@
+---
+title: "The Template Book"
+subtitle: "A Demonstration of the Non-Fiction Book System"
+author: "Author Name"
+rights: "Dedicated to the Public Domain under CC0 1.0 Universal (2026)"
+language: "en-US"
+lang: "en-US"
+genre: "general non-fiction"
+cover-image-alt: "Front cover of The Template Book by Author Name."
+# The KDP EPUB omits the cover by design; KDP adds the marketing cover
+# uploaded during title setup. The epub-with-cover target sets the cover
+# image on the command line for wide-distribution editions.
+---
