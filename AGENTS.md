@@ -24,7 +24,7 @@
 | [`docs/visuals.md`](docs/visuals.md) | No | Producing a visual | Visual decisions, register fields, numbering, file layout, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | No | Building a table | Data records, contracts, ledgers, cells, statuses, source keys, verification, and table assembly. |
 | [`docs/kindle.md`](docs/kindle.md) | No | Designing for Kindle or releasing | KDP rules for format, cover, metadata, navigation, HTML/CSS, images, tables, notes, accessibility, QA, and royalties. |
-| [`docs/history.md`](docs/history.md) | No | Writing a history book | History genre conventions and a model for adding another genre document. |
+| [`docs/genres/history.md`](docs/genres/history.md) | No | Writing a history book | History genre conventions and a model for adding another genre document. |
 | [`AGENTS.md`](AGENTS.md) | No | Working on the build or checker | This file. |
 
 **Start here by task:**
@@ -289,11 +289,11 @@ Appendices are lettered, not numbered. Adding an appendix does not renumber the 
 
 ## 10. Adding a genre document
 
-1. Copy `docs/history.md` to `docs/<genre>.md`.
+1. Copy `docs/genres/history.md` to `docs/genres/<genre>.md`.
 2. Replace the history-specific modules, evidence rules, narrative conventions, and pitfalls. Keep the links to `book-design.md`, `evidence.md`, and `visuals.md`.
 3. Add the new document to the document map in this file and to the documentation table in `README.md`.
 4. Name the genre document in `outline.md`.
-5. Do not edit `docs/history.md` to serve a different genre.
+5. Do not edit `docs/genres/history.md` to serve a different genre.
 
 The genre document should answer: which modules are required, what counts as evidence, what voice and tense are conventional, what the characteristic failures are, and what a finished unit looks like.
 

@@ -13,7 +13,7 @@ This repository is a working template. The book-specific files currently contain
 - **Manuscript:** [`chapters/`](chapters/) — the Introduction, chapters, and appendices.
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and the publication images.
-- **Genre conventions:** [`docs/history.md`](docs/history.md) is the worked example. Add `docs/<genre>.md` for another genre.
+- **Genre conventions:** [`docs/genres/history.md`](docs/genres/history.md) is the worked example. Add `docs/genres/<genre>.md` for another genre.
 
 ## Using the template
 
@@ -55,7 +55,7 @@ The build writes to `build/`, which is not committed. The KDP EPUB deliberately 
 | [`docs/visuals.md`](docs/visuals.md) | Visual decisions, register, numbering, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | Data records, ledgers, cells, verification, and table assembly. |
 | [`docs/kindle.md`](docs/kindle.md) | KDP and Kindle requirements, from format and cover to notes, tables, accessibility, and release. |
-| [`docs/history.md`](docs/history.md) | History genre conventions and a model for other genre documents. |
+| [`docs/genres/history.md`](docs/genres/history.md) | History genre conventions and a model for other genre documents. |
 
 ## License
 

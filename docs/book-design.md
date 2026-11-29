@@ -6,7 +6,7 @@
 
 **Use this when.** Planning the book, seeding chapter files, deciding whether a chapter needs a scene, a debate, a table, or a visual, or checking that the manuscript has the right shape.
 
-**Related documents.** [Writing process](writing-process.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [History conventions](history.md)
+**Related documents.** [Writing process](writing-process.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [History conventions](genres/history.md)
 
 **Contents.** [Principles](#1-design-principles) · [Structure](#2-book-structure) · [Chapter modules](#3-chapter-architecture) · [Introduction](#4-the-introduction) · [Appendices](#5-appendices) · [Parts](#6-parts) · [Length and budget](#7-length-and-budget) · [Files and naming](#8-files-and-naming) · [Kindle-first constraints](#9-kindle-first-constraints-by-design) · [Genre conventions](#10-genre-conventions) · [Checklist](#11-design-checklist)
 
@@ -270,8 +270,8 @@ These decisions belong in the outline and the chapter architecture. They are not
 
 The generic modules above are a menu. A genre document selects the required modules and adds conventions for evidence, voice, and visuals.
 
-- **History:** [`docs/history.md`](history.md) is the worked example. It requires epigraphs, a documented opening scene, a debate section, legacies, study questions, and further reading.
-- **Other genres:** copy `docs/history.md` to `docs/<genre>.md`, replace the history-specific sections, and link the new document from `AGENTS.md` and `outline.md`. Do not edit `docs/history.md` to serve a different genre.
+- **History:** [`docs/genres/history.md`](genres/history.md) is the worked example. It requires epigraphs, a documented opening scene, a debate section, legacies, study questions, and further reading.
+- **Other genres:** copy `docs/genres/history.md` to `docs/genres/<genre>.md`, replace the history-specific sections, and link the new document from `AGENTS.md` and `outline.md`. Do not edit `docs/genres/history.md` to serve a different genre.
 - **Mixed books:** choose the dominant genre for the chapter architecture and record the exceptions in `outline.md`. A business history may use history's scene-and-debate modules and a how-to book's checklists.
 
 The outline must name the genre document and the modules it requires. A chapter file that omits a required module is incomplete, even if the prose reads well.

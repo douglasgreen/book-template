@@ -6,7 +6,7 @@
 
 **Use this when.** Drafting, revising, copyediting, or checking a unit. Genre-specific conventions are in the genre document; this file covers the conventions that apply to every book in the template.
 
-**Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [Kindle requirements](kindle.md) · [History conventions](history.md)
+**Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [Kindle requirements](kindle.md) · [History conventions](genres/history.md)
 
 **Contents.** [Principles](#1-principles) · [Prose](#2-prose-and-reasoning) · [Tense](#3-tense-and-voice) · [Openings and closings](#4-openings-transitions-and-closings) · [Terms and names](#5-terms-and-names) · [Numbers and dates](#6-numbers-dates-and-units) · [Typography](#7-typography) · [Titles and emphasis](#8-titles-italics-and-bold) · [Cross-references](#9-cross-references) · [Inclusive language](#10-inclusive-and-precise-language) · [Checklist](#11-style-checklist)
 

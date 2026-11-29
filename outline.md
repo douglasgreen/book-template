@@ -39,7 +39,7 @@ Authors, editors, and writing agents who want a reusable system for a Kindle-fir
 
 ### 1.6 Genre
 
-General non-fiction demonstration. This sample uses the full generic module set to exercise the architecture. For a history book, use [`docs/history.md`](docs/history.md), which requires the history modules and adds history-specific evidence and narrative rules. A real book records its genre document here.
+General non-fiction demonstration. This sample uses the full generic module set to exercise the architecture. For a history book, use [`docs/genres/history.md`](docs/genres/history.md), which requires the history modules and adds history-specific evidence and narrative rules. A real book records its genre document here.
 
 ---
 
@@ -281,7 +281,7 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 
 ### 9.3 Genre document
 
-For a history book, use [`docs/history.md`](docs/history.md). For another genre, copy that document to `docs/<genre>.md`, replace the genre-specific sections, and name it here. Do not edit `docs/history.md` to serve a different genre.
+For a history book, use [`docs/genres/history.md`](docs/genres/history.md). For another genre, copy that document to `docs/genres/<genre>.md`, replace the genre-specific sections, and name it here. Do not edit `docs/genres/history.md` to serve a different genre.
 
 ---
 
