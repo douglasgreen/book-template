@@ -13,7 +13,7 @@ This repository is a working template. The book-specific files currently contain
 - **Manuscript:** [`chapters/`](chapters/) — the Introduction, chapters, and appendices.
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and the publication images.
-- **Genre conventions:** [`docs/genres/`](docs/genres/README.md) indexes the genre documents: history, philosophy, religion, language, science, mathematics, technology, computing, politics, and economics. Add `docs/genres/<genre>.md` for another genre.
+- **Genre conventions:** [`docs/genres/`](docs/genres/README.md) indexes the genre documents: history, philosophy, religion, language, science, mathematics, technology, computing, politics, economics, law, psychology, medicine, art, music, architecture, and literature. Add `docs/genres/<genre>.md` for another genre.
 
 ## Using the template
 
@@ -55,7 +55,7 @@ The build writes to `build/`, which is not committed. The KDP EPUB deliberately 
 | [`docs/visuals.md`](docs/visuals.md) | Visual decisions, register, numbering, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | Data records, ledgers, cells, verification, and table assembly. |
 | [`docs/kindle.md`](docs/kindle.md) | KDP and Kindle requirements, from format and cover to notes, tables, accessibility, and release. |
-| [`docs/genres/`](docs/genres/README.md) | Genre conventions for history, philosophy, religion, language, science, mathematics, technology, computing, politics, and economics. |
+| [`docs/genres/`](docs/genres/README.md) | Genre conventions for history, philosophy, religion, language, science, mathematics, technology, computing, politics, economics, law, psychology, medicine, art, music, architecture, and literature. |
 
 ## License
 

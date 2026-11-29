@@ -40,6 +40,13 @@ The default architecture is in [book design §3](../book-design.md#3-chapter-arc
 | **Computing** | [computing.md](computing.md) | How computation, software, or a system works | Feature box, debate, implications, exercises, further reading |
 | **Politics** | [politics.md](politics.md) | How power, institutions, and policy work | Epigraphs, feature box, debate, implications, study questions, further reading |
 | **Economics** | [economics.md](economics.md) | How resources, incentives, and markets produce outcomes | Epigraphs, feature box, debate, implications, study questions, further reading |
+| **Law** | [law.md](law.md) | What legal rules are, how they apply, and what they should be | Epigraphs, feature box, debate, implications, study questions, further reading |
+| **Psychology** | [psychology.md](psychology.md) | How mind and behavior work, and how we know | Feature box, visuals where data carry the argument, debate, implications, study questions, further reading |
+| **Medicine** | [medicine.md](medicine.md) | What health, disease, and care are, and what the evidence supports | Feature box, visuals where data carry the argument, debate, implications, study questions, further reading |
+| **Art** | [art.md](art.md) | What a work is, how it was made and seen, and what it means | Feature box, visuals where the argument depends on the work, debate, implications, study questions, further reading |
+| **Music** | [music.md](music.md) | How music is made, heard, and understood | Feature box, visuals, tables, or audio examples where the argument depends on sound, debate, implications, study questions, further reading |
+| **Architecture** | [architecture.md](architecture.md) | How a building or place is designed, built, used, and changed | Feature box, visuals where the argument is spatial, debate, implications, study questions, further reading |
+| **Literature** | [literature.md](literature.md) | What a literary work is, how it works, and what it means | Feature box, debate, implications, study questions, further reading |
 
 The required modules listed here are a summary. The genre document's module table is authoritative: it also states the genre-specific rule for each module, including the opening, the feature box, and the debate.
 
@@ -56,6 +63,18 @@ The required modules listed here are a summary. The genre document's module tabl
 - **Politics and economics.** Use politics when the question is about power and institutions; use economics when the question is about resource allocation and incentives. Policy evaluation often needs both, with one owning the chapter's claim.
 - **Religion and history.** Use religion for the tradition's own categories and internal debates; use history for chronology and source criticism. Do not let either discipline answer the other's question by itself.
 - **Language and philosophy.** Use language for the empirical analysis of a variety; use philosophy for questions about meaning, reference, and the normativity of language. Cite the linguistic data under the language conventions.
+- **Law and history.** Use law for authority, doctrine, and the holding–dictum distinction; use history for chronology and source criticism. A legal history chapter needs both.
+- **Law and politics.** Use law for doctrine and authority; use politics for power, institutions, and implementation. Public-law chapters should say which owns the claim.
+- **Law and philosophy.** Use law for what the authority decides; use philosophy for the justification of the rule. Do not infer the law from a theory of justice.
+- **Psychology and science.** Use psychology for claims about mind and behavior; use science for the underlying biology, neuroscience, or measurement. Keep the level of explanation explicit.
+- **Psychology and philosophy.** Use philosophy for conceptual and normative questions about mind; use psychology for empirical claims. Do not let a philosophical conclusion carry an uncited empirical premise.
+- **Psychology and law.** Use law for the rule and procedure; use psychology for the behavioral evidence. State the legal question and the psychological evidence separately.
+- **Psychology and economics.** Use economics for models of choice and incentives; use psychology for the measures and the behavioral evidence. State which discipline owns the claim.
+- **Medicine and science or history.** Use medicine for clinical questions, evidence, and health systems; use science for the underlying biology, or history for disease and practice over time. State which owns the claim.
+- **Art and history or philosophy.** Use art for the work, medium, and provenance; use history for context and reception, or philosophy for aesthetics and interpretation. Do not let context replace visual analysis.
+- **Music and history or technology.** Use music for the work, performance, and notation; use history for context and reception, or technology for recording and instruments. Do not treat a recording as the work.
+- **Architecture and technology or art.** Use architecture for the building, site, and use; use technology for structures and systems, or art for representation and style. The drawing is not the building.
+- **Literature and history or philosophy.** Use literature for form, text, and interpretation; use history for context and reception, or philosophy for theory and value. Do not let context or theory replace close reading.
 
 For a mixed book, state the dominant genre in `outline.md`, name the chapters that use the other genre, and list the modules that change. The Introduction should explain the method and why the book crosses genres.
 

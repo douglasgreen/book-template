@@ -24,7 +24,7 @@
 | [`docs/visuals.md`](docs/visuals.md) | No | Producing a visual | Visual decisions, register fields, numbering, file layout, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | No | Building a table | Data records, contracts, ledgers, cells, statuses, source keys, verification, and table assembly. |
 | [`docs/kindle.md`](docs/kindle.md) | No | Designing for Kindle or releasing | KDP rules for format, cover, metadata, navigation, HTML/CSS, images, tables, notes, accessibility, QA, and royalties. |
-| [`docs/genres/`](docs/genres/README.md) | No | Choosing a genre document | Index of genre conventions: history, philosophy, religion, language, science, mathematics, technology, computing, politics, and economics. |
+| [`docs/genres/`](docs/genres/README.md) | No | Choosing a genre document | Index of genre conventions: history, philosophy, religion, language, science, mathematics, technology, computing, politics, economics, law, psychology, medicine, art, music, architecture, and literature. |
 | [`docs/genres/history.md`](docs/genres/history.md) | No | Writing a history book | History genre conventions and the worked model for the other genre documents. |
 | [`AGENTS.md`](AGENTS.md) | No | Working on the build or checker | This file. |
 
