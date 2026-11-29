@@ -157,6 +157,14 @@ Avoid the passive when it hides the actor. Use it when the actor is unknown, irr
 
 Raw HTML attribute delimiters are not prose quotation marks; the structural checker ignores quotes inside tags. Attribute text, including alt text, still follows house style and is checked by hand or by the visual register review.
 
+### Code, recipes, and checklists
+
+- **Code** goes in a fenced block with a language tag. Keep lines short enough to wrap without changing meaning. Do not use tabs for indentation; use spaces. Do not rely on color to mark syntax. Test every runnable listing in the stated environment. See [computing conventions](genres/computing.md#5-terms-versions-and-listings).
+- **Commands and filenames** in prose use inline code. Do not use inline code for emphasis, and do not use italics for a literal command.
+- **Recipes** use one ingredient list, one ordered step list, and explicit yield, time, equipment, temperature, and allergen information. Do not put steps in a table. See [cooking conventions](genres/cooking.md#5-recipes-and-equipment).
+- **Checklists** are lists, not tables. Start each item with a verb, give it one action, and make it testable. A checklist that the reader cannot tell is done is a paragraph with bullets.
+- **No horizontal scrolling.** Code, recipes, and checklists must reflow at the reader's type size. The EPUB stylesheet uses `white-space: pre-wrap` and breaks long tokens; do not override it with `white-space: nowrap` or a fixed width.
+
 - Use American English unless the book's subject or publisher requires another variety. The default is -ize/-ization, behavior, defense, center, program, labor, analyze, judgment.
 - American spelling is a manual check. The structural checker flags a fixed set of typography errors, but it does not enforce -ize, -or, -ense, -er, or other spelling variants; a copy edit or a dedicated style tool must do that.
 - Use the serial comma when it prevents ambiguity. The book may choose a consistent serial-comma policy; record it in `outline.md` if it differs from the publisher's default.
@@ -203,7 +211,7 @@ Acts, treaties, amendments, official documents, and program names are capitalize
 - A missing or provisional target is an unresolved dependency, not a checked reference.
 - Connect each chapter to its predecessor and successor. Use the Introduction before Chapter 1 and no fictitious successor after the final chapter.
 - Keep bridges, openings, and any chronology appendix aligned.
-- In the EPUB, internal cross-references should link to the target where the build supports it. In print, the textual reference is the fallback.
+- In the EPUB, internal cross-references should link to the target where the build supports it. In print, the textual reference is the fallback. An automatic filter needs explicit anchors and a tested map of chapter files; do not link a number to a guess.
 
 ### Tables in prose
 
@@ -239,6 +247,7 @@ Acts, treaties, amendments, official documents, and program names are capitalize
 - [ ] Names, terms, and spellings are consistent with `outline.md`.
 - [ ] Quotation marks, apostrophes, dashes, ellipses, and spaces follow [§7](#7-typography).
 - [ ] Titles, italics, quotation marks, and bold labels follow [§8](#8-titles-italics-and-bold).
+- [ ] Code, recipes, and checklists reflow; code is tested, recipes state yield and safety, and checklist items are testable actions.
 - [ ] Cross-references use the house form and point to real targets.
 - [ ] Tables have a caption, source line, bold leading cells, and a textual reference.
 - [ ] Numbers, dates, units, and money state their source, year, and denominator where needed.

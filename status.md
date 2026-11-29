@@ -5,7 +5,6 @@
 **Last updated:** November 29, 2026
 
 **Next action:** Replace the demonstration outline and chapters with the real book, or use the sample to test the build and then reset the status.
-
 **Authority.** This file is the current state. [`outline.md`](outline.md) is the plan. [`visuals.md`](visuals.md) is the visual register. The status vocabulary and stage gates are in [`docs/writing-process.md`](docs/writing-process.md#13-status-vocabulary).
 
 ---
@@ -82,6 +81,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 
 | Date | Change | Stage affected |
 |---|---|---|
+| November 29, 2026 | Added 12 trade and practical genre documents; a budget checker (`make budget`); optional preface support; code, recipe, and checklist Kindle CSS; index, answer-key, consent, and legal-risk workflows; and text-page definitions. | 0–2, 5–9 |
 | November 29, 2026 | Review fixes: HTML-aware typography checks, heading parent checks, image/register checks, dedupe opt-in, table accessibility filter, EPUB accessibility metadata, data parity checker, and record reconciliation. | 0–2, 5–9 |
 | November 28, 2026 | Template created: documentation system, generic checker, build, demonstration manuscript, data and image scaffolds. | 0–2 |
 

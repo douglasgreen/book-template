@@ -10,10 +10,10 @@ This repository is a working template. The book-specific files currently contain
 - **Book plan:** [`outline.md`](outline.md) — the argument, structure, chapter entries, appendices, budgets, and conventions.
 - **Current state:** [`status.md`](status.md) — stage, file status, production status, blockers.
 - **Visual register:** [`visuals.md`](visuals.md) — maps, figures, images, captions, alt text, rights.
-- **Manuscript:** [`chapters/`](chapters/) — the Introduction, chapters, and appendices.
+- **Manuscript:** [`chapters/`](chapters/) — the optional preface, the Introduction, chapters, and appendices.
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and the publication images.
-- **Genre conventions:** [`docs/genres/`](docs/genres/README.md) indexes the genre documents: history, philosophy, religion, language, science, mathematics, technology, computing, politics, economics, law, psychology, medicine, art, music, architecture, and literature. Add `docs/genres/<genre>.md` for another genre.
+- **Genre conventions:** [`docs/genres/`](docs/genres/README.md) indexes the 29 genre documents: 17 academic and humanities genres plus 12 trade and practical genres (biography, business, self-help, personal finance, sociology, nature, education, journalism, health, travel, cooking, and spirituality). Add `docs/genres/<genre>.md` for another genre.
 
 ## Using the template
 
@@ -34,6 +34,7 @@ Requirements: Python 3, Pandoc, GNU Make, and (for the cover and PDF proof) Imag
 ```bash
 make check       # structural checker, strict
 make check-data  # data records and printed-table parity, strict
+make budget      # body words vs. the outline budget, with text pages
 make test        # tool unit tests
 make epub        # KDP EPUB 3, without a cover
 make epubcheck   # validate the KDP EPUB
@@ -52,12 +53,12 @@ The build writes to `build/`, which is not committed. The KDP EPUB deliberately 
 | [`AGENTS.md`](AGENTS.md) | Development, build, check, and repository instructions. |
 | [`docs/writing-process.md`](docs/writing-process.md) | The stages from setup to release, with outputs and gates. |
 | [`docs/book-design.md`](docs/book-design.md) | The book's structure, chapter modules, length, file naming, and Kindle-first design. |
-| [`docs/style.md`](docs/style.md) | Prose, typography, titles, cross-references, and table style. |
-| [`docs/evidence.md`](docs/evidence.md) | Source standards, reading and verification, citation notes, quotations, and numbers. |
+| [`docs/style.md`](docs/style.md) | Prose, typography, titles, cross-references, table style, and code/recipe/checklist conventions. |
+| [`docs/evidence.md`](docs/evidence.md) | Source standards, reading and verification, citation notes, quotations, numbers, and ethics, consent, and legal risk. |
 | [`docs/visuals.md`](docs/visuals.md) | Visual decisions, register, numbering, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | Data records, ledgers, cells, verification, and table assembly. |
-| [`docs/kindle.md`](docs/kindle.md) | KDP and Kindle requirements, from format and cover to notes, tables, accessibility, and release. |
-| [`docs/genres/`](docs/genres/README.md) | Genre conventions for history, philosophy, religion, language, science, mathematics, technology, computing, politics, economics, law, psychology, medicine, art, music, architecture, and literature. |
+| [`docs/kindle.md`](docs/kindle.md) | KDP and Kindle requirements, from format and cover to index policy, code and recipes, notes, tables, accessibility, and release. |
+| [`docs/genres/`](docs/genres/README.md) | Genre conventions for 29 academic, humanities, trade, and practical genres, with required modules, evidence rules, and checklists. |
 
 ## License
 

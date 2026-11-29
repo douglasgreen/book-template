@@ -154,9 +154,20 @@ If the TOC includes a list of maps or illustrations, each entry should link to t
 ### 4.2 Design response
 
 - A flat TOC with one entry per manuscript unit is valid and usable.
-- A two-level Part/Chapter TOC is better for a long book, but only if the manuscript has explicit part anchors or divider pages. Do not simply raise `--toc-depth`; that can add hundreds of section entries.
+- An optional preface (`chapters/00-preface.md`) is a level-one entry at the front of the TOC and does not renumber the chapters.
+- A two-level Part/Chapter TOC is better for a long book, but only if the manuscript has explicit part anchors or divider pages. Do not simply raise `--toc-depth`; that can add hundreds of section entries. The default `--toc-depth=1` is correct for a flat TOC and for outline-level parts.
 - Test every TOC link in Kindle Previewer. A TOC that resolves in the browser may fail in the converted book.
 - Do not put page numbers in the TOC or the body. Inline page numbers are a critical KDP quality issue.
+
+### 4.3 Index
+
+A back-of-book index with page numbers is not a Kindle artifact. Reflowable text has no fixed pages, and the reader cannot use a printed page number. The book has three choices:
+
+1. **No index.** Rely on search, the linked TOC, and X-Ray. This is the default for narrative non-fiction.
+2. **HTML index.** A curated back-matter page of entries linked to headings or anchors. Use it for reference works, textbooks, and guides. It is normally an appendix, so it is in the manuscript manifest, linked from the TOC, and tested like any other internal link.
+3. **Print index.** Build it from print page proofs for a separate print edition. Do not insert page numbers into the EPUB.
+
+Record the choice in `outline.md`. Do not generate an index mechanically from every word; a concordance is not an index. Do not promise an index in the description or the front matter unless it exists.
 
 ---
 
@@ -279,6 +290,15 @@ figcaption {
 - Embedded fonts: avoid unless the publisher holds the license and follows KDP's embedded-font rules.
 
 KDP normalizes some body styles at upload, but relying on that normalization is not a substitute for clean CSS. The remaining checks are visual: table and note text at font size 3, long URLs in the notes, and border colors in dark mode.
+
+### 6.5 Code, recipes, and checklists
+
+- **Code blocks** must wrap, not scroll. A Kindle reader cannot pan horizontally, and a fixed-width block that overflows the screen is a cut-off issue. Use `white-space: pre-wrap` and `overflow-wrap: break-word`; never `white-space: nowrap` or a fixed pixel width. The EPUB sheet sets a monospace family for `pre` and `code` only; body typography remains reader-controlled.
+- **Keep code lines short.** A line that wraps is harder to read than two short lines. Break at a natural point and indent the continuation. Do not put two commands on one line to save space.
+- **Recipe blocks** are headings, an ingredient list, and a numbered method. Yield, time, equipment, oven temperature, internal temperature, and allergens belong in text, not in a table. A recipe table is hard to follow on a small screen and easy to cut off.
+- **Checklists** are ordinary lists. One action per item, verb first, no nested tables. A checklist that requires horizontal panning has failed.
+- **Screenshots of code or recipes** are not substitutes for text. They cannot reflow, cannot be searched, and cannot be read by assistive technology. Use text.
+- **Test at font size 3.** Check that the longest line, the longest ingredient, and the longest checklist item wrap without hiding content.
 
 ---
 
@@ -422,9 +442,9 @@ Two choices:
 ### 9.4 Cross-references and external links
 
 - The book uses cross-references such as “Ch. 11, §2.2” and “App. B, Table 2”. In the EPUB, link the most important ones to the relevant location.
-- A Lua filter can map a chapter number to the split XHTML file and a section number to the heading ID. It needs a stable map of chapter files and section anchors.
-- Before release, run a link checker over the note URLs; `make linkcheck` runs the configured checker over `chapters/`.
-- Replace dead links with archived copies, or mark them “(URL inactive)” as KDP recommends.
+- A Lua filter can map a chapter number to the split XHTML file and a section number to the heading ID. It needs a stable map of chapter files and section anchors. The template does not ship an auto-link filter: Pandoc's split filenames and heading IDs are derived from the manuscript, and a naive matcher can link “Ch. 1” in a sentence to the wrong chapter or section. Add explicit anchors and a tested filter if the book needs automatic links; otherwise link the important references by hand and keep the textual form as the print fallback.
+- Before release, run a link checker over the note URLs; `make linkcheck` runs the configured checker over `chapters/`. Save the report. For each failure, open the cited passage in an archived copy before replacing the URL; do not bulk-rewrite to an archive that may not contain the passage.
+- Replace dead links with archived copies, or mark them “(URL inactive)” as KDP recommends. Record the archive URL and the access date in the note.
 - Make link text more specific than a repeated “Consulted text” label where possible.
 - Remove or replace links to prohibited categories.
 - Keep URLs in the notes, not in the KDP product description.
@@ -506,6 +526,7 @@ The release gate is not the place to discover that a promised visual was never p
 | **Background themes** | White, black, mint, sepia | Text, borders, and links remain readable. |
 | **Font settings** | Change size and typeface | Body reflows; no forced font, size, or line height. |
 | **External links** | Link checker and archive | No broken or prohibited links. |
+| **Budget** | `make budget-check` and the measured PDF | Body words and text pages reconcile with the outline; images and notes are accounted for separately. |
 | **Accessibility** | ACE checker | Findings reconciled with the EPUB metadata and KDP answers. |
 | **Metadata** | KDP title setup | Title, subtitle, author, language, description, keywords, categories, and rights match the file. |
 | **KDP sources** | `status.md` and this document | The source snapshot is recorded and still labeled un-rechecked; recheck the KDP Help pages and guidelines before upload. |
@@ -628,6 +649,8 @@ In each case, follow the stricter or more current operational rule and verify in
 | **Body text** | Defaults only; no forced font, size, line height, color, background, or justification. |
 | **Images** | JPEG/PNG; RGB/sRGB; 300 PPI; 1,200 × 1,800 full page; 80% width for text-bearing images; alt text. |
 | **Tables** | HTML, not images; under 100 rows and 11 columns; captions and headers; test at font size 3. |
+| **Code, recipes, checklists** | Text, not screenshots; `pre-wrap`; no horizontal scrolling; one action or step per line. |
+| **Index** | No page-number index in a reflowable book; use search/X-Ray, a linked HTML index, or a print-only index. |
 | **Notes** | `aside` plus `epub:type="footnote"`; bidirectional links; one note per reference by default; end of chapter or book. |
 | **Accessibility** | Language, headings, lists, table headers, alt text, contrast, ACE check, and EPUB accessibility metadata. |
 | **Validation** | Kindle Previewer 4; EPUBCheck is necessary but not sufficient. |

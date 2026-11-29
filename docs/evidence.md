@@ -1,14 +1,14 @@
 # Evidence and Citations
 
-**Purpose.** Define what counts as evidence, how to read and verify a source, and how to record it in the book's combined note list.
+**Purpose.** Define what counts as evidence, how to read and verify a source, how to record it in the book's combined note list, and how to handle consent, privacy, and legal risk when the evidence is a person.
 
 **Audience.** The author, researcher, fact-checker, and editor.
 
-**Use this when.** Researching a unit, drafting a sourced claim, checking a quotation, reconciling statistics, or reviewing a chapter's notes.
+**Use this when.** Researching a unit, drafting a sourced claim, checking a quotation, reconciling statistics, interviewing a person, or reviewing a chapter's notes and legal risk.
 
 **Related documents.** [Writing process](writing-process.md) · [Book design](book-design.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Genre conventions](genres/README.md)
 
-**Contents.** [Principles](#1-principles) · [Source hierarchy](#2-source-hierarchy) · [Reading and verification](#3-reading-and-verification) · [Citation notes](#4-citation-notes) · [Quotations](#5-quotations) · [Numbers](#6-numbers) · [Editorial notes](#7-editorial-notes) · [Search and AI tools](#8-search-and-ai-tools) · [Access failures](#9-access-failures) · [Checklist](#10-evidence-checklist)
+**Contents.** [Principles](#1-principles) · [Source hierarchy](#2-source-hierarchy) · [Reading and verification](#3-reading-and-verification) · [Citation notes](#4-citation-notes) · [Quotations](#5-quotations) · [Numbers](#6-numbers) · [Editorial notes](#7-editorial-notes) · [Search and AI tools](#8-search-and-ai-tools) · [Access failures](#9-access-failures) · [Ethics and legal risk](#10-ethics-consent-and-legal-risk) · [Checklist](#11-evidence-checklist)
 
 ---
 
@@ -238,7 +238,50 @@ Use an editorial note for a specific unresolved question, a planned check, or a 
 
 ---
 
-## 10. Evidence checklist
+## 10. Ethics, consent, and legal risk
+
+Copyright clearance is not the same as ethical or legal clearance to publish. A document can be in the public domain and still contain private information; a quotation can be accurate and still defame; a life story can be authorized and still harm a family.
+
+### Consent and interviews
+
+- **Informed consent.** Explain the project, the audience, the likely publication, the risks, and the person's right to withdraw. Record the consent; do not rely on a conversational yes.
+- **Specific consent.** Consent to an interview is not consent to publish a photograph, a medical detail, or a private message. Ask separately for each use.
+- **Ongoing consent.** A subject may withdraw before publication. Decide in advance what happens to material already woven into the argument; do not promise a veto you cannot honor.
+- **Vulnerable people.** Minors, people with cognitive impairments, prisoners, refugees, and people in dependent relationships need extra protection and, where applicable, a guardian or ethics review.
+- **Power.** A subject who depends on the author for employment, housing, immigration help, or care cannot freely refuse. Say how the relationship was managed.
+- **Oral history.** Use a release or deed that states the archive, the permitted uses, the credit, and any restrictions. Return the transcript or recording for correction where the agreement provides it. An oral history is testimony, not a verified fact; corroborate what the argument needs.
+
+### Privacy and anonymization
+
+- Collect only what the argument needs. A vivid detail that identifies a private person is not worth the harm.
+- Anonymize at the level the promise requires: names, places, occupations, dates, relationships, and combinations of details can all identify.
+- Do not promise anonymity you cannot keep. A distinctive story in a small community may be identifiable even without a name.
+- Distinguish a public figure's public conduct from a private person's private life. Newsworthiness is an argument, not a label.
+- Do not publish addresses, account numbers, credentials, health records, immigration status, or images of children without a clear basis.
+- Store consent forms, recordings, and identifying keys in a private folder outside the repository. Record only the status and the access route in the project record.
+
+### Libel, privacy, and live cases
+
+- **Libel** turns on jurisdiction, publication, identification, defamatory meaning, falsity, and fault. A true statement can still be actionable if it implies something false, and a quotation can defame even when accurately reported.
+- **Right of reply.** Give the person or institution a fair opportunity to respond to the specific allegation, with enough detail to answer. Record the request, the deadline, and the response. If no response arrives, say so.
+- **Live cases.** Do not publish material that prejudges a criminal trial, identifies a protected complainant, or violates a reporting restriction. Legal rules differ by country and change; get current local advice.
+- **True crime.** The accused is presumed innocent until convicted. Victims and families are not characters. Avoid gratuitous detail, copycat risk, and the disclosure of a survivor's identity.
+- **Legal review.** A book that makes allegations against named people or organizations needs a legal read before publication. Record the reviewer, the date, and the passages reviewed. This is not legal advice; it is a production gate.
+- **Corrections.** Keep a route for corrections and takedowns after publication. A correction is not an admission that the whole book is false.
+
+### Community and cultural material
+
+- Community-held knowledge, sacred material, and Indigenous protocols need community authorization and review, not only a copyright check. See [visuals §8](visuals.md#8-rights-and-provenance).
+- Do not publish a ceremony, a site, a name, or a story that the community has not authorized. “Publicly available” is not the same as “appropriate to publish.”
+- Record the review and the conditions. Do not claim endorsement that was not given.
+
+### What the note must show
+
+A reader-facing note does not need the consent form, but the project record must show that consent, anonymization, right of reply, and legal review were handled. When a condition limits what the book can say, state the limitation in the prose or the note rather than silently omitting the evidence.
+
+---
+
+## 11. Evidence checklist
 
 - [ ] Every factual assertion is traceable to a consulted source through a named citation note.
 - [ ] Each note has a full identification at first use, an exact locator, and a “Used for” annotation.
@@ -247,6 +290,8 @@ Use an editorial note for a specific unresolved question, a planned check, or a 
 - [ ] Numbers have a source, year, unit, denominator, rounding, and calculation where needed.
 - [ ] Disputed claims state the disagreement and the range; rival explanations are stated fairly.
 - [ ] Access problems and uncertainty are explicit.
+- [ ] Consent, anonymization, right of reply, and legal review are recorded where the book uses human subjects or makes allegations.
+- [ ] Private identifiers and consent records are outside the repository.
 - [ ] No invented scene detail, unread-source attribution, or unsupported correction remains.
 - [ ] Editorial notes are resolved or declared as blockers.
 - [ ] One combined note list per unit; no separate Sources or References heading.

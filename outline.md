@@ -4,7 +4,7 @@
 
 **Authority.** This file is the book plan. [`status.md`](status.md) is the current state. [`visuals.md`](visuals.md) is the visual register. The invariant process is [`docs/writing-process.md`](docs/writing-process.md).
 
-**Contents.** [Overview](#1-book-overview) · [Structure](#2-structure-at-a-glance) · [Introduction](#3-introduction) · [Chapters](#4-chapters) · [Appendices](#5-appendices) · [Tables and data](#6-tables-and-data) · [Visuals](#7-visuals) · [Budget](#8-length-and-budget) · [Conventions](#9-conventions-and-terminology)
+**Contents.** [Overview](#1-book-overview) · [Structure](#2-structure-at-a-glance) · [Introduction](#3-introduction) · [Chapters](#4-chapters) · [Appendices](#5-appendices) · [Tables and data](#6-tables-and-data) · [Visuals](#7-visuals) · [Budget](#8-length-and-budget) · [Conventions](#9-conventions-and-terminology) · [Manifest](#10-manuscript-manifest)
 
 ---
 
@@ -56,6 +56,8 @@ General non-fiction demonstration. This sample uses the full generic module set 
 | **Total** | — | 3,782 | 12 | Demonstration only, not a publication target. |
 
 The demonstration has one chapter. A real book may have any number of chapters. Appendices are lettered and are not renumbered when chapters are added. The word counts are the current checker counts for the demonstration; a real book records targets and updates them from the draft.
+
+An optional preface uses the fixed file `chapters/00-preface.md`, is built before the Introduction, and is not Chapter 1. Parts are outline-level groupings by default; a part divider file requires a manifest and build change. Do not raise `--toc-depth` to create parts; keep the TOC at depth 1.
 
 ---
 
@@ -116,6 +118,8 @@ The demonstration has one chapter. A real book may have any number of chapters. 
 - **Table 1.** The writing stages and their saved outputs. A summary table; no external dataset.
 - **No visual.** The demonstration does not need a map or figure. A real chapter should use a visual only if it passes the six-question test in `docs/visuals.md`.
 
+**Required modules:** None beyond the generic set; the demonstration exercises the full module menu.
+
 **Backward connection:** The Introduction defines the problem and the vocabulary.
 
 **Next-unit hand-off:** Appendix A shows a document appendix and a model chapter brief; the chapter's closing note hands the reader to it.
@@ -154,6 +158,8 @@ Copy this block into the outline for each new chapter. Keep the fields; delete t
 
 **Visuals and tables:** [Registered visual IDs and table numbers, or “none.”]
 
+**Required modules:** [The genre document's required modules, with any omission and its recorded reason.]
+
 **Backward connection:** [How the previous unit sets up this chapter.]
 
 **Next-unit hand-off:** [The next unit's opening that this chapter's bridge names.]
@@ -162,6 +168,49 @@ Copy this block into the outline for each new chapter. Keep the fields; delete t
 ```
 
 Do not add a chapter file without an outline entry and a status row. Do not insert a chapter in the middle after drafting; append it as the next number or perform a coordinated renumbering.
+
+### 4.3 Template for a practical chapter
+
+Use this block for a genre whose reader asks “What should I do?” rather than “What happened?” or “What is the argument?” It replaces the debate, study questions, and legacies with a worked example, objections, a checklist, and a scope boundary. Keep the generic title, opening, framing, roadmap, numbered sections, summary, resources, and notes.
+
+```markdown
+### 4.N Chapter N — [Title]
+
+**File:** [`chapters/NN-chapter-N.md`](chapters/NN-chapter-N.md)
+
+**Title:** Chapter N. [Title]
+
+**Reader's question:** [The decision, task, or outcome the reader wants.]
+
+**Promise and boundary:** [What the chapter will help the reader do; what it will not do, and who should seek other help.]
+
+**Planned sections:**
+
+1. **[The problem].** [Why the obvious approach fails.]
+2. **[The method].** [The steps, in order, with the evidence for each.]
+3. **[The worked example].** [A complete case, including a mistake and its correction.]
+4. **[Objections and limits].** [The strongest objection, who the advice does not fit, and when to stop.]
+
+**Opening:** [A concrete reader problem, documented case, or tested result. Label a composite.]
+
+**Worked example:** [The case, inputs, steps, output, and what would change the answer.]
+
+**Action checklist:** [Five to ten testable actions. Verb first; one action per item.]
+
+**Safety and scope:** [Medical, legal, financial, physical, or emotional limits; referral language.]
+
+**Visuals and tables:** [Registered IDs and table numbers, or “none.” A checklist is a list, not a table.]
+
+**Required modules:** [The genre document's required modules, with any omission and its recorded reason.]
+
+**Backward connection:** [How the previous unit sets up this task.]
+
+**Next-unit hand-off:** [The next task or case this chapter hands to.]
+
+**Word target:** [Target, based on the budget.]
+```
+
+A practical chapter still makes an argument: the method has a reason, the reason has evidence, and the limits are stated. A list of tips with no claim is not a chapter.
 
 ---
 
@@ -240,7 +289,7 @@ A real book records every visual in `visuals.md` before it is promised in a chap
 
 ## 8. Length and budget
 
-**Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages exclude images, image captions, and combined note lists. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Table captions are therefore counted as table apparatus, not as image captions.
+**Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages are a planning allowance, not a PDF page count: each line is `ceil(body words ÷ 500)`, and the total is the sum of the rounded lines plus the fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Run `make budget` to compare the checker count with this table; `make budget-check` fails on drift.
 
 | Component | Words | Text pages | Notes |
 |---|---:|---:|---|
@@ -264,8 +313,13 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 - **Currency:** US dollars when a price is given; constant dollars must name the index and base year.
 - **Number style:** spell out one through nine in prose; use figures for 10 and above and in tables.
 - **Quotation style:** curly quotation marks and apostrophes; spaced em dashes; en dashes for ranges; ellipsis character.
-- **Note keys:** `intro-`, `ch01-`, `app-a-`, and so on, followed by a descriptive phrase.
+- **Note keys:** `preface-`, `intro-`, `ch01-`, `app-a-`, and so on, followed by a descriptive phrase.
 - **Cross-references:** “Ch. 1, §2.1”; “App. B, Table 1”; no space after §.
+- **Index:** no index, HTML index, or print-only index. State which.
+- **Answer key:** location, access, and rights, if the book has exercises.
+- **Translation:** policy for translated quotations, titles, and terms.
+- **Calendars:** policy for dates from more than one system.
+- **Units:** primary units, conversion policy, and where conversions appear.
 
 ### 9.2 Terms
 
@@ -282,6 +336,26 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 ### 9.3 Genre document
 
 Choose the genre document from [`docs/genres/`](docs/genres/README.md) and name it here, with the modules it requires. For a new genre, copy the closest existing document and replace the genre-specific sections. Do not edit an existing genre document to serve a different genre.
+
+### 9.4 Book-wide decisions
+
+Fill this checklist before drafting. A new genre inherits these decisions rather than inventing them chapter by chapter.
+
+| Decision | This book | Notes |
+|---|---|---|
+| **Genre document** | — | Name the `docs/genres/<genre>.md` file and the modules it requires. |
+| **Index** | No index | Choose no index, HTML index, or print-only index. |
+| **Exercises and answer key** | None | Location, access, and rights if the book has exercises. |
+| **Translation policy** | None | How translated quotations, titles, and terms are marked. |
+| **Calendar policy** | Gregorian | How dates from other systems are shown and converted. |
+| **Unit policy** | — | Primary units, conversions, and whether both appear in prose. |
+| **Advice boundary** | — | Medical, legal, financial, or safety disclaimer and referral language. |
+| **Human-subject review** | Not required | Consent, anonymization, and ethics review for interviews, oral history, or case studies. |
+| **Legal review** | Not required | Libel, privacy, live-case, and right-of-reply checks. |
+| **Content notes** | — | Whether the book needs a note on disturbing material. |
+| **Research cutoff** | — | The date after which events are not treated as settled. |
+
+The genre documents say which of these decisions are mandatory for that genre. A blank cell is an unmade decision, not a default.
 
 ---
 

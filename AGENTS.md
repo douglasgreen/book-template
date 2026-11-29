@@ -20,12 +20,12 @@
 | [`docs/writing-process.md`](docs/writing-process.md) | No | Deciding what to do next | The stages from setup to release, with outputs and gates. The index to the rest of the system. |
 | [`docs/book-design.md`](docs/book-design.md) | No | Planning the architecture | Book structure, chapter modules, length, file naming, and Kindle-first design decisions. |
 | [`docs/style.md`](docs/style.md) | No | Drafting or editing | Prose, tense, typography, titles, italics, bold labels, cross-references, and table style. |
-| [`docs/evidence.md`](docs/evidence.md) | No | Researching or checking a claim | Source hierarchy, reading and verification, citation notes, quotations, numbers, and editorial notes. |
+| [`docs/evidence.md`](docs/evidence.md) | No | Researching or checking a claim | Source hierarchy, reading and verification, citation notes, quotations, numbers, editorial notes, and ethics, consent, and legal risk. |
 | [`docs/visuals.md`](docs/visuals.md) | No | Producing a visual | Visual decisions, register fields, numbering, file layout, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | No | Building a table | Data records, contracts, ledgers, cells, statuses, source keys, verification, and table assembly. |
-| [`docs/kindle.md`](docs/kindle.md) | No | Designing for Kindle or releasing | KDP rules for format, cover, metadata, navigation, HTML/CSS, images, tables, notes, accessibility, QA, and royalties. |
-| [`docs/genres/`](docs/genres/README.md) | No | Choosing a genre document | Index of genre conventions: history, philosophy, religion, language, science, mathematics, technology, computing, politics, economics, law, psychology, medicine, art, music, architecture, and literature. |
-| [`docs/genres/history.md`](docs/genres/history.md) | No | Writing a history book | History genre conventions and the worked model for the other genre documents. |
+| [`docs/kindle.md`](docs/kindle.md) | No | Designing for Kindle or releasing | KDP rules for format, cover, metadata, navigation, HTML/CSS, code and recipes, images, tables, notes, accessibility, QA, and royalties. |
+| [`docs/genres/`](docs/genres/README.md) | No | Choosing a genre document | Index of 29 genre conventions: 17 academic and humanities genres plus biography, business, self-help, personal finance, sociology, nature, education, journalism, health, travel, cooking, and spirituality. |
+| [`docs/genres/history.md`](docs/genres/history.md) | No | Writing a history book | History genre conventions and the worked model for the academic genre documents. |
 | [`AGENTS.md`](AGENTS.md) | No | Working on the build or checker | This file. |
 
 **Start here by task:**
@@ -51,6 +51,7 @@
 ├── Makefile                  # build entry points
 ├── LICENSE                   # CC0 template license
 ├── chapters/
+│   ├── 00-preface.md       # optional
 │   ├── 00-introduction.md
 │   ├── 01-chapter-1.md
 │   ├── ...
@@ -72,8 +73,10 @@
 │   └── pdf.css
 ├── tools/
 │   ├── check_book.py
+│   ├── check_budget.py
 │   ├── check_data.py
 │   ├── test_check_book.py
+│   ├── test_check_budget.py
 │   ├── test_check_data.py
 │   ├── test_epub_metadata.py
 │   ├── cover.template
@@ -95,14 +98,16 @@ The directories `images/source/`, `images/maps/`, `images/figures/`, and `images
 |---|---|
 | `make check` | Runs `python3 tools/check_book.py --strict` over the manuscript. |
 | `make check-data` | Runs `python3 tools/check_data.py --strict` over the CSV records and their manuscript tables. |
-| `make test` | Runs the checker, data-checker, and EPUB metadata tests. |
+| `make budget` | Compares the checker's body-word count with the outline budget and computes text pages. |
+| `make budget-check` | The same comparison; warnings fail. |
+| `make test` | Runs the checker, data-checker, budget test, and EPUB metadata tests. |
 | `make epub` | Builds the KDP EPUB 3 without a cover. |
 | `make epub-with-cover` | Builds a wide-distribution EPUB with the cover. Requires `images/cover.jpg`. |
 | `make epubcheck` | Validates the KDP EPUB with EPUBCheck. |
 | `make epubcheck-with-cover` | Validates the with-cover EPUB. |
 | `make ace` | Runs the DAISY ACE accessibility checker on the KDP EPUB. Requires `ace`. |
 | `make linkcheck` | Runs an external-link checker over `chapters/`. Requires `lychee` by default. |
-| `make imagecheck` | Probes publication images with ImageMagick and, when installed, `pngcheck`. |
+| `make imagecheck` | Probes publication images with ImageMagick, reports file size and effective PPI at 3.5 inches, and runs `pngcheck` on PNGs when installed. |
 | `make cover` | Builds an 80% JPEG derivative from `images/cover.jpg`. Requires ImageMagick 7. |
 | `make pdf` | Builds a US Letter PDF proof. Includes the cover when it exists. |
 | `make html` | Builds a standalone browser proof. Includes the cover when it exists. |
@@ -140,7 +145,7 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 
 ### What it checks
 
-- **Manifest:** `chapters/00-introduction.md`; at least one chapter named `NN-chapter-N.md`; contiguous chapter numbers; at least one appendix named `appendix-a.md`, `appendix-b.md`, … with contiguous letters.
+- **Manifest:** optional `chapters/00-preface.md`; `chapters/00-introduction.md`; at least one chapter named `NN-chapter-N.md`; contiguous chapter numbers; at least one appendix named `appendix-a.md`, `appendix-b.md`, … with contiguous letters.
 - **Outline correspondence:** every manuscript file is linked from `outline.md`; every local outline link resolves; a specific `docs/genres/<genre>.md` link agrees with `metadata.yaml genre:`. These are warnings, so `--strict` fails until the plan and files agree.
 - **Status correspondence:** every manuscript file is named exactly and every local status link resolves. This is a warning, so `--strict` fails until the status record covers the manifest.
 - **Headings:** exactly one level-one heading; no skipped heading levels; numbered `##` sections are sequential from 1; numbered `###` subsections are sequential within their immediate numbered section; a numbered subsection under an unnumbered section is an error.
@@ -149,7 +154,7 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 - **Typography:** straight quotation marks and apostrophes in prose; three periods instead of an ellipsis; non-breaking spaces; hard breaks; tabs; hyphenated number ranges; double hyphens. Raw HTML tags are blanked first, so attribute delimiters such as `alt="..."` are not reported.
 - **Links:** local Markdown links resolve; heading anchors exist.
 - **Images and visuals:** local image targets exist; alt text is present, 140 characters or fewer, and marked decorative with `alt=""`; a meaningful image appears in `visuals.md`; manuscript alt text matches the register; produced/verified register assets exist; the cover is not embedded in the manuscript; visual IDs promised in the outline appear in the register and vice versa.
-- **Word count:** body words: prose, headings, table cells, table captions, and table source/notes lines; excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code.
+- **Word count:** body words: prose, headings, table cells, table captions, and table source/notes lines; excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code. This is the count `make budget` uses; text pages are a separate planning allowance.
 
 ### What it does not check
 
@@ -157,6 +162,8 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 - Whether a quotation matches its edition.
 - Whether a scene is documented.
 - Whether a table fits a typeset page or a Kindle screen.
+- Whether a genre's required modules are present; module names are prose, and legitimate omissions are recorded in the outline.
+- Whether the outline budget is realistic; `make budget` checks the arithmetic and the current word count, not the plan.
 - Whether a register caption, source line, or credit matches the asset's actual content.
 - Whether rendered note links and return links work.
 - Whether the data in a verified CSV is true; `check_data.py` checks record consistency, not the source.
@@ -208,6 +215,18 @@ python3 tools/check_data.py --json           # machine-readable report
 
 `make check` stays Markdown-focused; `make check-data` is the Stage 5/8 data gate. A passing data check does not prove that a value is true, only that the record and the printed table agree.
 
+### The budget checker
+
+`tools/check_budget.py` reads the `Component | Words | Text pages` table in `outline.md` and the measure stated there (for example, “500 words per text page”). It counts body words with the same function as the structural checker, maps `Introduction`, `Chapter N`, and `Appendix X` rows to manuscript files, and computes text pages as `ceil(words ÷ measure)` per line. A `Chapters` or `Appendices` aggregate row is accepted when no individual rows for that group are present; if both appear, the aggregate is ignored with a warning. The total is the sum of the rounded lines plus fixed front/back-matter allowances.
+
+```bash
+make budget                                  # report drift, warnings do not fail
+make budget-check                            # warnings fail
+python3 tools/check_budget.py --json         # machine-readable report
+```
+
+The tool checks arithmetic and agreement with the current draft; it does not prove that the budget is realistic. The measured PDF at release is still the final check.
+
 ---
 
 ## 6. Build pipeline
@@ -216,9 +235,10 @@ python3 tools/check_data.py --json           # machine-readable report
 
 The Makefile reads:
 
-1. `chapters/00-introduction.md`
-2. Chapter files, sorted by numeric prefix (`01-chapter-1.md`, `02-chapter-2.md`, …)
-3. Appendix files, sorted by letter (`appendix-a.md`, `appendix-b.md`, …)
+1. `chapters/00-preface.md` (optional)
+2. `chapters/00-introduction.md`
+3. Chapter files, sorted by numeric prefix (`01-chapter-1.md`, `02-chapter-2.md`, …)
+4. Appendix files, sorted by letter (`appendix-a.md`, `appendix-b.md`, …)
 
 Do not rely on directory listing order. If a file is missing or misnamed, the build will omit it or the checker will fail.
 
@@ -286,14 +306,14 @@ Keep the EPUB sheet stricter than the proof sheets. A style that looks good in t
 ## 7. Repository rules
 
 1. **Keep the invariant system generic.** Do not add a book-specific chapter title, author, visual, or dataset to `docs/`, `styles/`, `tools/`, or `Makefile`. Put it in the root, `chapters/`, `data/`, or `images/`.
-2. **One H1 per manuscript file.** The H1 carries the unit number and title.
+2. **One H1 per manuscript file.** The H1 carries the unit number or letter and the title; the preface carries its title only.
 3. **Stable file names.** Do not rename or renumber a file to repair a citation. Repair the citation and the planning records.
-4. **Stable note keys.** Use the unit prefix (`intro-`, `ch01-`, `app-a-`) and descriptive names. Do not use numeric keys.
+4. **Stable note keys.** Use the unit prefix (`preface-`, `intro-`, `ch01-`, `app-a-`) and descriptive names. Do not use numeric keys.
 5. **One combined note list.** No separate `## Sources`, `## References`, or bibliography heading. Further reading is a reader's guide, not an evidence ledger.
 6. **Update coupled records together.** When scope, structure, a visual, or a table changes, update `outline.md`, the affected chapter or appendix, `status.md`, and `visuals.md` or `data/` in the same change.
 7. **Do not claim a check you did not run.** A passing `make check` is not a fact-check. An EPUB build is not a Kindle Previewer pass.
-8. **Do not commit restricted data.** Follow [`docs/data.md`](docs/data.md) and [`docs/visuals.md`](docs/visuals.md#8-rights-and-provenance).
-9. **Keep the template runnable.** `make check`, `make check-data`, `make test`, and `make epub` should pass on a clean checkout. If you add a required file or tool, update the docs and the checker.
+8. **Do not commit restricted data.** Follow [`docs/data.md`](docs/data.md), [`docs/visuals.md`](docs/visuals.md#8-rights-and-provenance), and [`docs/evidence.md`](docs/evidence.md#10-ethics-consent-and-legal-risk). Consent forms, identifying keys, and restricted source files stay outside the repository.
+9. **Keep the template runnable.** `make check`, `make check-data`, `make budget-check`, `make test`, and `make epub` should pass on a clean checkout. If you add a required file or tool, update the docs and the checker.
 10. **Prefer the dedicated tools.** Read and edit repository files with the file tools, not shell redirection, unless a shell command is the right tool for the job.
 
 ---
@@ -309,6 +329,16 @@ Keep the EPUB sheet stricter than the proof sheets. A style that looks good in t
 7. Do not rename the appendices; they use letter names and stay in place.
 
 A chapter file that is added to `chapters/` without an outline entry and a status row is an incomplete change.
+
+### Adding a preface
+
+A preface is optional and uses the fixed name `chapters/00-preface.md`.
+
+1. Add a preface entry to `outline.md` with its purpose and word target.
+2. Create `chapters/00-preface.md` with one H1 and no chapter number.
+3. Add a row to `status.md`.
+4. Use the note prefix `preface-`.
+5. Run `make check`. The preface is built before the Introduction and appears at TOC depth 1. Do not raise `--toc-depth` to manufacture entries.
 
 ---
 
@@ -328,11 +358,11 @@ Appendices are lettered, not numbered. Adding an appendix does not renumber the 
 
 ## 10. Adding a genre document
 
-1. Choose the closest existing document in `docs/genres/` or, for a genuinely new genre, copy `docs/genres/history.md`.
+1. Choose the closest existing document in `docs/genres/`. For an academic or humanities book, copy the closest academic document, with `docs/genres/history.md` as the worked model. For a trade or practical book, copy the closest trade document, such as `self-help.md`, `business.md`, or `cooking.md`.
 2. Replace the genre-specific commitments, required modules, evidence rules, narrative conventions, terminology, numbers, and pitfalls. Keep the nine-section structure and the links to `../book-design.md`, `../evidence.md`, `../style.md`, `../visuals.md`, `../writing-process.md`, and the genre index.
-3. Add the new document to the table in `docs/genres/README.md`, to the genre list in the document map row in this file, and to the documentation table in `README.md`.
+3. Add the new document to the correct table in `docs/genres/README.md`, to the genre list in the document map row in this file, and to the documentation table in `README.md`.
 4. Link it from `docs/book-design.md` §10 if it expands the available list.
-5. Name the genre document in `outline.md` and record any module exceptions.
+5. Name the genre document in `outline.md` and record any module exceptions. For a practical genre, use the practical chapter template in `outline.md` §4.3 rather than the academic debate and study-question modules.
 6. Do not edit an existing genre document to serve a different genre.
 
 The genre document should answer: which modules are required, what counts as evidence, what voice and tense are conventional, what the characteristic failures are, and what a finished unit looks like.
@@ -383,6 +413,9 @@ The genre document should answer: which modules are required, what counts as evi
 | `visual-not-registered` / `visual-promise-missing` / `visual-not-in-outline` / `visual-alt-mismatch` / `visual-asset-missing` | The manuscript image and `visuals.md` disagree, a promised visual is missing, or a produced asset is absent. | Add or correct the register row, the outline promise, and the asset. |
 | `cover-in-manuscript` | The marketing cover appears in a chapter. | Remove it; KDP adds the cover during title setup. |
 | `data-row-count` / `data-column-count` / `data-row-label` | The ledger or cell file disagrees with the printed table. | Rebuild the table from the record or correct the record; run `make check-data`. |
+| `budget-table-missing` / `budget-measure-missing` | The outline has no budget table or no words-per-page measure. | Add the Component / Words / Text pages table and a measure such as “500 words per text page.” |
+| `budget-words` / `budget-pages` / `budget-total-*` | The outline budget and the checker count disagree. | Update the outline, or reconcile the draft; run `make budget`. |
+| `budget-aggregate-duplicate` | The budget lists both a `Chapters` aggregate and individual chapters. | Keep one form so the total is not counted twice. |
 | `make epub-with-cover` fails | `images/cover.jpg` is missing. | Add the cover master or use `make epub`. |
 | `make pdf` or `make html` has no cover | No `images/cover.jpg`. | Add the cover; the proof builders then include it. |
 | Pandoc cannot find an image | The path is wrong relative to the chapter file. | Use `../images/...` from `chapters/`. Verify in EPUB and PDF. |

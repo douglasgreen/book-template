@@ -15,6 +15,7 @@ consistency is checked separately by tools/check_data.py.
 
 The manifest is discovered from chapters/:
 
+    00-preface.md        (optional)
     00-introduction.md
     NN-chapter-N.md      (contiguous chapter numbers from 1)
     appendix-a.md ...    (contiguous letters from a)
@@ -43,6 +44,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 CHAPTERS = "chapters"
+PREFACE_NAME = "00-preface.md"
 INTRO_NAME = "00-introduction.md"
 CHAPTER_RE = re.compile(r"^(\d+)-chapter-(\d+)\.md$")
 APPENDIX_RE = re.compile(r"^appendix-([a-z])\.md$")
@@ -131,9 +133,9 @@ class Stats:
 def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
     """Discover the stable manuscript manifest and report naming problems.
 
-    The manifest order is Introduction, chapters by number, appendices by
-    letter. The function does not require the outline; a separate check
-    compares the manifest to outline.md.
+    The manifest order is Preface (optional), Introduction, chapters by number,
+    appendices by letter. The function does not require the outline; a separate
+    check compares the manifest to outline.md.
     """
     chapters_dir = root / CHAPTERS
     paths: list[Path] = []
@@ -143,6 +145,10 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
         issues.append(Issue(level, code, path, line, message))
 
     intro = chapters_dir / INTRO_NAME
+    preface = chapters_dir / PREFACE_NAME
+    known: set[Path] = {intro.resolve(), preface.resolve()}
+    if preface.exists():
+        paths.append(preface)
     if intro.exists():
         paths.append(intro)
     else:
@@ -150,7 +156,6 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
 
     chapter_files = sorted(chapters_dir.glob("*-chapter-*.md"))
     parsed_chapters: list[tuple[int, Path]] = []
-    known: set[Path] = {intro.resolve()}
 
     for path in chapter_files:
         match = CHAPTER_RE.match(path.name)
@@ -264,6 +269,8 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
 
 def expected_prefix(path: Path) -> str | None:
     name = path.name
+    if name == PREFACE_NAME:
+        return "preface-"
     if name == INTRO_NAME:
         return "intro-"
     match = CHAPTER_RE.match(name)

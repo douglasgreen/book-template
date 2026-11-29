@@ -354,7 +354,7 @@ xmllint --noout images/source/map-05.svg
 grep -E '<image|sodipodi:|inkscape:|<script|xlink:href' images/source/map-05.svg || true
 ```
 
-`make imagecheck` runs the ImageMagick probe over the publication folders and uses `pngcheck` when it is installed. It is a convenience check; it does not replace the 3.5-inch and grayscale visual review.
+`make imagecheck` runs the ImageMagick probe over the publication folders, reports the file size and the effective PPI at 3.5 inches, and uses `pngcheck` on PNGs when it is installed. It is a convenience check; it does not replace the 3.5-inch and grayscale visual review.
 
 ---
 

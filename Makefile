@@ -5,6 +5,8 @@
 #
 #   make check              structural checker (strict)
 #   make check-data         data-record and manuscript-table parity check
+#   make budget             body words vs. the outline budget (report)
+#   make budget-check       the same comparison, warnings fail
 #   make test               tool unit tests
 #   make epub               reflowable EPUB 3 for KDP, without a cover
 #   make epub-with-cover    reflowable EPUB 3 with a cover for wide distribution
@@ -48,6 +50,7 @@ EPUB_METADATA ?= tools/epub-metadata.xml
 BOOK ?= $(shell basename "$(CURDIR)" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9._-')
 BUILD := build
 
+PREFACE := $(wildcard chapters/00-preface.md)
 INTRO := chapters/00-introduction.md
 # Sort chapters by the numeric prefix, not lexically, so chapter 100 follows
 # chapter 99. The checker uses the same numeric order. The grep keeps the
@@ -55,7 +58,7 @@ INTRO := chapters/00-introduction.md
 CHAPTER_FILES := $(wildcard chapters/[0-9]*-chapter-*.md)
 CHAPTERS := $(shell printf '%s\n' $(CHAPTER_FILES) | grep -E '/[0-9]+-chapter-[0-9]+\.md$$' | sort -t/ -k2,2n | sed '/^$$/d')
 APPENDICES := $(sort $(wildcard chapters/appendix-*.md))
-SOURCES := $(INTRO) $(CHAPTERS) $(APPENDICES)
+SOURCES := $(PREFACE) $(INTRO) $(CHAPTERS) $(APPENDICES)
 
 METADATA := metadata.yaml
 COVER := images/cover.jpg
@@ -82,7 +85,7 @@ PROOF_DEPS := $(BUILD)/cover.html $(BUILD)/images/cover.jpg
 PROOF_INCLUDE := --include-before-body=$(BUILD)/cover.html
 endif
 
-.PHONY: all check check-data test epub epub-with-cover epubcheck epubcheck-with-cover ace linkcheck imagecheck cover pdf html clean
+.PHONY: all check check-data budget budget-check test epub epub-with-cover epubcheck epubcheck-with-cover ace linkcheck imagecheck cover pdf html clean
 
 # `all` includes the optional EPUBCheck step. If EPUBCheck is not installed,
 # run `make epub pdf html` instead.
@@ -93,6 +96,12 @@ check:
 
 check-data:
 	$(PYTHON) tools/check_data.py --strict
+
+budget:
+	$(PYTHON) tools/check_budget.py
+
+budget-check:
+	$(PYTHON) tools/check_budget.py --strict
 
 test:
 	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'
@@ -175,11 +184,21 @@ linkcheck:
 
 imagecheck:
 	@set -e; found=0; \
-	for f in images/maps/*.png images/figures/*.png images/photos/*.jpg images/photos/*.jpeg; do \
+	for f in \
+		images/maps/*.png images/maps/*.jpg images/maps/*.jpeg \
+		images/figures/*.png images/figures/*.jpg images/figures/*.jpeg \
+		images/photos/*.png images/photos/*.jpg images/photos/*.jpeg; do \
 		[ -e "$$f" ] || continue; \
 		found=1; \
-		identify -format '%f %wx%h %[colorspace] %[depth] %[channels]\n' "$$f"; \
-		if command -v pngcheck >/dev/null 2>&1; then pngcheck -q "$$f"; fi; \
+		identify -format '%f %wx%h %[colorspace] %[depth] %[channels] %b\n' "$$f"; \
+		w=$$(identify -format '%w' "$$f"); \
+		ppi=$$(( (w * 10 + 17) / 35 )); \
+		if [ "$$ppi" -lt 300 ]; then \
+			echo "  note: $$f is about $$ppi PPI at 3.5 inches; below the 300 PPI target"; \
+		fi; \
+		case "$$f" in *.png) \
+			if command -v pngcheck >/dev/null 2>&1; then pngcheck -q "$$f"; fi; \
+		;; esac; \
 	done; \
 	if [ $$found -eq 0 ]; then echo "no publication images"; fi
 

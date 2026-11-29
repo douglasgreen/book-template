@@ -394,6 +394,33 @@ A question.[^intro-check]
         self.seed_manifest()
         self.assertEqual([], self.check_manifest().issues)
 
+    def test_preface_is_optional_and_first(self) -> None:
+        self.seed_manifest()
+        self.write(
+            "00-preface.md",
+            "# Preface\n\nA note.[^preface-one]\n\n"
+            "[^preface-one]: A note. Used for: the preface.\n",
+        )
+        self.write_outline(
+            OUTLINE + "\n[Preface](chapters/00-preface.md)\n"
+        )
+        self.write_status(
+            STATUS + "| [`chapters/00-preface.md`](chapters/00-preface.md) | seeded |\n"
+        )
+        paths, issues = check_book.discover_manifest(self.root)
+        self.assertEqual("00-preface.md", paths[0].name)
+        self.assertEqual([], issues)
+        self.assertEqual([], self.check_manifest().issues)
+
+    def test_preface_note_prefix(self) -> None:
+        self.write(
+            "00-preface.md",
+            "# Preface\n\nA note.[^intro-wrong]\n\n"
+            "[^intro-wrong]: A note. Used for: the preface.\n",
+        )
+        path = self.root / "chapters" / "00-preface.md"
+        self.assertIn("note-prefix", self.codes(self.check(path)))
+
     def test_manifest_chapter_gap(self) -> None:
         self.seed_manifest()
         (self.root / "chapters" / "02-chapter-2.md").unlink(missing_ok=True)

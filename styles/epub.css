@@ -304,6 +304,46 @@ img {
     height: auto;
 }
 
+/* Code, recipes, and checklists must reflow, not scroll sideways. A Kindle
+   reader cannot pan a code block, and a fixed-width block that overflows is
+   a critical cut-off issue. Use pre-wrap and break long tokens. The
+   monospace family applies to code only; body typography stays reader-
+   controlled. */
+pre {
+    margin: 1em 0;
+    padding: 0.6em 0.8em;
+    border-left: 2px solid currentColor;
+    font-family: monospace;
+    font-size: 0.85em;
+    line-height: 1.35;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+code {
+    font-family: monospace;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+pre code {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Recipe and checklist headings are ordinary h3/h4 headings, not special
+   boxes. Keep their lead-in close to the block so the reader can scan. */
+h3 + ul,
+h3 + ol,
+h4 + ul,
+h4 + ol {
+    margin-top: 0.35em;
+}
+
 /* Pandoc writes each chapter's citations as a .footnotes section of
    <aside> elements. URLs in those notes are long, so links must wrap. */
 .footnotes {

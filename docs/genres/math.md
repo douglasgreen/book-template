@@ -47,6 +47,7 @@ A mathematics chapter in this template uses the following modules from [book des
 | **Optional threads** | Optional | At most three short notes on history, neighboring fields, or distant chapter connections. |
 | **Summary** | Required | One bullet per theorem or conclusion already established. No new claims. |
 | **Exercises** | Required | Ten to twenty exercises, graded from routine to open-ended. Include a proof, a counterexample hunt, a computation, and a problem with a hidden assumption. |
+| **Answer key** | Required for self-study; optional for a course text | Worked answers or solutions in the location stated in the outline. Every answer is solved independently and checked. See [book design §5](../book-design.md#exercise-and-answer-key-workflow). |
 | **Further reading** | Required | A selective, tiered, annotated guide: textbooks, monographs, papers, and online notes. State the prerequisites and two sentences on each work's value and limits. |
 | **Closing note and bridge** | Required in a continuous narrative | The closing note states what the chapter established and what it did not. The final chapter has no bridge. |
 | **Notes** | Required when the chapter makes sourced claims | One combined list at the end of the file. |
@@ -224,6 +225,7 @@ Mathematics visuals build intuition; they do not replace proof.
 - [ ] Applications state their assumptions and units.
 - [ ] The open-problems section says what is settled, what is open, and why it matters.
 - [ ] Exercises include proof, counterexample, computation, and a hidden assumption.
+- [ ] The answer key is in the stated location; every answer is solved and checked independently.
 - [ ] Further reading states prerequisites and is bibliographically verified.
 - [ ] Equations and diagrams render in the EPUB and have alt text.
 - [ ] Every promised visual or table exists and is registered.

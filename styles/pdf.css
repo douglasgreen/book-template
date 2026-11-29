@@ -167,6 +167,22 @@ th, td {
   text-align: left;
 }
 
+/* === Code, recipes, and checklists === */
+pre {
+  margin: 1em 0;
+  padding: 0.6em 0.9em;
+  border-left: 2.5px solid #999;
+  font-size: 8.8pt;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  page-break-inside: avoid;
+}
+
+code {
+  overflow-wrap: break-word;
+}
+
 /* === Appendix reference tables === */
 /* Compact setting for wide multi-panel tables; see data/appendix-b/contract.md. */
 .appendix-table table {

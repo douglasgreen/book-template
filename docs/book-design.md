@@ -14,7 +14,7 @@
 
 ## 1. Design principles
 
-1. **A book is an argument, not a container.** Every chapter has a job in the book's argument. A chapter that only surveys a topic is not finished until it says what the survey establishes.
+1. **A book is an argument or a method, not a container.** Every chapter has a job in the book's argument or in the reader's practice. A chapter that only surveys a topic is not finished until it says what the survey establishes or what the reader can do.
 2. **Text first, visuals second.** Prose carries the argument. A table, map, figure, or image earns its place by doing something prose cannot do as clearly. See [visuals](visuals.md).
 3. **Reflowable by design.** The book is read on phones, e-readers, tablets, and print proofs. No layout may depend on a fixed page, a facing page, a spread, or a font the reader does not control.
 4. **Small-screen legibility is a design constraint, not a post-production fix.** Tables, maps, and figures are designed at the width of a small Kindle screen from the first sketch.
@@ -29,14 +29,26 @@
 
 | Part | Required? | Job | Where it lives |
 |---|---|---|---|
-| **Front matter** | Yes | Title page, rights, contents. A preface or acknowledgments may be added if the book needs one. | Generated from `metadata.yaml` and the build; a preface may be a manuscript file. |
+| **Front matter** | Yes | Title page, rights, contents. An optional preface uses the fixed file `chapters/00-preface.md`; acknowledgments may be added if the book needs them. | Generated from `metadata.yaml` and the build; the preface is a manuscript file. |
 | **Introduction** | Yes | States the book's question, thesis, method, sources and silences, language, periodization, and reader's route. It is not Chapter 1. | `chapters/00-introduction.md` |
 | **Parts** | Optional | Interpretive groupings of chapters. A part is not a date bin or a second table of contents. | Described in `outline.md`; divider pages are optional. |
 | **Chapters** | Yes, at least one | Each chapter makes a bounded argument, supports it, and hands off to the next unit. | `chapters/NN-chapter-N.md` |
 | **Appendices** | Yes, at least one | Reference material that would interrupt the narrative: documents, data tables, maps, chronology, glossary, methodology, or further reading. | `chapters/appendix-a.md`, `appendix-b.md`, … |
 | **Back matter** | Optional | Acknowledgments, permissions, about the author, or a colophon. Notes stay with their manuscript unit, not in a separate bibliography. | A manuscript file or generated page, depending on the book. |
 
-The Introduction, chapters, and appendices are the manuscript. Front and back matter are generated or added only when the book needs them.
+The preface (when used), Introduction, chapters, and appendices are the manuscript. The other front and back matter is generated or added only when the book needs it.
+
+### Index
+
+A reflowable Kindle book has no fixed pages, so a conventional back-of-book index with page numbers is not a Kindle artifact. Choose one policy and record it in `outline.md`:
+
+| Policy | Use when | What to build |
+|---|---|---|
+| **No index (default)** | The book is narrative, argument-led, or short enough that search, the TOC, and X-Ray are sufficient. | Nothing. Say “No index” in the outline so the decision is explicit. |
+| **HTML index** | The book is a reference work, a textbook, or a guide whose readers will look up terms repeatedly. | A back-matter page of linked entries. Link each entry to a heading or anchor, never to a page number. Keep the entries curated, test every link, and do not auto-generate a concordance. |
+| **Print index** | A separate print edition needs one. | A print-only index generated from the print page proofs. Do not put page numbers into the EPUB. |
+
+An HTML index is normally an appendix, so it is in the manifest and gets an outline entry, a status row, and a link check. A separate back-matter file requires a manifest and build change. A generated index that links to the wrong section is worse than no index.
 
 ---
 
@@ -62,6 +74,24 @@ A chapter is built from modules. The outline chooses the modules; the genre docu
 | 14 | **Further reading** | A selective, annotated guide to primary sources, syntheses, and specialized studies. Give the edition and two sentences on each work's value and limits. | 5–15 entries | Optional |
 | 15 | **Closing note and bridge** | A short closing reflection and a bridge that names the next unit's opening. The final chapter uses a closing note without a bridge. | 2 short paragraphs | Optional; required in a continuous narrative |
 | 16 | **Notes** | One combined list of citations, explanations, qualifications, and editorial questions, ordered by first reference. | As needed | Required when the chapter makes sourced claims |
+
+### Genre-specific modules
+
+A genre may add modules that the generic table does not list. The common ones are:
+
+| Module | Job | Typical genres |
+|---|---|---|
+| **Learning objectives** | State what the reader will be able to do, in measurable terms, before the teaching begins. | Education, textbooks, computing, mathematics. |
+| **Prerequisites** | Name the knowledge, tools, or access the reader needs. | Education, computing, mathematics, cooking. |
+| **Worked example** | Show the method on a complete case, including the mistakes a beginner makes. | Education, mathematics, computing, personal finance. |
+| **Recipe block** | Give yield, time, equipment, ingredients, method, safety, and variations in a fixed order. | Cooking, food, some how-to books. |
+| **At-a-glance box** | Put dated practical facts in one findable place. | Travel, guidebooks, reference. |
+| **Action checklist** | Turn the chapter's argument into a short, testable sequence the reader can do. | Self-help, business, health, personal finance, education. |
+| **Objections and limits** | State the strongest objection, the evidence against it, and the conditions under which the advice fails. This replaces the debate in practical genres. | Self-help, business, personal finance, health, spirituality. |
+| **Timeline** | Give a dated sequence that the prose cannot repeat. | Biography, journalism, history, true crime. |
+| **Answer key** | Give worked answers, sample responses, or a rubric in a stated location. | Education, mathematics, computing. |
+
+A genre-specific module is still a module: it must do a job, not fill space. Record the addition in `outline.md` and in the genre document. A practical genre may replace the debate with objections and limits, the study questions with an action checklist, and the legacies with next steps; say so in the outline rather than forcing an academic module into a how-to chapter.
 
 ### Module rules
 
@@ -124,6 +154,21 @@ Appendices are reference material. They support the book without interrupting it
 - **Visuals come from `images/`.** See [visuals](visuals.md). Do not promise a map that has no register row and no asset plan.
 - **Notes go at the end of the appendix**, in the same combined list used elsewhere.
 
+### Exercise and answer-key workflow
+
+Books with exercises need a decision about answers before the first exercise is written. Record it in `outline.md`.
+
+| Question | Options | Rule |
+|---|---|---|
+| **Where do answers live?** | A separate appendix; the end of each chapter; or an instructor-only supplement outside the book. | A separate appendix is the default for self-study. Do not hide answers at the end of a chapter behind a page break that reflows unpredictably. |
+| **Who sees them?** | Every reader; instructors only; or a named access group. | If answers are instructor-only, say so in the book, give the access route, and do not promise them to the reader. A companion file is not part of the EPUB unless it is in the manifest. |
+| **What is an answer?** | A final result; a worked solution; a sample response; or a grading rubric. | Label the kind. A numerical answer without its assumptions is incomplete; an open essay has a sample response or rubric, not a single “correct” answer. |
+| **How are they numbered?** | By chapter and exercise number; by section; by difficulty. | Use the same numbering as the exercises. An answer key that requires a second lookup is a defect. |
+| **What rights apply?** | Author-written; adapted from a source; contributed by a teacher. | Adapted exercises and answers need permission and credit. Do not reproduce a publisher's instructor manual. |
+| **Who checks them?** | The author; a subject reviewer; a solver who did not write them. | Every answer is solved independently before publication. A key with one wrong answer damages the whole book's credibility. |
+
+The answer key follows the same notation, units, and accessibility rules as the exercises. For mathematics, check that the answer key's symbols render and that a screen reader can follow the steps. For computing, give the tested code and the environment. For education, align each answer with the stated learning objective.
+
 ---
 
 ## 6. Parts
@@ -132,23 +177,37 @@ Parts are optional interpretive groupings. They are useful when a book has a lar
 
 - Describe each part in `outline.md`: its title, purpose, chapters, and the argument that connects them.
 - A part may be represented only in the outline and the table of contents. Divider pages are optional.
-- If the book uses part divider pages, create a manuscript file for each divider and update the file manifest and checker. The default template does not assume divider files.
+- **TOC depth.** Keep `--toc-depth=1`. An outline-level part has no manuscript heading, so it does not appear in the TOC; the chapter titles carry the structure. Do not raise the depth to manufacture part entries: that adds every level-two section and floods the TOC.
+- **If the book uses part divider pages,** create one manuscript file per divider, add it to the manifest and the checker, and update the outline, status, and build order. The default template does not ship part divider files because the filename-based build has no safe insertion point between chapters. A divider file that sorts into the wrong place is worse than no divider.
 - A part-ending reflection must have a home and a word budget. It must not become an unplanned extra chapter.
+- **Preface.** An optional preface uses `chapters/00-preface.md`, is built before the Introduction, and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters.
 
 ---
 
 ## 7. Length and budget
 
-### Text pages versus total pages
+### Words, text pages, and total pages
 
-- **Text pages** count prose, tables, epigraphs, feature boxes, questions, further reading, front matter, and appendices.
-- **Images, image captions, and the combined note lists** are estimated separately and are not capped by the text-page budget. This keeps footnote length governed by evidence rather than an arbitrary page count.
-- The finished volume will be longer than the text-page count once images and notes are set.
+Three different measures are in play. Do not use one as a substitute for another.
+
+| Measure | What it counts | Where it is checked |
+|---|---|---|
+| **Body words** | Prose, headings, table cells, table captions, and table source/notes lines. Excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code. | `tools/check_book.py`; `make budget` reads the same count. |
+| **Text pages** | A planning allowance, not a PDF page number. A line's allowance is `ceil(body words / words per page)`. The total is the sum of the rounded lines plus any fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. | `make budget` (`tools/check_budget.py`). |
+| **Total pages** | The finished volume: text pages plus the space taken by images, captions, and notes in the actual layout. | A PDF proof, measured after layout. |
+
+**Definitions for the budget table.**
+
+1. **Words** means the checker's body-word count. It is not a word-processor count, which usually includes notes, captions, and code.
+2. **Text pages** means the budget allowance. Compute it line by line as `ceil(words / words per page)`; do not compute one quotient for the whole book. Rounding the total instead of the lines understates short units.
+3. **Front/back matter** is a fixed page allowance with no manuscript word count. Generated title, rights, and contents pages are charged here.
+4. **Notes, images, and image captions** are estimated separately. They are not capped by the text-page budget; this keeps footnote length governed by evidence rather than an arbitrary page count.
+5. **The finished volume will be longer** than the text-page count once images and notes are set.
 
 ### Measuring words per page
 
 1. Build a footnote-free PDF proof.
-2. Count body words, excluding image captions, image alt text, footnote definitions, and fenced or inline code. Table cells, table captions, source lines, and headings count as text. Use the checker's count, which follows this definition.
+2. Count body words with the checker. The count follows the definition above.
 3. Divide body words by the PDF's page count.
 4. Record the measure in `outline.md` with the date and layout assumptions.
 5. Recheck it after a layout change; do not silently equate a Markdown page with a finished page.
@@ -170,7 +229,7 @@ Use this table in `outline.md` and fill it for the book:
 | Appendix C | 1 | — | — | — |
 | **Total** | — | — | — | Must reconcile with the target. |
 
-Charge each item once. Round each unit up to the next page only if the book's measure requires it, and say so. Reconcile the arithmetic whenever an allowance changes.
+Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. A `Chapters` or `Appendices` aggregate row is allowed when the table does not also list the individual units; do not count both. A generic "Part or chapter group" row is a planning note, not a mapped file: list its chapters individually or use the `Chapters` aggregate. Reconcile the arithmetic whenever an allowance changes. Run `make budget` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget` reports drift; `make budget-check` fails on it. Neither tool replaces the measured PDF at release.
 
 ### Length targets
 
@@ -189,6 +248,7 @@ Do not pad or omit evidence to hit a page count. Reallocate space or compress re
 
 ```text
 chapters/
+  00-preface.md       # optional
   00-introduction.md
   01-chapter-1.md
   02-chapter-2.md
@@ -199,6 +259,7 @@ chapters/
   appendix-c.md
 ```
 
+- **Preface:** optional and fixed as `00-preface.md`. It is built before the Introduction and uses the `preface-` note prefix. It has one H1 and no chapter number. Do not use `00-preface.md` for an acknowledgments page or a second introduction.
 - **Introduction:** exactly `00-introduction.md`.
 - **Chapters:** `NN-chapter-N.md`, where `NN` is the zero-padded chapter number and `N` is the same number. Chapter 1 is `01-chapter-1.md`; Chapter 12 is `12-chapter-12.md`.
 - **Appendices:** `appendix-a.md`, `appendix-b.md`, and so on. The letters are contiguous and follow the chapters in the build.
@@ -211,6 +272,7 @@ chapters/
 
 | Unit | Prefix | Example |
 |---|---|---|
+| Preface | `preface-` | `[^preface-scope]` |
 | Introduction | `intro-` | `[^intro-scope]` |
 | Chapter 1 | `ch01-` | `[^ch01-pandoc]` |
 | Chapter 12 | `ch12-` | `[^ch12-series]` |
@@ -221,7 +283,7 @@ Use descriptive keys, not numbers. A key is stable even when its position in the
 
 ### Build order
 
-The build reads the Introduction first, then the chapter files in numeric order, then the appendix files in letter order. Keep the manuscript files in that order; do not rely on directory listing order.
+The build reads the optional Preface first, then the Introduction, then the chapter files in numeric order, then the appendix files in letter order. Keep the manuscript files in that order; do not rely on directory listing order.
 
 ### Registers and records
 
@@ -252,6 +314,7 @@ These decisions belong in the outline and the chapter architecture. They are not
 | **Notes** | Put notes at the end of each manuscript unit. Use one combined, named list. Test pop-ups and return links. | [Kindle §9](kindle.md#9-notes-cross-references-and-links) |
 | **Images** | Plan a small, high-value visual program. 300 PPI at display size; alt text; HTML captions; no text baked into the image. | [Kindle §7](kindle.md#7-images-maps-and-charts) |
 | **Tables** | Use HTML tables, not images. Keep them narrow; split into panels before they become unreadable. Test at the smallest supported font size. | [Kindle §8](kindle.md#8-tables) |
+| **Code, recipes, checklists** | Use text, not screenshots. Wrap long lines with `pre-wrap`; never rely on horizontal scrolling. Keep one action or step per line. | [Kindle §6.5](kindle.md#65-code-recipes-and-checklists) |
 | **File size** | Fewer, simpler visuals; indexed PNGs; measure the converted file. Delivery fees and minimum prices depend on size. | [Kindle §7.3, §13](kindle.md#73-file-size-and-delivery) |
 | **Navigation** | A logical TOC with linked entries; no page numbers; a flat or two-level structure. | [Kindle §4](kindle.md#4-navigation) |
 | **Accessibility** | Headings, lists, table headers, alt text, language attributes, and sufficient contrast. | [Kindle §10](kindle.md#10-accessibility) |
@@ -270,8 +333,9 @@ These decisions belong in the outline and the chapter architecture. They are not
 
 The generic modules above are a menu. A genre document selects the required modules and adds conventions for evidence, voice, and visuals.
 
-- **Available genres:** [history](genres/history.md), [philosophy](genres/philosophy.md), [religion](genres/religion.md), [language](genres/language.md), [science](genres/science.md), [mathematics](genres/math.md), [technology](genres/technology.md), [computing](genres/computing.md), [politics](genres/politics.md), [economics](genres/economics.md), [law](genres/law.md), [psychology](genres/psychology.md), [medicine](genres/medicine.md), [art](genres/art.md), [music](genres/music.md), [architecture](genres/architecture.md), and [literature](genres/literature.md). The [genre index](genres/README.md) summarizes the required modules and when to use each document.
-- **History** is the worked example. It requires epigraphs, a documented opening scene, a debate section, legacies, study questions, and further reading. The other documents follow its structure and replace the history-specific rules.
+- **Academic and humanities genres:** [history](genres/history.md), [philosophy](genres/philosophy.md), [religion](genres/religion.md), [language](genres/language.md), [science](genres/science.md), [mathematics](genres/math.md), [technology](genres/technology.md), [computing](genres/computing.md), [politics](genres/politics.md), [economics](genres/economics.md), [law](genres/law.md), [psychology](genres/psychology.md), [medicine](genres/medicine.md), [art](genres/art.md), [music](genres/music.md), [architecture](genres/architecture.md), and [literature](genres/literature.md).
+- **Trade and practical genres:** [biography and memoir](genres/biography.md), [business and management](genres/business.md), [self-help and how-to](genres/self-help.md), [personal finance](genres/personal-finance.md), [sociology and anthropology](genres/sociology.md), [nature and environment](genres/nature.md), [education and textbooks](genres/education.md), [journalism and true crime](genres/journalism.md), [health and wellness](genres/health.md), [travel and guidebooks](genres/travel.md), [cooking and food](genres/cooking.md), and [spirituality and mindfulness](genres/spirituality.md). The [genre index](genres/README.md) summarizes the required modules and when to use each document.
+- **History** is the worked example for the academic documents. The trade documents follow the same nine-section structure but replace the debate, study questions, and legacies with the decision, action, safety, and update modules their readers need. Use the practical chapter template in [outline §4.3](../outline.md#43-template-for-a-practical-chapter) for those books.
 - **Mixed books:** choose the dominant genre for the chapter architecture and record the exceptions in `outline.md`. A business history may use history's scene-and-debate modules and a how-to book's checklists. A book on the philosophy of science uses philosophy's argument architecture and science's evidence rules for its empirical premises.
 - **Adding a genre:** choose the closest existing document as the model, keep the nine-section structure, and follow [AGENTS §10](../AGENTS.md#10-adding-a-genre-document). Do not edit an existing genre document to serve a different genre.
 
@@ -289,6 +353,9 @@ The outline must name the genre document and the modules it requires. A chapter 
 - [ ] Every display table has an owner, a data record, a caption, and a source line.
 - [ ] Every visual has a register row, a source, a rights basis, a caption, and alt text.
 - [ ] The text-page budget reconciles and excludes images, captions, and notes.
+- [ ] The book records an index policy, an answer-key policy (if it has exercises), and its translation, calendar, and unit conventions.
+- [ ] Consent, anonymization, right of reply, and legal review are recorded where the book uses human subjects or makes allegations.
+- [ ] Code, recipes, and checklists reflow at the smallest supported font size and do not require horizontal scrolling.
 - [ ] File names and note-key prefixes follow the conventions.
 - [ ] The design decisions in [§9](#9-kindle-first-constraints-by-design) are reflected in the outline, not deferred to release.
 - [ ] The genre document is named in `outline.md`, and its required modules are present.

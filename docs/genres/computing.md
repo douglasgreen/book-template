@@ -47,6 +47,7 @@ A computing chapter in this template uses the following modules from [book desig
 | **Optional threads** | Optional | At most three short notes on maintenance, security, or distant chapter connections. |
 | **Summary** | Required | One bullet per major claim already argued. No new evidence. |
 | **Exercises** | Required | Ten to twenty exercises, graded from routine to open-ended. Include an implementation, a debugging task, an analysis task, and a test-design task. |
+| **Answer key** | Required for self-study; optional for a course text | Worked answers, tested code, and the environment in the location stated in the outline. Every answer is solved and checked independently. See [book design §5](../book-design.md#exercise-and-answer-key-workflow). |
 | **Further reading** | Required | A selective, tiered, annotated guide: papers, textbooks, specifications, and documentation. Give the version or edition and two sentences on each work's value and limits. |
 | **Closing note and bridge** | Required in a continuous narrative | The closing note reflects on what the chapter established; the bridge names the next chapter's opening. The final chapter has no bridge. |
 | **Notes** | Required when the chapter makes sourced claims | One combined list at the end of the file. |
@@ -232,6 +233,7 @@ Computing visuals explain structure, sequence, or evidence.
 - [ ] The debate section is a real technical dispute, not a language preference.
 - [ ] Implications are supported and do not become a product endorsement.
 - [ ] Exercises include implementation, debugging, analysis, and test design.
+- [ ] The answer key is in the stated location; every answer and code listing is tested and checked independently.
 - [ ] Further reading is selective, annotated, and version-aware.
 - [ ] Every promised diagram, screenshot, or table exists and is registered.
 - [ ] The combined note list is complete and the checker passes.
