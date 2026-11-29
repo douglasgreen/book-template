@@ -6,7 +6,7 @@
 
 **Use this when.** Planning the book, seeding chapter files, deciding whether a chapter needs a scene, a debate, a table, or a visual, or checking that the manuscript has the right shape.
 
-**Related documents.** [Writing process](writing-process.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
+**Related documents.** [Writing process](writing-process.md) · [Sizing](sizing.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
 **Contents.** [Principles](#1-design-principles) · [Structure](#2-book-structure) · [Chapter modules](#3-chapter-architecture) · [Introduction](#4-the-introduction) · [Appendices](#5-appendices) · [Parts](#6-parts) · [Length and budget](#7-length-and-budget) · [Files and naming](#8-files-and-naming) · [Kindle-first constraints](#9-kindle-first-constraints-by-design) · [Genre conventions](#10-genre-conventions) · [Checklist](#11-design-checklist)
 
@@ -48,7 +48,7 @@ A reflowable Kindle book has no fixed pages, so a conventional back-of-book inde
 | **HTML index** | The book is a reference work, a textbook, or a guide whose readers will look up terms repeatedly. | A back-matter page of linked entries. Link each entry to a heading or anchor, never to a page number. Keep the entries curated, test every link, and do not auto-generate a concordance. |
 | **Print index** | A separate print edition needs one. | A print-only index generated from the print page proofs. Do not put page numbers into the EPUB. |
 
-An HTML index is normally an appendix, so it is in the manifest and gets an outline entry, a status row, and a link check. A separate back-matter file requires a manifest and build change. A generated index that links to the wrong section is worse than no index.
+An HTML index is normally an appendix, so it is in the manifest and gets an outline entry, a status row, and a link check. Size it with the `index` key in [sizing](sizing.md#4-appendix-type-menu). A separate back-matter file requires a manifest and build change. A generated index that links to the wrong section is worse than no index.
 
 ---
 
@@ -133,16 +133,19 @@ Appendices are reference material. They support the book without interrupting it
 
 ### Common appendix types
 
-| Type | Job | Typical contents |
-|---|---|---|
-| **Documents** | Let the reader read a key source rather than only hear about it. | Excerpts with headnotes, citation notes, and source lines. |
-| **Data tables** | Present series, comparisons, and reference data that would clog the narrative. | Panels, ledgers, units, denominators, source lines, table notes. |
-| **Maps and gazetteer** | Locate places and explain spatial arguments. | Maps with dated layers; a dictionary-style gazetteer. |
-| **Chronology** | Give a dated sequence the narrative cannot repeat. | Dated entries with event, place, and source. |
-| **Historiography or further reading** | Explain the state of interpretation and guide the reader. | An essay and an annotated bibliography. |
-| **Glossary** | Define terms the book uses in a specialized way. | Term, definition, and a cross-reference. |
-| **Methodology** | Explain how data were assembled, coded, or estimated. | Inclusion rules, transformations, limitations, and checks. |
-| **Exercises and answer key** | Support courses or individual study. | Questions, tasks, and worked answers. |
+| Type | Job | Typical contents | Sizing key |
+|---|---|---|---|
+| **Documents** | Let the reader read a key source rather than only hear about it. | Excerpts with headnotes, citation notes, and source lines. | `documents` |
+| **Data tables** | Present series, comparisons, and reference data that would clog the narrative. | Panels, ledgers, units, denominators, source lines, table notes. | `tables` |
+| **Maps and gazetteer** | Locate places and explain spatial arguments. | Maps with dated layers; a dictionary-style gazetteer. | `maps` |
+| **Chronology** | Give a dated sequence the narrative cannot repeat. | Dated entries with event, place, and source. | `chronology` |
+| **Historiography or further reading** | Explain the state of interpretation and guide the reader. | An essay and an annotated bibliography. | `guide` |
+| **Glossary** | Define terms the book uses in a specialized way. | Term, definition, and a cross-reference. | `glossary` |
+| **Methodology** | Explain how data were assembled, coded, or estimated. | Inclusion rules, transformations, limitations, and checks. | `methodology` |
+| **Exercises and answer key** | Support courses or individual study. | Questions, tasks, and worked answers. | `exercises` |
+| **HTML index** | Let readers look up terms without page numbers. | Linked entries to headings or anchors, curated and checked. | `index` |
+
+The `Sizing key` column is the argument to `tools/estimate_book.py --appendices`. The calibrated page and word allowances, and the genre-by-genre planning defaults, are in [sizing](sizing.md#4-appendix-type-menu) §4–5.
 
 ### Appendix rules
 
@@ -180,7 +183,7 @@ Parts are optional interpretive groupings. They are useful when a book has a lar
 - **TOC depth.** Keep `--toc-depth=1`. An outline-level part has no manuscript heading, so it does not appear in the TOC; the chapter titles carry the structure. Do not raise the depth to manufacture part entries: that adds every level-two section and floods the TOC.
 - **If the book uses part divider pages,** create one manuscript file per divider, add it to the manifest and the checker, and update the outline, status, and build order. The default template does not ship part divider files because the filename-based build has no safe insertion point between chapters. A divider file that sorts into the wrong place is worse than no divider.
 - A part-ending reflection must have a home and a word budget. It must not become an unplanned extra chapter.
-- **Preface.** An optional preface uses `chapters/00-preface.md`, is built before the Introduction, and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters.
+- **Preface.** An optional preface uses `chapters/00-preface.md`, is built before the Introduction, and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters. It is a manuscript unit; budget its words and pages separately from the 10-page front/back allowance.
 
 ---
 
@@ -202,7 +205,7 @@ Three different measures are in play. Do not use one as a substitute for another
 2. **Text pages** means the budget allowance. Compute it line by line as `ceil(words / words per page)`; do not compute one quotient for the whole book. Rounding the total instead of the lines understates short units.
 3. **Front/back matter** is a fixed page allowance with no manuscript word count. Generated title, rights, and contents pages are charged here.
 4. **Notes, images, and image captions** are estimated separately. They are not capped by the text-page budget; this keeps footnote length governed by evidence rather than an arbitrary page count.
-5. **The finished volume will be longer** than the text-page count once images and notes are set.
+5. **The finished volume will usually be longer** than the text-page count once images and notes are set; a denser layout can make it shorter, so measure the proof.
 
 ### Measuring words per page
 
@@ -214,6 +217,19 @@ Three different measures are in play. Do not use one as a substitute for another
 
 A common calibration for a 10.5–11 pt serif on US Letter with generous margins is about 500 words per page. Treat that as a starting measure, not a universal law. A smaller trim, larger type, or more tables will change it.
 
+### Estimating before drafting
+
+Use [sizing](sizing.md) and `tools/estimate_book.py` to turn the planned chapter count and appendix program into a body-word and text-page allowance before filling the outline budget. The calibrated defaults for a full-length book are 18 pages (9,000 words) per chapter, a 20-page (10,000-word) Introduction, 15 pages (7,500 words) per generic appendix, and 10 front/back pages. An optional preface is a manuscript unit; add it with `--preface-pages` rather than folding it into the 10-page front/back allowance.
+
+```bash
+make sizing
+python3 tools/estimate_book.py --chapters 30 --appendices documents,chronology,guide
+python3 tools/estimate_book.py --target-pages 600 --appendices documents,chronology,guide
+python3 tools/estimate_book.py --markdown
+```
+
+The estimator uses the same body-word definition and, by default, the same 500-word measure as `make budget`; pass `--words-per-page` when the layout is calibrated differently. `--markdown` writes an outline-ready budget table with aggregate `Chapters` and `Appendices` rows. `--json` is for other tools. The estimate is a planning allowance, not a promise: reconcile it with `make budget` and the PDF proof.
+
 ### Allocating the budget
 
 Use this table in `outline.md` and fill it for the book:
@@ -221,6 +237,7 @@ Use this table in `outline.md` and fill it for the book:
 | Component | Units | Words | Text pages | Notes |
 |---|---|---:|---:|---|
 | Front and back matter outside the manuscript | — | — | — | Generated or added separately. |
+| Preface (optional) | 1 | — | — | A manuscript unit; do not fold into front/back matter. |
 | Introduction | 1 | — | — | — |
 | Part or chapter group | — | — | — | Optional. |
 | Chapters | N | — | — | Sum of chapter allowances. |
@@ -229,13 +246,14 @@ Use this table in `outline.md` and fill it for the book:
 | Appendix C | 1 | — | — | — |
 | **Total** | — | — | — | Must reconcile with the target. |
 
-Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. A `Chapters` or `Appendices` aggregate row is allowed when the table does not also list the individual units; do not count both. A generic "Part or chapter group" row is a planning note, not a mapped file: list its chapters individually or use the `Chapters` aggregate. Reconcile the arithmetic whenever an allowance changes. Run `make budget` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget` reports drift; `make budget-check` fails on it. Neither tool replaces the measured PDF at release.
+Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. A `Chapters` or `Appendices` aggregate row is allowed when the table does not also list the individual units; do not count both. A generic "Part or chapter group" row is a planning note, not a mapped file: list its chapters individually or use the `Chapters` aggregate. Reconcile the arithmetic whenever an allowance changes. Start from the estimator's `--markdown` table when the plan is new; it produces the aggregate form the checker expects. Run `make budget` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget` reports drift; `make budget-check` fails on it. Neither tool replaces the measured PDF at release.
 
 ### Length targets
 
-- **Chapter:** the outline sets a word target, usually 3,000–10,000 words for a general non-fiction chapter. A chapter that needs 15,000 words may be two chapters.
-- **Introduction:** long enough to state the problem, thesis, method, scope, and route; usually 2,000–6,000 words.
-- **Appendix:** set by its contents, not by a symmetrical count. A data appendix may be longer than a glossary.
+- **Preface:** optional. Set a target in the outline and budget it separately from the Introduction and front/back matter. The estimator defaults to no preface; pass `--preface-pages` or `--preface-words` when the book uses one.
+- **Chapter:** the outline sets a word target, usually 3,000–10,000 words for a general non-fiction chapter. For a full-length book, the calibrated 95% prediction interval is 7,100–10,800 words, with a mean of 9,000 words (18 pages); a chapter that needs 15,000 words may be two chapters. If you write to a fixed target, expect actual output at about 0.971 of it, within about 4%.
+- **Introduction:** long enough to state the problem, thesis, method, scope, and route. A short book usually needs 2,000–6,000 words; a full-length book of 25–50 chapters can justify 8,000–11,000. The estimator defaults to 10,000 words for a full-length book; pass `--introduction-pages` for a shorter one.
+- **Appendix:** set by its type and contents, not by a symmetrical count. The calibrated menu runs from a 6-page gazetteer to a 31-page document anthology; a generic appendix is 15 pages. A data appendix may be longer than a glossary, but dense tables must be budgeted by rows and a layout proof, not words.
 - **Section:** a numbered section should be readable in one sitting. If it has more than four or five subsections, consider splitting it.
 
 Do not pad or omit evidence to hit a page count. Reallocate space or compress repetition instead.
@@ -346,6 +364,7 @@ The outline must name the genre document and the modules it requires. A chapter 
 ## 11. Design checklist
 
 - [ ] The book has an Introduction, at least one chapter, and at least one appendix.
+- [ ] An optional preface, if used, has an outline entry, a status row, and its own budget row.
 - [ ] Every chapter has a title, an opening, framing, a roadmap, and numbered sections.
 - [ ] Every chapter has the modules its genre requires; every optional module earns its place.
 - [ ] The Introduction states the question, thesis, method, scope, sources and silences, language, periodization, and reader's route.
@@ -353,6 +372,7 @@ The outline must name the genre document and the modules it requires. A chapter 
 - [ ] Every display table has an owner, a data record, a caption, and a source line.
 - [ ] Every visual has a register row, a source, a rights basis, a caption, and alt text.
 - [ ] The text-page budget reconciles and excludes images, captions, and notes.
+- [ ] The chapter count, appendix types, and Introduction allowance were checked with the [sizing estimator](sizing.md), and the assumptions are recorded in the outline.
 - [ ] The book records an index policy, an answer-key policy (if it has exercises), and its translation, calendar, and unit conventions.
 - [ ] Consent, anonymization, right of reply, and legal review are recorded where the book uses human subjects or makes allegations.
 - [ ] Code, recipes, and checklists reflow at the smallest supported font size and do not require horizontal scrolling.

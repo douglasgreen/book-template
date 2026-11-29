@@ -55,7 +55,7 @@ General non-fiction demonstration. This sample uses the full generic module set 
 | **Front/back matter** | Generated | — | 2 | Title page, rights, contents. |
 | **Total** | — | 3,782 | 12 | Demonstration only, not a publication target. |
 
-The demonstration has one chapter. A real book may have any number of chapters. Appendices are lettered and are not renumbered when chapters are added. The word counts are the current checker counts for the demonstration; a real book records targets and updates them from the draft.
+The demonstration has one chapter. A real book may have any number of chapters. Appendices are lettered and are not renumbered when chapters are added. The word counts are the current checker counts for the demonstration; a real book records targets from [`docs/sizing.md`](docs/sizing.md) and updates them from the draft.
 
 An optional preface uses the fixed file `chapters/00-preface.md`, is built before the Introduction, and is not Chapter 1. Parts are outline-level groupings by default; a part divider file requires a manifest and build change. Do not raise `--toc-depth` to create parts; keep the TOC at depth 1.
 
@@ -263,7 +263,7 @@ A practical chapter still makes an argument: the method has a reason, the reason
 
 **Word target:** 260.
 
-A real book chooses its own appendices. Common types are documents, data tables, maps and gazetteer, chronology, historiography or further reading, glossary, methodology, and exercises. Every appendix must contain the material it promises.
+A real book chooses its own appendices. Common types are documents, data tables, maps and gazetteer, chronology, historiography or further reading, glossary, methodology, exercises, and an HTML index when the book chooses one. Every appendix must contain the material it promises. Use the [sizing type menu](docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
 
 ---
 
@@ -290,6 +290,8 @@ A real book records every visual in `visuals.md` before it is promised in a chap
 ## 8. Length and budget
 
 **Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages are a planning allowance, not a PDF page count: each line is `ceil(body words ÷ 500)`, and the total is the sum of the rounded lines plus the fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Run `make budget` to compare the checker count with this table; `make budget-check` fails on drift.
+
+For a real book, start from [`docs/sizing.md`](docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count and appendix types; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. If the book uses the optional preface, add a `Preface` row and pass `--preface-pages`; the 10-page front/back allowance does not include it. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
 
 | Component | Words | Text pages | Notes |
 |---|---:|---:|---|

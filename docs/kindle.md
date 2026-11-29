@@ -6,7 +6,7 @@
 
 **Use this when.** Planning the book's format, cover, typography, visuals, tables, notes, accessibility, or release. For the design decisions that follow from these rules, see [book design](book-design.md).
 
-**Related documents.** [Book design](book-design.md) · [Visuals](visuals.md) · [Data](data.md) · [Writing process](writing-process.md) · [House style](style.md)
+**Related documents.** [Book design](book-design.md) · [Sizing](sizing.md) · [Visuals](visuals.md) · [Data](data.md) · [Writing process](writing-process.md) · [House style](style.md)
 
 **Source versions.** The comprehensive source is Amazon's *Amazon Kindle Publishing Guidelines*, version 2026.3 (cited as **KPG 2026.3**). The KDP Help pages in [§13](#13-sources-and-recheck-policy) were compiled for this template from the project's November 2026 KDP reference. **Source snapshot:** 2026-11; this template has not rechecked the live pages since compilation. Recheck the sources before upload and record the date in `status.md` and [§13](#13-sources-and-recheck-policy). When the comprehensive PDF and a current KDP Help page differ, the more specific or more recent Help page usually describes what the upload system does; the difference is noted where it matters.
 
@@ -60,7 +60,7 @@ A narrative or general non-fiction book with notes, tables, and quotations is a 
 | Limit | KDP rule | Design response |
 |---|---|---|
 | **EPUB file size** | 650 MB maximum. | Far below the practical limit; file size matters for delivery fees and download time. |
-| **Manuscript page count** | 8,000 pages or fewer. | Measure the text-page count and reconcile it with the outline budget. |
+| **Manuscript page count** | 8,000 pages or fewer. | Measure the text-page count and reconcile it with the outline budget. Use [sizing](sizing.md) for the planning allowance and the PDF proof for the measured count. |
 | **HTML files in the EPUB** | Fewer than 300. | One file per manuscript unit plus title page and navigation; keep the unit count well below the limit. |
 | **Size of one HTML file** | Less than 30 MB. | Far below. |
 | **Marketing cover image** | 50 MB maximum in the upload criteria; 5 MB or fewer in the guidelines. | Use a 1,600 × 2,560 px JPEG; keep the master at high quality and use an 80% derivative for proofs. |

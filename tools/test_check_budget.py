@@ -61,6 +61,29 @@ class CheckBudgetTest(unittest.TestCase):
         self.assertEqual(8, checker.actual_words)
         self.assertEqual(3, checker.actual_pages)
 
+    def test_preface_row(self) -> None:
+        (self.root / "chapters" / "00-preface.md").write_text(
+            "# Preface\n\nOne two three.\n", encoding="utf-8"
+        )
+        self.write_outline(
+            """# Outline
+
+**Measure:** 10 words per text page.
+
+| Component | Words | Text pages | Notes |
+|---|---|---:|---|
+| Preface | 4 | 1 | — |
+| Introduction | 4 | 1 | — |
+| Chapter 1 | 4 | 1 | — |
+| Front/back matter | — | 1 | Generated. |
+| **Total** | **12** | **4** | — |
+"""
+        )
+        checker = check_budget.run(self.root)
+        self.assertEqual([], checker.issues)
+        self.assertEqual(12, checker.actual_words)
+        self.assertEqual(4, checker.actual_pages)
+
     def test_aggregate_chapters(self) -> None:
         (self.root / "chapters" / "02-chapter-2.md").write_text(
             "# Chapter 2\n\nSix seven.\n", encoding="utf-8"

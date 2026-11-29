@@ -6,7 +6,7 @@
 
 **Use this when.** Starting a book, resuming work, deciding what to do next, or reporting progress. This is the index to the rest of the system: each stage links to the document that governs its details.
 
-**Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
+**Related documents.** [Book design](book-design.md) · [Sizing](sizing.md) · [Evidence](evidence.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
 **Contents.** [Principles](#1-principles) · [Stage map](#2-stage-map) · [Setup](#3-stage-0--set-up-the-book) · [Plan](#4-stage-1--plan-the-book) · [Seed](#5-stage-2--seed-every-manuscript-file) · [Research](#6-stage-3--research-each-unit) · [Draft](#7-stage-4--draft-the-prose) · [Data](#8-stage-5--build-the-data-tables) · [Visuals](#9-stage-6--produce-the-visuals) · [Check](#10-stage-7--check-each-unit) · [Integrate](#11-stage-8--integrate-the-book) · [Release](#12-stage-9--build-and-release) · [Status](#13-status-vocabulary) · [Scope](#14-scope-discipline-and-reporting) · [Acceptance](#15-whole-book-acceptance-checklist)
 
@@ -72,15 +72,15 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 2. **Structure.** Parts (optional), the preface (optional), the Introduction, every chapter, and every appendix, with file links and one-sentence purposes.
 3. **Chapter entries.** For each chapter: title, dates or scope, guiding question, provisional claim, coverage and exclusions, planned sections, opening, feature box, debate or alternative perspectives, visuals and tables, required genre modules, backward connection, next-unit hand-off, and word target.
 4. **Introduction entry.** Purpose, contents, method, sources and silences, language and periodization, reader's route, and page target.
-5. **Appendix entries.** Purpose, contents, data or visual dependencies, and page target. Name every promised document, dataset, map, or table; do not promise a category.
+5. **Appendix entries.** Purpose, contents, data or visual dependencies, and page target. Name every promised document, dataset, map, or table; do not promise a category. Name the [sizing key](sizing.md#4-appendix-type-menu) so the appendix program can be estimated.
 6. **Visual register.** Create the initial rows in [`visuals.md`](../visuals.md) for every planned map, figure, and image.
 7. **Data register.** List every display table and the `data/<owner>/` directory that will support it.
-8. **Budget.** Allocate words and text pages; state the words-per-page measure and how it was calibrated. Text pages are `ceil(body words ÷ measure)` per line, summed, plus fixed front/back matter. Exclude images, captions, and notes from the text-page count.
+8. **Budget.** Allocate words and text pages; state the words-per-page measure and how it was calibrated. Start from [sizing](sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count and appendix types, or use `--target-pages` to solve for the chapter count. Include an optional preface with `--preface-pages`; it is a manuscript unit, not part of the 10-page front/back allowance. Paste the `--markdown` table into `outline.md` §8, then adjust it to the plan. Text pages are `ceil(body words ÷ measure)` per line, summed, plus fixed front/back matter. Exclude images, captions, and notes from the text-page count.
 9. **Conventions.** Book-specific names, terms, date systems, units, translation and calendar policies, index policy, answer-key policy, and any genre choices that differ from the default.
 
 **Do not:** Draft prose, create manuscript files, or promise visuals that have no register row.
 
-**Exit check.** Every planned manuscript file has an outline entry; the chapter count and appendix letters are fixed; the budget reconciles; every visual and display table has an owner; the genre document's required modules are reflected in the chapter entries.
+**Exit check.** Every planned manuscript file has an outline entry; the chapter count and appendix letters are fixed; the budget reconciles with the sizing estimate; every visual and display table has an owner; the genre document's required modules are reflected in the chapter entries.
 
 ---
 
@@ -226,7 +226,7 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 5. Run the Kindle-specific checks in [Kindle requirements](kindle.md#11-quality-assurance-and-the-release-gate) on a supported machine or in KDP Online Previewer. EPUBCheck is necessary but not sufficient. Run `make linkcheck` when the link-checking tool is installed.
 6. Prepare the KDP metadata: title, subtitle, description, keywords, categories, language, AI disclosure, and publishing-rights selection. Follow [Kindle requirements](kindle.md#5-metadata-and-title-setup).
 7. Recheck the KDP source pages and record the date in `status.md` and `docs/kindle.md` if it changes.
-8. Reconcile the measured text length, excluding images and notes, with the budget. Run `make budget` and recheck the words-per-page measure after layout changes.
+8. Reconcile the measured text length, excluding images and notes, with the budget and the [sizing](sizing.md) estimate. Run `make budget` and recheck the words-per-page measure after layout changes. A difference between the estimate and the PDF is expected; record it rather than treating either figure as a failure.
 9. Remove planning debris, resolve editorial blockers, and retain permanent citations and scholarly caveats.
 10. Archive the release: build date, tool versions, source commit, cover master, and final assets.
 
@@ -306,5 +306,5 @@ Do not describe a unit as `checked` because it reads well. Do not describe a bui
 - [ ] Bridges and openings match in both directions.
 - [ ] `make check --strict`, `make check-data`, `make budget-check`, and `make test` pass, or every remaining finding is declared as a blocker.
 - [ ] EPUB, EPUBcheck, PDF, HTML, and Kindle Previewer checks are complete, with unavailable checks reported.
-- [ ] The measured text length reconciles with the budget; images and notes are accounted for separately.
+- [ ] The measured text length reconciles with the budget and the sizing estimate; images and notes are accounted for separately.
 - [ ] Remaining limitations and deliberate departures from the plan are reported.

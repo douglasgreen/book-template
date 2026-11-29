@@ -19,6 +19,7 @@
 | [`metadata.yaml`](metadata.yaml) | Yes | Building or uploading | Title, author, rights, language, cover alt text. |
 | [`docs/writing-process.md`](docs/writing-process.md) | No | Deciding what to do next | The stages from setup to release, with outputs and gates. The index to the rest of the system. |
 | [`docs/book-design.md`](docs/book-design.md) | No | Planning the architecture | Book structure, chapter modules, length, file naming, and Kindle-first design decisions. |
+| [`docs/sizing.md`](docs/sizing.md) | No | Choosing a length or chapter count | Calibrated chapter, Introduction, and appendix estimates; the appendix type menu; the genre planning defaults; the `tools/estimate_book.py` workflow. |
 | [`docs/style.md`](docs/style.md) | No | Drafting or editing | Prose, tense, typography, titles, italics, bold labels, cross-references, and table style. |
 | [`docs/evidence.md`](docs/evidence.md) | No | Researching or checking a claim | Source hierarchy, reading and verification, citation notes, quotations, numbers, editorial notes, and ethics, consent, and legal risk. |
 | [`docs/visuals.md`](docs/visuals.md) | No | Producing a visual | Visual decisions, register fields, numbering, file layout, production, captions, alt text, rights, and QA. |
@@ -30,7 +31,7 @@
 
 **Start here by task:**
 
-- **New book:** `README.md`, `outline.md`, `docs/writing-process.md`, the [genre document](docs/genres/README.md).
+- **New book:** `README.md`, `outline.md`, `docs/writing-process.md`, [`docs/sizing.md`](docs/sizing.md), the [genre document](docs/genres/README.md).
 - **Drafting:** `docs/book-design.md`, `docs/style.md`, `docs/evidence.md`.
 - **Tables:** `docs/data.md`, `docs/kindle.md` §8.
 - **Visuals:** `docs/visuals.md`, `docs/kindle.md` §7.
@@ -75,9 +76,11 @@
 │   ├── check_book.py
 │   ├── check_budget.py
 │   ├── check_data.py
+│   ├── estimate_book.py
 │   ├── test_check_book.py
 │   ├── test_check_budget.py
 │   ├── test_check_data.py
+│   ├── test_estimate_book.py
 │   ├── test_epub_metadata.py
 │   ├── cover.template
 │   ├── dedupe-notes.lua
@@ -100,7 +103,8 @@ The directories `images/source/`, `images/maps/`, `images/figures/`, and `images
 | `make check-data` | Runs `python3 tools/check_data.py --strict` over the CSV records and their manuscript tables. |
 | `make budget` | Compares the checker's body-word count with the outline budget and computes text pages. |
 | `make budget-check` | The same comparison; warnings fail. |
-| `make test` | Runs the checker, data-checker, budget test, and EPUB metadata tests. |
+| `make sizing` | Runs the calibrated chapter, Introduction, and appendix estimator with the default plan. Pass options with `SIZING_ARGS`, for example `make sizing SIZING_ARGS="--chapters 30 --appendices documents,chronology,guide"`. |
+| `make test` | Runs the checker, data-checker, budget, sizing, and EPUB metadata tests. |
 | `make epub` | Builds the KDP EPUB 3 without a cover. |
 | `make epub-with-cover` | Builds a wide-distribution EPUB with the cover. Requires `images/cover.jpg`. |
 | `make epubcheck` | Validates the KDP EPUB with EPUBCheck. |
@@ -124,7 +128,7 @@ All outputs go to `build/`, which is gitignored. Do not commit generated files.
 
 | Tool | Required? | Use |
 |---|---|---|
-| **Python 3.9+** | Yes | Checker, tests, cover-template helper if needed. |
+| **Python 3.9+** | Yes | Checker, sizing estimator, tests, cover-template helper if needed. |
 | **Pandoc 3.x** | Yes | EPUB, HTML, and print HTML. |
 | **GNU Make** | Yes | Build entry points. |
 | **ImageMagick 7 (`magick`)** | For cover | Cover derivative. |
@@ -139,7 +143,7 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 
 ---
 
-## 5. The structural checker
+## 5. The checkers and estimator
 
 `tools/check_book.py` is a Markdown-level checker, not a build. It verifies the things that can be established before rendering.
 
@@ -163,7 +167,7 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 - Whether a scene is documented.
 - Whether a table fits a typeset page or a Kindle screen.
 - Whether a genre's required modules are present; module names are prose, and legitimate omissions are recorded in the outline.
-- Whether the outline budget is realistic; `make budget` checks the arithmetic and the current word count, not the plan.
+- Whether the outline budget is realistic; `make budget` checks the arithmetic and the current word count, not the plan, and `estimate_book.py` produces a calibrated allowance rather than a measured length.
 - Whether a register caption, source line, or credit matches the asset's actual content.
 - Whether rendered note links and return links work.
 - Whether the data in a verified CSV is true; `check_data.py` checks record consistency, not the source.
@@ -217,7 +221,7 @@ python3 tools/check_data.py --json           # machine-readable report
 
 ### The budget checker
 
-`tools/check_budget.py` reads the `Component | Words | Text pages` table in `outline.md` and the measure stated there (for example, “500 words per text page”). It counts body words with the same function as the structural checker, maps `Introduction`, `Chapter N`, and `Appendix X` rows to manuscript files, and computes text pages as `ceil(words ÷ measure)` per line. A `Chapters` or `Appendices` aggregate row is accepted when no individual rows for that group are present; if both appear, the aggregate is ignored with a warning. The total is the sum of the rounded lines plus fixed front/back-matter allowances.
+`tools/check_budget.py` reads the `Component | Words | Text pages` table in `outline.md` and the measure stated there (for example, “500 words per text page”). It counts body words with the same function as the structural checker, maps `Preface`, `Introduction`, `Chapter N`, and `Appendix X` rows to manuscript files, and computes text pages as `ceil(words ÷ measure)` per line. A `Chapters` or `Appendices` aggregate row is accepted when no individual rows for that group are present; if both appear, the aggregate is ignored with a warning. The total is the sum of the rounded lines plus fixed front/back-matter allowances.
 
 ```bash
 make budget                                  # report drift, warnings do not fail
@@ -226,6 +230,23 @@ python3 tools/check_budget.py --json         # machine-readable report
 ```
 
 The tool checks arithmetic and agreement with the current draft; it does not prove that the budget is realistic. The measured PDF at release is still the final check.
+
+### The sizing estimator
+
+`tools/estimate_book.py` produces the planning allowance that seeds the outline budget. It is calibrated from one finished 50-chapter book and uses the same body-word definition and, by default, the same 500-words-per-text-page measure as `check_book.py` and `check_budget.py`; `--words-per-page` changes the measure.
+
+Defaults: 20 chapters at 18 pages (9,000 words), a 20-page (10,000-word) Introduction, three 15-page (7,500-word) appendices, and 10 front/back pages. An optional preface is excluded by default; add it with `--preface-pages` or `--preface-words`. The formula is `pages ≈ 30 + 18k + 15m` and `body words ≈ 10,000 + 9,000k + 7,500m`; the 30 pages are 10 front/back pages plus the 20-page Introduction. The word formula excludes front/back matter and an optional preface, unlike the source research's `15,000 + …` form, because the checker does not count generated pages.
+
+```bash
+make sizing
+python3 tools/estimate_book.py --chapters 30 --appendices documents,chronology,guide
+python3 tools/estimate_book.py --target-pages 600 --appendices documents,chronology,guide
+python3 tools/estimate_book.py --markdown      # outline-ready budget table
+python3 tools/estimate_book.py --json          # machine-readable report
+python3 tools/estimate_book.py --types         # appendix type menu
+```
+
+`--appendices` takes types (`documents,chronology,guide`), a count (`3`), or `none`; a type may carry an explicit page allowance (`documents:25`). The appendix type menu, genre planning defaults, and calibration caveats are in [`docs/sizing.md`](docs/sizing.md). The estimator does not read `outline.md`; paste its `--markdown` table into the outline and let `make budget` compare the draft with the plan.
 
 ---
 
@@ -313,8 +334,9 @@ Keep the EPUB sheet stricter than the proof sheets. A style that looks good in t
 6. **Update coupled records together.** When scope, structure, a visual, or a table changes, update `outline.md`, the affected chapter or appendix, `status.md`, and `visuals.md` or `data/` in the same change.
 7. **Do not claim a check you did not run.** A passing `make check` is not a fact-check. An EPUB build is not a Kindle Previewer pass.
 8. **Do not commit restricted data.** Follow [`docs/data.md`](docs/data.md), [`docs/visuals.md`](docs/visuals.md#8-rights-and-provenance), and [`docs/evidence.md`](docs/evidence.md#10-ethics-consent-and-legal-risk). Consent forms, identifying keys, and restricted source files stay outside the repository.
-9. **Keep the template runnable.** `make check`, `make check-data`, `make budget-check`, `make test`, and `make epub` should pass on a clean checkout. If you add a required file or tool, update the docs and the checker.
+9. **Keep the template runnable.** `make check`, `make check-data`, `make budget-check`, `make test`, and `make epub` should pass on a clean checkout; `make sizing` should produce the default estimate. If you add a required file or tool, update the docs and the checker.
 10. **Prefer the dedicated tools.** Read and edit repository files with the file tools, not shell redirection, unless a shell command is the right tool for the job.
+11. **Treat sizing as a planning hypothesis.** The estimator and `docs/sizing.md` produce an allowance, not a measured page count. Record the assumptions in `outline.md`, reconcile with `make budget` as the draft grows, and measure the PDF at release. Do not present the estimate as a guarantee or as a Kindle Previewer result.
 
 ---
 
@@ -322,11 +344,12 @@ Keep the EPUB sheet stricter than the proof sheets. A style that looks good in t
 
 1. Decide the chapter number. Append the new chapter as the next number unless the outline already reserves the slot. Inserting a chapter in the middle renumbers every later chapter and is a coordinated change; avoid it after drafting.
 2. Add the chapter entry to `outline.md` with its file link, title, claim, sections, visuals, data, bridge, and word target.
-3. Create `chapters/NN-chapter-N.md` with one H1 and the architecture headings selected in the outline.
-4. Add a row to `status.md` with status `seeded` and the initial blocker.
-5. Use the note prefix `chNN-`.
-6. Run `make check`. Resolve missing outline entries, heading sequence errors, and note warnings.
-7. Do not rename the appendices; they use letter names and stay in place.
+3. If the chapter count changes, rerun `python3 tools/estimate_book.py` with the new count and appendix program, and update the budget table in `outline.md` §8.
+4. Create `chapters/NN-chapter-N.md` with one H1 and the architecture headings selected in the outline.
+5. Add a row to `status.md` with status `seeded` and the initial blocker.
+6. Use the note prefix `chNN-`.
+7. Run `make check`. Resolve missing outline entries, heading sequence errors, and note warnings.
+8. Do not rename the appendices; they use letter names and stay in place.
 
 A chapter file that is added to `chapters/` without an outline entry and a status row is an incomplete change.
 
@@ -336,15 +359,16 @@ A preface is optional and uses the fixed name `chapters/00-preface.md`.
 
 1. Add a preface entry to `outline.md` with its purpose and word target.
 2. Create `chapters/00-preface.md` with one H1 and no chapter number.
-3. Add a row to `status.md`.
-4. Use the note prefix `preface-`.
-5. Run `make check`. The preface is built before the Introduction and appears at TOC depth 1. Do not raise `--toc-depth` to manufacture entries.
+3. Add a `Preface` row to the budget table, or run `python3 tools/estimate_book.py --preface-pages ...` and paste its row; the 10-page front/back allowance does not include the preface.
+4. Add a row to `status.md`.
+5. Use the note prefix `preface-`.
+6. Run `make check`. The preface is built before the Introduction and appears at TOC depth 1. Do not raise `--toc-depth` to manufacture entries.
 
 ---
 
 ## 9. Adding an appendix
 
-1. Add the appendix entry to `outline.md` with its file link, purpose, contents, data or visual dependencies, and page target.
+1. Add the appendix entry to `outline.md` with its file link, purpose, contents, data or visual dependencies, and page target. Name its [sizing key](docs/sizing.md#4-appendix-type-menu) and rerun `python3 tools/estimate_book.py` if the appendix set or type changes.
 2. Create `chapters/appendix-<next-letter>.md` with one H1.
 3. Add a row to `status.md`.
 4. Use the note prefix `app-<letter>-`.
@@ -359,13 +383,13 @@ Appendices are lettered, not numbered. Adding an appendix does not renumber the 
 ## 10. Adding a genre document
 
 1. Choose the closest existing document in `docs/genres/`. For an academic or humanities book, copy the closest academic document, with `docs/genres/history.md` as the worked model. For a trade or practical book, copy the closest trade document, such as `self-help.md`, `business.md`, or `cooking.md`.
-2. Replace the genre-specific commitments, required modules, evidence rules, narrative conventions, terminology, numbers, and pitfalls. Keep the nine-section structure and the links to `../book-design.md`, `../evidence.md`, `../style.md`, `../visuals.md`, `../writing-process.md`, and the genre index.
+2. Replace the genre-specific commitments, required modules, evidence rules, narrative conventions, terminology, numbers, and pitfalls. Keep the nine-section structure and the links to `../book-design.md`, `../sizing.md`, `../evidence.md`, `../style.md`, `../visuals.md`, `../writing-process.md`, and the genre index.
 3. Add the new document to the correct table in `docs/genres/README.md`, to the genre list in the document map row in this file, and to the documentation table in `README.md`.
 4. Link it from `docs/book-design.md` §10 if it expands the available list.
 5. Name the genre document in `outline.md` and record any module exceptions. For a practical genre, use the practical chapter template in `outline.md` §4.3 rather than the academic debate and study-question modules.
 6. Do not edit an existing genre document to serve a different genre.
 
-The genre document should answer: which modules are required, what counts as evidence, what voice and tense are conventional, what the characteristic failures are, and what a finished unit looks like.
+The genre document should answer: which modules are required, what counts as evidence, what voice and tense are conventional, which appendices the genre commonly needs and with which sizing keys, what the characteristic failures are, and what a finished unit looks like.
 
 ---
 
@@ -416,6 +440,10 @@ The genre document should answer: which modules are required, what counts as evi
 | `budget-table-missing` / `budget-measure-missing` | The outline has no budget table or no words-per-page measure. | Add the Component / Words / Text pages table and a measure such as “500 words per text page.” |
 | `budget-words` / `budget-pages` / `budget-total-*` | The outline budget and the checker count disagree. | Update the outline, or reconcile the draft; run `make budget`. |
 | `budget-aggregate-duplicate` | The budget lists both a `Chapters` aggregate and individual chapters. | Keep one form so the total is not counted twice. |
+| `budget-aggregate-empty` | A `Chapters` or `Appendices` aggregate row has no manuscript files to compare yet. | Seed the files, or leave the row as the planning estimate until the manifest exists. |
+| `estimate_book.py` says the target is below the fixed allowance | The page target cannot cover the Introduction, appendices, and front/back matter. | Lower the fixed allowance, add chapters to the target, or choose an earlier chapter-count plan. |
+| `estimate_book.py` says an appendix type is unknown | The type is not in the menu and is not an alias. | Run `python3 tools/estimate_book.py --types`; use a listed key or `generic`. |
+| The sizing estimate and the PDF differ by a lot | Text pages exclude notes, images, captions, and code; the PDF includes them, and dense tables may typeset differently. | Compare like with like, record the difference, and budget the missing space separately. Do not edit the estimate to match the PDF. |
 | `make epub-with-cover` fails | `images/cover.jpg` is missing. | Add the cover master or use `make epub`. |
 | `make pdf` or `make html` has no cover | No `images/cover.jpg`. | Add the cover; the proof builders then include it. |
 | Pandoc cannot find an image | The path is wrong relative to the chapter file. | Use `../images/...` from `chapters/`. Verify in EPUB and PDF. |
@@ -439,5 +467,6 @@ The genre document should answer: which modules are required, what counts as evi
 - Do not hand-edit the generated EPUB to add table captions or row headers; fix the Markdown and let `tools/table-accessibility.lua` run.
 - Do not claim the KDP source pages were rechecked when only the template's source snapshot was updated.
 - Do not claim that EPUBCheck proves the Kindle conversion will pass.
+- Do not present the sizing estimate as a measured page count or use it to overrule `make budget` and the PDF proof.
 - Do not delete a citation or a scholarly caveat to make the book look finished.
 - Do not commit secrets, restricted datasets, or third-party assets without a recorded rights basis.

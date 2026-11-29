@@ -17,8 +17,12 @@ The two measures are deliberately separate:
 The outline's budget table must have a header containing ``Component``,
 ``Words``, and ``Text pages``, and the outline must state a measure such as
 "500 words per text page". A row maps to a manuscript file when its component
-is ``Introduction``, ``Chapter N``, or ``Appendix X``. ``Front/back matter``
-and ``Total`` are handled separately.
+is ``Preface``, ``Introduction``, ``Chapter N``, or ``Appendix X``.
+``Front/back matter`` and ``Total`` are handled separately.
+
+The initial planning allowance is produced by ``tools/estimate_book.py``; its
+``--markdown`` table uses the aggregate rows this checker accepts. This tool
+compares that plan with the draft; it does not re-estimate the book.
 
 Usage:
     python3 tools/check_budget.py
@@ -149,6 +153,8 @@ def find_budget(text: str) -> Budget:
 
 def component_path(component: str, root: Path) -> Path | None:
     text = component.strip()
+    if text.lower() == "preface":
+        return root / "chapters" / "00-preface.md"
     if text.lower() == "introduction":
         return root / "chapters" / "00-introduction.md"
     match = re.fullmatch(r"chapter\s+(\d+)", text, re.IGNORECASE)

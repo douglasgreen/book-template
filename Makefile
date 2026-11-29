@@ -7,6 +7,7 @@
 #   make check-data         data-record and manuscript-table parity check
 #   make budget             body words vs. the outline budget (report)
 #   make budget-check       the same comparison, warnings fail
+#   make sizing             calibrated chapter, Introduction, and appendix estimate
 #   make test               tool unit tests
 #   make epub               reflowable EPUB 3 for KDP, without a cover
 #   make epub-with-cover    reflowable EPUB 3 with a cover for wide distribution
@@ -44,6 +45,9 @@ ACE ?= ace
 LINKCHECK ?= lychee
 DEDUPE_NOTES ?= 0
 EPUB_METADATA ?= tools/epub-metadata.xml
+# Options for `make sizing`, for example:
+# make sizing SIZING_ARGS="--chapters 30 --appendices documents,chronology,guide"
+SIZING_ARGS ?=
 
 # Output slug: the repository directory name, lowercased and hyphenated.
 # Override with: make BOOK=my-book epub
@@ -85,7 +89,7 @@ PROOF_DEPS := $(BUILD)/cover.html $(BUILD)/images/cover.jpg
 PROOF_INCLUDE := --include-before-body=$(BUILD)/cover.html
 endif
 
-.PHONY: all check check-data budget budget-check test epub epub-with-cover epubcheck epubcheck-with-cover ace linkcheck imagecheck cover pdf html clean
+.PHONY: all check check-data budget budget-check sizing test epub epub-with-cover epubcheck epubcheck-with-cover ace linkcheck imagecheck cover pdf html clean
 
 # `all` includes the optional EPUBCheck step. If EPUBCheck is not installed,
 # run `make epub pdf html` instead.
@@ -102,6 +106,9 @@ budget:
 
 budget-check:
 	$(PYTHON) tools/check_budget.py --strict
+
+sizing:
+	$(PYTHON) tools/estimate_book.py $(SIZING_ARGS)
 
 test:
 	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'

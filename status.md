@@ -67,7 +67,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 | Item | Decision or blocker | Owner | Next action |
 |---|---|---|---|
 | **Book subject and genre** | The demonstration is meta; a real book must choose a subject and a genre document. | Author | Fill the overview and name the genre document in `outline.md`. |
-| **Chapter count** | The demonstration has one chapter. | Author | Plan the real chapter count in `outline.md` before seeding. |
+| **Chapter count** | The demonstration has one chapter. | Author | Estimate the real count with `make sizing` or `python3 tools/estimate_book.py`, then record it in `outline.md` before seeding. |
 | **Cover** | No cover asset exists. The EPUB builds without one; KDP adds a marketing cover. | Author | Add `images/cover.jpg` and update `metadata.yaml` before release. |
 | **Data program** | Only the demonstration table exists. | Author | Plan the real tables in `outline.md` and `data/`. |
 | **Visual program** | No interior visuals are registered. | Author | Register the real maps, figures, and images in `visuals.md`. |
@@ -81,6 +81,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 
 | Date | Change | Stage affected |
 |---|---|---|
+| November 29, 2026 | Added calibrated book sizing: [`docs/sizing.md`](docs/sizing.md), `tools/estimate_book.py`, `make sizing`, tests, and the appendix type and genre planning menus; linked from design, process, outline, Kindle, and genre documents. | 0–2, 8–9 |
 | November 29, 2026 | Added 12 trade and practical genre documents; a budget checker (`make budget`); optional preface support; code, recipe, and checklist Kindle CSS; index, answer-key, consent, and legal-risk workflows; and text-page definitions. | 0–2, 5–9 |
 | November 29, 2026 | Review fixes: HTML-aware typography checks, heading parent checks, image/register checks, dedupe opt-in, table accessibility filter, EPUB accessibility metadata, data parity checker, and record reconciliation. | 0–2, 5–9 |
 | November 28, 2026 | Template created: documentation system, generic checker, build, demonstration manuscript, data and image scaffolds. | 0–2 |
