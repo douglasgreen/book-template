@@ -72,10 +72,16 @@
 │   └── pdf.css
 ├── tools/
 │   ├── check_book.py
+│   ├── check_data.py
 │   ├── test_check_book.py
+│   ├── test_check_data.py
+│   ├── test_epub_metadata.py
 │   ├── cover.template
 │   ├── dedupe-notes.lua
-│   └── epub-links.lua
+│   ├── epub-links.lua
+│   ├── epub-metadata.xml
+│   ├── epub_metadata.py
+│   └── table-accessibility.lua
 └── build/                    # generated, not committed
 ```
 
@@ -88,11 +94,15 @@ The directories `images/source/`, `images/maps/`, `images/figures/`, and `images
 | Command | What it does |
 |---|---|
 | `make check` | Runs `python3 tools/check_book.py --strict` over the manuscript. |
-| `make test` | Runs the checker's unit tests. |
+| `make check-data` | Runs `python3 tools/check_data.py --strict` over the CSV records and their manuscript tables. |
+| `make test` | Runs the checker, data-checker, and EPUB metadata tests. |
 | `make epub` | Builds the KDP EPUB 3 without a cover. |
 | `make epub-with-cover` | Builds a wide-distribution EPUB with the cover. Requires `images/cover.jpg`. |
 | `make epubcheck` | Validates the KDP EPUB with EPUBCheck. |
 | `make epubcheck-with-cover` | Validates the with-cover EPUB. |
+| `make ace` | Runs the DAISY ACE accessibility checker on the KDP EPUB. Requires `ace`. |
+| `make linkcheck` | Runs an external-link checker over `chapters/`. Requires `lychee` by default. |
+| `make imagecheck` | Probes publication images with ImageMagick and, when installed, `pngcheck`. |
 | `make cover` | Builds an 80% JPEG derivative from `images/cover.jpg`. Requires ImageMagick 7. |
 | `make pdf` | Builds a US Letter PDF proof. Includes the cover when it exists. |
 | `make html` | Builds a standalone browser proof. Includes the cover when it exists. |
@@ -115,6 +125,8 @@ All outputs go to `build/`, which is gitignored. Do not commit generated files.
 | **ImageMagick 7 (`magick`)** | For cover | Cover derivative. |
 | **WeasyPrint** | For PDF | Print HTML to PDF. |
 | **EPUBCheck** | Recommended | EPUB package validation. |
+| **ACE (`ace`)** | Recommended | EPUB accessibility check. |
+| **`lychee`** | Optional | External-link checking (`make linkcheck`). |
 | **Kindle Previewer 4** | Manual | Kindle conversion and visual checks. Windows/macOS, or use KDP Online Previewer. |
 | **`xmllint`, `pngcheck`** | Optional | Visual asset checks. |
 
@@ -129,23 +141,25 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 ### What it checks
 
 - **Manifest:** `chapters/00-introduction.md`; at least one chapter named `NN-chapter-N.md`; contiguous chapter numbers; at least one appendix named `appendix-a.md`, `appendix-b.md`, … with contiguous letters.
-- **Outline correspondence:** every manuscript file is linked from `outline.md`, and every `chapters/*.md` link in the outline exists. This is a warning, so `--strict` fails until the outline and files agree.
-- **Status correspondence:** every manuscript file is listed by name in `status.md`. This is a warning, so `--strict` fails until the status record covers the manifest.
-- **Headings:** exactly one level-one heading; no skipped heading levels; numbered `##` sections are sequential from 1; numbered `###` subsections are sequential within their section.
+- **Outline correspondence:** every manuscript file is linked from `outline.md`; every local outline link resolves; a specific `docs/genres/<genre>.md` link agrees with `metadata.yaml genre:`. These are warnings, so `--strict` fails until the plan and files agree.
+- **Status correspondence:** every manuscript file is named exactly and every local status link resolves. This is a warning, so `--strict` fails until the status record covers the manifest.
+- **Headings:** exactly one level-one heading; no skipped heading levels; numbered `##` sections are sequential from 1; numbered `###` subsections are sequential within their immediate numbered section; a numbered subsection under an unnumbered section is an error.
 - **Notes:** one combined namespace; descriptive keys with the correct prefix; missing, duplicate, and unused definitions; numeric keys; `ibid.`; nested references; citation notes without a “Used for:” annotation; content after the definitions; a separate Sources or References heading.
 - **Tables:** header and separator widths; row widths; empty tables; captions; textual references; bold leading cells.
-- **Typography:** straight quotation marks and apostrophes; three periods instead of an ellipsis; non-breaking spaces; hard breaks; tabs; hyphenated number ranges; double hyphens.
+- **Typography:** straight quotation marks and apostrophes in prose; three periods instead of an ellipsis; non-breaking spaces; hard breaks; tabs; hyphenated number ranges; double hyphens. Raw HTML tags are blanked first, so attribute delimiters such as `alt="..."` are not reported.
 - **Links:** local Markdown links resolve; heading anchors exist.
-- **Word count:** body words, excluding notes and fenced code.
+- **Images and visuals:** local image targets exist; alt text is present, 140 characters or fewer, and marked decorative with `alt=""`; a meaningful image appears in `visuals.md`; manuscript alt text matches the register; produced/verified register assets exist; the cover is not embedded in the manuscript; visual IDs promised in the outline appear in the register and vice versa.
+- **Word count:** body words: prose, headings, table cells, table captions, and table source/notes lines; excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code.
 
 ### What it does not check
 
 - Whether evidence supports a claim.
 - Whether a quotation matches its edition.
 - Whether a scene is documented.
-- Whether the visual register matches actual assets.
 - Whether a table fits a typeset page or a Kindle screen.
+- Whether a register caption, source line, or credit matches the asset's actual content.
 - Whether rendered note links and return links work.
+- Whether the data in a verified CSV is true; `check_data.py` checks record consistency, not the source.
 - Whether the book is ready to publish.
 
 Those are Stage 7 and Stage 9 checks in [`docs/writing-process.md`](docs/writing-process.md). A passing checker means the Markdown is structurally sound, not that the book is checked.
@@ -166,7 +180,7 @@ Report codes such as `note-missing-definition`, `table-ragged`, `outline-missing
 
 ### Tests
 
-Run the checker's tests with:
+Run the tool tests with:
 
 ```bash
 make test
@@ -175,6 +189,24 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
 Add a failing test before changing a check. Keep the checker's report codes stable; they are referenced by the docs and by review notes.
+
+### The data checker
+
+`tools/check_data.py` validates each `data/<owner>/` record:
+
+- the required README, contract, ledger, cell, checks, and exceptions files;
+- CSV headers, non-empty values, unique `(row_id, column_id)` pairs, status vocabulary, and ledger/cell cross-references;
+- `panel = —` when the table has no panels;
+- ledger row count, cell column count, and row labels against the captioned manuscript table.
+
+```bash
+make check-data                              # strict full check
+python3 tools/check_data.py                  # errors fail
+python3 tools/check_data.py --strict         # warnings also fail
+python3 tools/check_data.py --json           # machine-readable report
+```
+
+`make check` stays Markdown-focused; `make check-data` is the Stage 5/8 data gate. A passing data check does not prove that a value is true, only that the record and the printed table agree.
 
 ---
 
@@ -203,14 +235,20 @@ The EPUB target adds:
 ```make
 --split-level=1
 --lua-filter=tools/epub-links.lua
---lua-filter=tools/dedupe-notes.lua
+--lua-filter=tools/table-accessibility.lua
 --css=styles/epub.css
 ```
 
+`DEDUPE_NOTES=1` adds `--lua-filter=tools/dedupe-notes.lua` before the table filter. The default is off.
+
 - `--split-level=1` makes each level-one heading its own spine item.
 - `epub-links.lua` strips parent-relative repository links such as `../README.md` from the EPUB. Those links are for editorial navigation, not the reader.
-- `dedupe-notes.lua` prints each distinct note once and replaces later references with a link to the first note. This reduces repeated note text but has a backlink limitation described in [`docs/kindle.md`](docs/kindle.md#93-the-repeated-note-problem). Test repeated notes in Kindle Previewer before release.
+- `table-accessibility.lua` moves a following `**Caption.**` paragraph into the table caption and promotes a bold leading body cell to `<th scope="row">`. It runs after the other filters and applies to HTML, PDF, and EPUB.
+- `dedupe-notes.lua` is opt-in. It prints each distinct note once and replaces later references with a link to the first note. It has a backlink limitation and a cross-chapter body-text collision risk described in [`docs/kindle.md`](docs/kindle.md#93-the-repeated-note-problem). Test repeated notes in Kindle Previewer before enabling it.
+- `tools/epub_metadata.py` injects the accessibility metadata from `tools/epub-metadata.xml` into the EPUB package document, adds the package `xml:lang`, and adds the DPUB ARIA roles that Pandoc omits for the TOC, note references, and notes. Pandoc 3.1.11 does not emit arbitrary `schema:` metadata itself. EPUBCheck and ACE verify the resulting package.
 - `styles/epub.css` deliberately leaves body typography to the reader. Do not add a body font, size, line height, color, background, or justification.
+
+The chapter list is built with a strict `NN-chapter-N.md` filter. A file such as `my-chapter-notes.md` is not included in the build; the checker warns about it as an extra file. Do not loosen the Makefile glob to make a stray file build.
 
 ### Cover policy
 
@@ -255,7 +293,7 @@ Keep the EPUB sheet stricter than the proof sheets. A style that looks good in t
 6. **Update coupled records together.** When scope, structure, a visual, or a table changes, update `outline.md`, the affected chapter or appendix, `status.md`, and `visuals.md` or `data/` in the same change.
 7. **Do not claim a check you did not run.** A passing `make check` is not a fact-check. An EPUB build is not a Kindle Previewer pass.
 8. **Do not commit restricted data.** Follow [`docs/data.md`](docs/data.md) and [`docs/visuals.md`](docs/visuals.md#8-rights-and-provenance).
-9. **Keep the template runnable.** `make check`, `make test`, and `make epub` should pass on a clean checkout. If you add a required file or tool, update the docs and the checker.
+9. **Keep the template runnable.** `make check`, `make check-data`, `make test`, and `make epub` should pass on a clean checkout. If you add a required file or tool, update the docs and the checker.
 10. **Prefer the dedicated tools.** Read and edit repository files with the file tools, not shell redirection, unless a shell command is the right tool for the job.
 
 ---
@@ -282,7 +320,7 @@ A chapter file that is added to `chapters/` without an outline entry and a statu
 4. Use the note prefix `app-<letter>-`.
 5. If the appendix contains data tables, create `data/appendix-<letter>/` following [`docs/data.md`](docs/data.md).
 6. If it contains visuals, add register rows to `visuals.md` following [`docs/visuals.md`](docs/visuals.md).
-7. Run `make check`. The checker requires contiguous appendix letters starting at `a`.
+7. Run `make check` and, when the appendix contains a data table, `make check-data`. The checker requires contiguous appendix letters starting at `a`.
 
 Appendices are lettered, not numbered. Adding an appendix does not renumber the chapters or the other appendices.
 
@@ -310,16 +348,16 @@ The genre document should answer: which modules are required, what counts as evi
 3. Put the editable master in `images/source/` and the publication asset in `images/maps/`, `images/figures/`, or `images/photos/`.
 4. Add the caption, source line, credit, and alt text to the manuscript as HTML.
 5. Test at 3.5 inches and in grayscale.
-6. Run `make check` and build the EPUB/PDF to verify the image path.
+6. Run `make check`, `make imagecheck`, and build the EPUB/PDF to verify the image path.
 
 ### Table
 
 1. Write the table's claim and contract in `data/<owner>/contract.md`.
 2. Create the ledger and cell files following [`docs/data.md`](docs/data.md).
-3. Verify every cell and record the checks.
+3. Verify every cell, including every row-label cell, and record the checks.
 4. Draft the Markdown table from the verified data, with a caption, source line, and textual reference.
 5. Test at the Kindle font size and split it if it fails.
-6. Update `outline.md` and `status.md`.
+6. Run `make check-data`; update `outline.md` and `status.md`.
 
 ---
 
@@ -338,13 +376,20 @@ The genre document should answer: which modules are required, what counts as evi
 | `hyphen-range` | A number range uses a hyphen. | Use an en dash: 1861–65. |
 | `table-reference` | A captioned table is never cited in the text. | Cite it by number before or after the table. |
 | `table-leading-cell` | A body row's first cell is not bold. | Bold the leading cell. |
+| `outline-link-missing` | A local link in `outline.md` does not resolve. | Repair the path or remove the promise. |
+| `status-link-missing` / `status-missing-entry` | A status link is broken or a manuscript file is not named exactly. | Use the exact `chapters/...` path. |
+| `metadata-genre` | `metadata.yaml genre:` does not match the specific genre document named in the outline. | Set the field to the document stem, such as `history`. |
+| `image-missing` / `image-alt-missing` / `image-alt-length` | The image path is wrong, alt text is absent, or alt text exceeds 140 characters. | Fix the path and alt text; use `alt=""` only for decorative images. |
+| `visual-not-registered` / `visual-promise-missing` / `visual-not-in-outline` / `visual-alt-mismatch` / `visual-asset-missing` | The manuscript image and `visuals.md` disagree, a promised visual is missing, or a produced asset is absent. | Add or correct the register row, the outline promise, and the asset. |
+| `cover-in-manuscript` | The marketing cover appears in a chapter. | Remove it; KDP adds the cover during title setup. |
+| `data-row-count` / `data-column-count` / `data-row-label` | The ledger or cell file disagrees with the printed table. | Rebuild the table from the record or correct the record; run `make check-data`. |
 | `make epub-with-cover` fails | `images/cover.jpg` is missing. | Add the cover master or use `make epub`. |
 | `make pdf` or `make html` has no cover | No `images/cover.jpg`. | Add the cover; the proof builders then include it. |
 | Pandoc cannot find an image | The path is wrong relative to the chapter file. | Use `../images/...` from `chapters/`. Verify in EPUB and PDF. |
 | EPUBCheck reports a missing resource | A local link points outside the EPUB package. | Use the EPUB links filter for repository links; keep reader-facing links internal. |
 | Kindle Previewer is unavailable | It runs on Windows/macOS. | Use KDP Online Previewer or a supported machine. |
 | WeasyPrint fails on fonts | A font is missing. | Install the font or change the PDF stylesheet to an available family. |
-| WeasyPrint warns about `gap` and `overflow-x` | Pandoc's default HTML template includes a small CSS block for multi-column layouts that WeasyPrint does not support. | No action; the rules are ignored and do not affect the PDF. |
+| WeasyPrint warns about `gap` and `overflow-x` | Pandoc's default HTML template includes a small CSS block for multi-column layouts that WeasyPrint does not support. `styles/html.css` also has a screen-only `overflow-x` rule, but the PDF build links `styles/pdf.css`, not `html.css`. | No action; the rules are ignored and do not affect the PDF. |
 | Output file has the wrong name | The directory name is not the desired slug. | Run `make BOOK=my-book epub`. |
 
 ---
@@ -358,6 +403,8 @@ The genre document should answer: which modules are required, what counts as evi
 - Do not add a cover to the KDP EPUB; KDP adds the marketing cover.
 - Do not use fixed body typography in `styles/epub.css`.
 - Do not use an image of a table. Use HTML.
+- Do not hand-edit the generated EPUB to add table captions or row headers; fix the Markdown and let `tools/table-accessibility.lua` run.
+- Do not claim the KDP source pages were rechecked when only the template's source snapshot was updated.
 - Do not claim that EPUBCheck proves the Kindle conversion will pass.
 - Do not delete a citation or a scholarly caveat to make the book look finished.
 - Do not commit secrets, restricted datasets, or third-party assets without a recorded rights basis.

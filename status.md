@@ -2,7 +2,7 @@
 
 **Current stage:** 2 — Seeded (demonstration)
 
-**Last updated:** November 28, 2026
+**Last updated:** November 29, 2026
 
 **Next action:** Replace the demonstration outline and chapters with the real book, or use the sample to test the build and then reset the status.
 
@@ -20,10 +20,10 @@
 | **3** Research each unit | Not started | — | Build the evidence trail for the real book. |
 | **4** Draft the prose | Not started | — | Research must be usable first. |
 | **5** Build the data tables | Demonstration only | `data/appendix-b/` has a verified demonstration table; no real data program exists. | Plan and verify the real tables. |
-| **6** Produce the visuals | No visuals registered | `visuals.md` has the register template. | Register the real visual program. |
+| **6** Produce the visuals | No interior visuals registered | `visuals.md` has the register template. The cover is recorded separately in `images/cover.md`. | Register the real visual program. |
 | **7** Check each unit | Not started | — | Draft must be complete. |
 | **8** Integrate the book | Not started | — | Unit checks must be complete. |
-| **9** Build and release | Not started | — | Integration must be complete. |
+| **9** Build and release | Not started | — | Integration must be complete; recheck KDP sources before upload (source snapshot 2026-11, not yet rechecked). |
 
 ---
 
@@ -45,7 +45,7 @@ The authoritative stage vocabulary is `planned`, `seeded`, `researched`, `drafte
 
 | Dataset | Owner | Status | Printed table | Blockers |
 |---|---|---|---|---|
-| [`data/appendix-b/`](data/appendix-b/README.md) | Appendix B | `verified` | App. B, Table 1 | Demonstration data; replace with the real table contract and verified cells. |
+| [`data/appendix-b/`](data/appendix-b/README.md) | Appendix B | `verified` | App. B, Table 1 | Demonstration data; replace with the real table contract and verified cells. `make check-data` passes. |
 
 Data status vocabulary: `not_started`, `unverified`, `verified`, `n_a`, `not_applicable`, `pending_image`, `pending_paywall`, `pending_print`, `reserve`. See [`docs/data.md`](docs/data.md#6-status-vocabulary).
 
@@ -55,7 +55,9 @@ Data status vocabulary: `not_started`, `unverified`, `verified`, `n_a`, `not_app
 
 | Visual | Owner | Status | Blockers |
 |---|---|---|---|
-| — | — | — | No visuals are registered for the demonstration. |
+| — | — | — | No interior visuals are registered for the demonstration. |
+
+The marketing cover is not an interior visual. It is recorded in [`images/cover.md`](images/cover.md) and is excluded from this table and from `visuals.md` counts.
 
 Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`docs/visuals.md`](docs/visuals.md#3-the-visual-register).
 
@@ -69,9 +71,10 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 | **Chapter count** | The demonstration has one chapter. | Author | Plan the real chapter count in `outline.md` before seeding. |
 | **Cover** | No cover asset exists. The EPUB builds without one; KDP adds a marketing cover. | Author | Add `images/cover.jpg` and update `metadata.yaml` before release. |
 | **Data program** | Only the demonstration table exists. | Author | Plan the real tables in `outline.md` and `data/`. |
-| **Visual program** | No visuals are registered. | Author | Register the real maps, figures, and images in `visuals.md`. |
+| **Visual program** | No interior visuals are registered. | Author | Register the real maps, figures, and images in `visuals.md`. |
 | **Rights** | The template is CC0; third-party assets need their own rights basis. | Author | Record each asset's rights before publication. |
 | **Kindle Previewer** | Not run; the template build has not been tested on a Kindle device. | Production | Run Kindle Previewer 4 or KDP Online Previewer at release. |
+| **KDP source recheck** | Source snapshot is 2026-11 (KPG 2026.3 and the November 2026 KDP reference); live pages have not been rechecked since compilation. | Production | Recheck the KDP Help pages and guidelines before upload; record the date here and in `docs/kindle.md`. |
 
 ---
 
@@ -79,6 +82,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 
 | Date | Change | Stage affected |
 |---|---|---|
+| November 29, 2026 | Review fixes: HTML-aware typography checks, heading parent checks, image/register checks, dedupe opt-in, table accessibility filter, EPUB accessibility metadata, data parity checker, and record reconciliation. | 0–2, 5–9 |
 | November 28, 2026 | Template created: documentation system, generic checker, build, demonstration manuscript, data and image scaffolds. | 0–2 |
 
 Add a row for every substantive change to the outline, a manuscript file, a table, a visual, or the release. Do not use the change log as a substitute for the file status table.

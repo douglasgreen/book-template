@@ -4,8 +4,14 @@
 This is a Markdown-level checker, not a build. It verifies the things that can
 be established before rendering: the file manifest, outline correspondence,
 headings, the combined footnote namespace, pipe-table shape, local links,
-house typography, and word counts. It does not verify that a citation supports
-a claim, that a scene is documented, or that a table fits a typeset page.
+image references and visual-register parity, house typography, and word
+counts. It does not verify that a citation supports a claim, that a scene is
+documented, or that a table fits a typeset page.
+
+Body words are prose, headings, table cells, table captions, and table
+source/notes lines. Image captions, image alt text, footnote definitions,
+link destinations, and fenced or inline code are excluded. Data-record
+consistency is checked separately by tools/check_data.py.
 
 The manifest is discovered from chapters/:
 
@@ -40,6 +46,15 @@ CHAPTERS = "chapters"
 INTRO_NAME = "00-introduction.md"
 CHAPTER_RE = re.compile(r"^(\d+)-chapter-(\d+)\.md$")
 APPENDIX_RE = re.compile(r"^appendix-([a-z])\.md$")
+
+# Raw HTML is allowed in the manuscript for figures, tables, and other
+# structural markup. Blank tags and comments before typography checks so
+# attribute delimiters such as alt="..." are not reported as straight quotes.
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+HTML_TAG_RE = re.compile(
+    r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>",
+    re.DOTALL,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -264,11 +279,20 @@ def expected_prefix(path: Path) -> str | None:
 # Masking and parsing
 
 
+def blank_preserving_newlines(match: re.Match[str]) -> str:
+    """Replace matched text with spaces, preserving newlines and length."""
+    return re.sub(r"[^\n]", " ", match.group(0))
+
+
 def mask_document(text: str) -> list[str]:
-    """Return lines with code spans, link targets, and URLs blanked out.
+    """Return lines with code spans, raw HTML, link targets, and URLs blanked.
 
     Length is preserved so column positions and line numbers remain valid.
+    Raw HTML tags are blanked as a unit, including multi-line tags, so an
+    attribute delimiter such as alt="..." is not mistaken for prose typography.
     """
+    text = HTML_COMMENT_RE.sub(blank_preserving_newlines, text)
+    text = HTML_TAG_RE.sub(blank_preserving_newlines, text)
     lines = text.splitlines()
     out: list[str] = []
     in_fence = False
@@ -318,7 +342,7 @@ def parse_document(path: Path) -> Doc:
 
     doc.headings = parse_headings(masked)
     doc.tables = parse_tables(lines, masked)
-    doc.words = count_words(masked, doc.defs)
+    doc.words = count_words(text, doc.defs)
     return doc
 
 
@@ -331,7 +355,9 @@ def parse_headings(masked: list[str]) -> list[Heading]:
         level = len(match.group(1))
         text = match.group(2).strip()
         number = None
-        numbered = re.match(r"^(\d+(?:\.\d+)*)\.\s+", text)
+        numbered = re.match(r"^(\d+(?:\.\d+)+)\.?\s+", text)
+        if not numbered:
+            numbered = re.match(r"^(\d+)\.\s+", text)
         if numbered:
             number = tuple(int(part) for part in numbered.group(1).split("."))
         headings.append(Heading(level=level, text=text, line=i, number=number))
@@ -381,8 +407,33 @@ def parse_tables(lines: list[str], masked: list[str]) -> list[Table]:
     return tables
 
 
-def count_words(lines: list[str], defs: dict[str, int]) -> int:
-    """Count body words, excluding fenced code and footnote definitions."""
+def count_words(text: str, defs: dict[str, int]) -> int:
+    """Count body words for the text-page budget.
+
+    Body words are prose, headings, table cells, table captions, and table
+    source/notes lines. Image captions, image alt text, footnote definitions,
+    link destinations, and fenced or inline code are excluded.
+    """
+    text = HTML_COMMENT_RE.sub(blank_preserving_newlines, text)
+    text = re.sub(
+        r"<figcaption\b[^>]*>.*?</figcaption>",
+        blank_preserving_newlines,
+        text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    text = re.sub(
+        r"!\[[^\]]*\]\([^)]*\)", blank_preserving_newlines, text
+    )
+    text = HTML_TAG_RE.sub(blank_preserving_newlines, text)
+    text = re.sub(
+        r"\]\([^)]*\)",
+        lambda m: "](" + " " * (len(m.group(0)) - 3) + ")",
+        text,
+    )
+    text = re.sub(r"https?://\S+", blank_preserving_newlines, text)
+    text = re.sub(r"`[^`]*`", blank_preserving_newlines, text)
+    lines = text.splitlines()
+
     text_lines: list[str] = []
     in_fence = False
     fence = ""
@@ -434,6 +485,102 @@ def strip_code_for_links(text: str) -> str:
     return "\n".join(lines)
 
 
+LINK_TARGET_RE = re.compile(
+    r"\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+[\"'][^)]*[\"'])?\s*\)"
+)
+MARKDOWN_IMAGE_RE = re.compile(
+    r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\"'][^)]*[\"'])?\)"
+)
+HTML_IMAGE_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE | re.DOTALL)
+HTML_ATTR_RE = re.compile(
+    r"""\b(src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""",
+    re.IGNORECASE,
+)
+VISUAL_ID_RE = re.compile(
+    r"\b(?:ch\d+|app-[a-z])-(?:map|figure|image|diagram|chart|facsimile)-\d+\b"
+)
+
+
+@dataclass
+class ImageRef:
+    line: int
+    src: str
+    alt: str | None
+    html: bool
+
+
+def local_links(text: str) -> list[tuple[int, str]]:
+    """Return (line, target) for local Markdown links, excluding anchors."""
+    found: list[tuple[int, str]] = []
+    for i, line in enumerate(strip_code_for_links(text).splitlines(), start=1):
+        for match in LINK_TARGET_RE.finditer(line):
+            target = match.group(1).strip()
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1]
+            if not target or target.startswith(
+                ("http://", "https://", "mailto:", "tel:", "#")
+            ):
+                continue
+            found.append((i, target))
+    return found
+
+
+def mentions_path(text: str, path: Path, root: Path) -> bool:
+    """Return True when a status/plan record names this exact file."""
+    names = [path.name]
+    try:
+        names.append(path.relative_to(root).as_posix())
+    except ValueError:
+        names.append(str(path))
+    for name in names:
+        pattern = rf"(?<![\w.-]){re.escape(name)}(?![\w.-])"
+        if re.search(pattern, text):
+            return True
+    for _, target in local_links(text):
+        target_path = (root / target.partition("#")[0]).resolve()
+        if target_path == path.resolve():
+            return True
+    return False
+
+
+def html_attributes(tag: str) -> dict[str, str]:
+    attributes: dict[str, str] = {}
+    for match in HTML_ATTR_RE.finditer(tag):
+        value = next(
+            (group for group in match.groups()[1:] if group is not None), ""
+        )
+        attributes[match.group(1).lower()] = value
+    return attributes
+
+
+def image_references(text: str) -> list[ImageRef]:
+    references: list[ImageRef] = []
+    for match in MARKDOWN_IMAGE_RE.finditer(text):
+        line = text.count("\n", 0, match.start()) + 1
+        references.append(
+            ImageRef(
+                line=line,
+                src=match.group(2).strip(),
+                alt=match.group(1),
+                html=False,
+            )
+        )
+    for match in HTML_IMAGE_RE.finditer(text):
+        attributes = html_attributes(match.group(0))
+        src = attributes.get("src")
+        if src is None:
+            continue
+        line = text.count("\n", 0, match.start()) + 1
+        references.append(
+            ImageRef(line=line, src=src.strip(), alt=attributes.get("alt"), html=True)
+        )
+    return references
+
+
+def normalize_text(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip()
+
+
 # ---------------------------------------------------------------------------
 # Checks
 
@@ -443,6 +590,8 @@ class Checker:
         self.root = root
         self.issues: list[Issue] = []
         self.stats = Stats()
+        self._visual_register: dict[str, dict[str, str]] | None = None
+        self._visual_rows: list[dict[str, str]] | None = None
 
     def add(self, level: str, code: str, path: Path, line: int, message: str) -> None:
         self.issues.append(Issue(level, code, path, line, message))
@@ -460,6 +609,7 @@ class Checker:
         self.check_typography(doc)
         self.check_definitions(doc)
         self.check_links(doc)
+        self.check_images(doc)
 
     def check_title(self, doc: Doc) -> None:
         first = next((i for i, line in enumerate(doc.lines) if line.strip()), None)
@@ -488,6 +638,7 @@ class Checker:
     def check_headings(self, doc: Doc) -> None:
         previous = 0
         numbered_h2: list[Heading] = []
+        current_h2: Heading | None = None
         for heading in doc.headings:
             if previous and heading.level > previous + 1:
                 self.add(
@@ -498,25 +649,38 @@ class Checker:
                     f"heading level jumps from {previous} to {heading.level}",
                 )
             previous = heading.level
-            if heading.level == 2 and heading.number and len(heading.number) == 1:
-                numbered_h2.append(heading)
+            if heading.level == 1:
+                current_h2 = None
+            elif heading.level == 2:
+                current_h2 = heading
+                if heading.number and len(heading.number) == 1:
+                    numbered_h2.append(heading)
             if heading.level == 3 and heading.number and len(heading.number) == 2:
-                if not numbered_h2:
+                if current_h2 is None:
                     self.add(
                         "error",
                         "subsection-orphan",
                         doc.path,
                         heading.line,
-                        "numbered subsection has no numbered section",
+                        "numbered subsection has no level-two section heading",
                     )
-                elif heading.number[0] != numbered_h2[-1].number[0]:
+                elif not current_h2.number or len(current_h2.number) != 1:
+                    self.add(
+                        "error",
+                        "subsection-parent",
+                        doc.path,
+                        heading.line,
+                        f"numbered subsection {heading.number[0]}.{heading.number[1]} "
+                        f"is under unnumbered section {current_h2.text!r}",
+                    )
+                elif heading.number[0] != current_h2.number[0]:
                     self.add(
                         "error",
                         "subsection-parent",
                         doc.path,
                         heading.line,
                         f"subsection {heading.number[0]}.{heading.number[1]} "
-                        f"is under section {numbered_h2[-1].number[0]}",
+                        f"is under section {current_h2.number[0]}",
                     )
         if numbered_h2:
             expected = list(range(1, len(numbered_h2) + 1))
@@ -683,7 +847,8 @@ class Checker:
                     i,
                     "use an ordinary space",
                 )
-            if line.rstrip("\n").endswith("  "):
+            original = doc.lines[i - 1]
+            if original.strip() and original.rstrip("\n").endswith("  "):
                 self.add(
                     "warning",
                     "hard-break",
@@ -701,7 +866,7 @@ class Checker:
                     i,
                     "use an en dash in a range",
                 )
-            for match in re.finditer(r"(?<![\w-])(\d{4})-(\d{2}|\d{4})(?![\w-])", line):
+            for match in re.finditer(r"(?<![\w-])(\d{4})-(\d{1,4})(?![\w-])", line):
                 tail = line[match.start() : match.end() + 1]
                 if re.match(r"\d{4}-\d{2}-\d{2}", tail):
                     continue
@@ -712,7 +877,7 @@ class Checker:
                     i,
                     f"use an en dash in the range {match.group(0)}",
                 )
-            if re.search(r"(?<!-)(?<!---)--(?!-)(?!-)", line):
+            if re.search(r"(?<!-)--(?!-)", line):
                 self.add(
                     "warning",
                     "double-hyphen",
@@ -850,6 +1015,182 @@ class Checker:
                 f"link anchor not found in target: {target}",
             )
 
+    def visual_rows(self) -> list[dict[str, str]]:
+        """Return the interior-visual register rows from visuals.md."""
+        if self._visual_rows is not None:
+            return self._visual_rows
+        self._visual_rows = []
+        path = self.root / "visuals.md"
+        if not path.exists():
+            return self._visual_rows
+        text = path.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        masked = mask_document(text)
+        for table in parse_tables(lines, masked):
+            header = [cell.lower() for cell in split_row(masked[table.start - 1])]
+            try:
+                id_index = header.index("id")
+                asset_index = header.index("asset")
+                status_index = header.index("status")
+                alt_index = header.index("alt")
+            except ValueError:
+                continue
+            for line, cells in table.rows:
+                if len(cells) <= max(id_index, asset_index, status_index, alt_index):
+                    continue
+                self._visual_rows.append(
+                    {
+                        "id": cells[id_index].strip().strip("`"),
+                        "asset": cells[asset_index].strip().strip("`"),
+                        "status": cells[status_index].strip().strip("`"),
+                        "alt": normalize_text(cells[alt_index]),
+                        "line": str(line),
+                    }
+                )
+        return self._visual_rows
+
+    def load_visual_register(self) -> dict[str, dict[str, str]]:
+        """Return asset path -> register fields from visuals.md."""
+        if self._visual_register is not None:
+            return self._visual_register
+        self._visual_register = {}
+        for row in self.visual_rows():
+            asset = row.get("asset", "")
+            if not asset or asset in ("—", "–", "-"):
+                continue
+            self._visual_register[asset] = row
+        return self._visual_register
+
+    def check_visual_promises(self, outline_text: str) -> None:
+        """Compare visual IDs promised in the outline with the register."""
+        rows = self.visual_rows()
+        if not rows and not VISUAL_ID_RE.search(outline_text):
+            return
+        register_ids = {
+            row.get("id", "")
+            for row in rows
+            if row.get("id", "") not in ("", "—", "–", "-")
+        }
+        outline_ids = set(VISUAL_ID_RE.findall(strip_code_for_links(outline_text)))
+        outline = self.root / "outline.md"
+        for visual_id in sorted(outline_ids - register_ids):
+            line = next(
+                (
+                    i
+                    for i, text_line in enumerate(outline_text.splitlines(), start=1)
+                    if visual_id in text_line
+                ),
+                1,
+            )
+            self.add(
+                "warning",
+                "visual-promise-missing",
+                outline,
+                line,
+                f"outline promises visual {visual_id!r} but visuals.md has no row",
+            )
+        for visual_id in sorted(register_ids - outline_ids):
+            row = next(row for row in rows if row.get("id") == visual_id)
+            self.add(
+                "warning",
+                "visual-not-in-outline",
+                self.root / "visuals.md",
+                int(row.get("line", "1")),
+                f"visuals.md registers {visual_id!r} but the outline does not "
+                "name it",
+            )
+
+    def check_images(self, doc: Doc) -> None:
+        references = image_references(strip_code_for_links(doc.text))
+        if not references:
+            return
+        register = self.load_visual_register()
+        for reference in references:
+            source = reference.src
+            if source.startswith(("http://", "https://", "data:", "#")):
+                continue
+            local_source = source.split("#", 1)[0].split("?", 1)[0]
+            target_path = (doc.path.parent / local_source).resolve()
+            try:
+                shown = target_path.relative_to(self.root).as_posix()
+            except ValueError:
+                shown = local_source
+            if target_path.name == "cover.jpg" and target_path.parent.name == "images":
+                self.add(
+                    "error",
+                    "cover-in-manuscript",
+                    doc.path,
+                    reference.line,
+                    "the marketing cover must not be included in the manuscript",
+                )
+            if not target_path.exists():
+                self.add(
+                    "error",
+                    "image-missing",
+                    doc.path,
+                    reference.line,
+                    f"image target does not exist: {source}",
+                )
+            if reference.alt is None:
+                self.add(
+                    "warning",
+                    "image-alt-missing",
+                    doc.path,
+                    reference.line,
+                    "image has no alt attribute; use alt=\"\" only if decorative",
+                )
+                continue
+            alt = normalize_text(reference.alt)
+            if len(alt) > 140:
+                self.add(
+                    "warning",
+                    "image-alt-length",
+                    doc.path,
+                    reference.line,
+                    f"alt text is {len(alt)} characters; keep it to 140 or fewer",
+                )
+            if not alt:
+                continue
+            entry = register.get(shown) or register.get(local_source)
+            if entry is None:
+                self.add(
+                    "warning",
+                    "visual-not-registered",
+                    doc.path,
+                    reference.line,
+                    f"image {shown} has no row in visuals.md",
+                )
+            else:
+                registered_alt = normalize_text(entry.get("alt", ""))
+                if registered_alt and registered_alt not in ("—", "–", "-"):
+                    if registered_alt != alt:
+                        self.add(
+                            "warning",
+                            "visual-alt-mismatch",
+                            doc.path,
+                            reference.line,
+                            "manuscript alt text differs from the visual register",
+                        )
+
+    def check_visual_register(self) -> None:
+        register = self.load_visual_register()
+        if not register:
+            return
+        path = self.root / "visuals.md"
+        for asset, entry in sorted(register.items()):
+            status = entry.get("status", "").strip("`")
+            if status not in ("produced", "verified"):
+                continue
+            target_path = (self.root / asset).resolve()
+            if not target_path.exists():
+                self.add(
+                    "error",
+                    "visual-asset-missing",
+                    path,
+                    int(entry.get("line", "1")),
+                    f"register status is {status!r} but the asset does not exist: {asset}",
+                )
+
     # -- cross-file checks -------------------------------------------------
 
     def check_notes(self, docs: list[Doc]) -> None:
@@ -920,14 +1261,23 @@ class Checker:
                 "outline.md is missing; the book plan is required",
             )
             return
-        text = strip_code_for_links(outline.read_text(encoding="utf-8"))
+        text = outline.read_text(encoding="utf-8")
         links: dict[Path, int] = {}
-        for i, line in enumerate(text.splitlines(), start=1):
-            for match in re.finditer(
-                r"\]\((chapters/[^)\s#]+\.md)(?:#[^)]*)?\)", line
-            ):
-                target = (self.root / match.group(1)).resolve()
-                links.setdefault(target, i)
+        for line, target in local_links(text):
+            path_part = unquote(target.partition("#")[0])
+            if not path_part:
+                continue
+            target_path = (self.root / path_part).resolve()
+            if path_part.startswith("chapters/") and target_path.suffix == ".md":
+                links.setdefault(target_path, line)
+            if not target_path.exists():
+                self.add(
+                    "warning",
+                    "outline-link-missing",
+                    outline,
+                    line,
+                    f"outline link target does not exist: {target}",
+                )
         manifest_set = {path.resolve() for path in manifest}
         for path in manifest:
             if path.resolve() not in links:
@@ -948,6 +1298,38 @@ class Checker:
                     f"outline links to a file that is not in the manifest: "
                     f"{target.name}",
                 )
+        self.check_metadata_genre(text)
+        self.check_visual_promises(text)
+
+    def check_metadata_genre(self, outline_text: str) -> None:
+        metadata = self.root / "metadata.yaml"
+        if not metadata.exists():
+            return
+        text = metadata.read_text(encoding="utf-8")
+        match = re.search(r"^genre:\s*(.+?)\s*$", text, re.MULTILINE)
+        if not match:
+            return
+        genre = match.group(1).strip().strip("\"'")
+        genre_slug = re.sub(r"[^a-z0-9]+", "-", genre.lower()).strip("-")
+        references = [
+            name
+            for name in re.findall(
+                r"docs/genres/([a-z0-9-]+)\.md",
+                strip_code_for_links(outline_text),
+            )
+            if name != "readme"
+        ]
+        if not references or genre_slug in references:
+            return
+        line = text.count("\n", 0, match.start()) + 1
+        self.add(
+            "warning",
+            "metadata-genre",
+            metadata,
+            line,
+            f"genre {genre!r} does not match the outline genre document(s): "
+            f"{', '.join(references)}",
+        )
 
     def check_status(self, manifest: list[Path]) -> None:
         status = self.root / "status.md"
@@ -961,8 +1343,20 @@ class Checker:
             )
             return
         text = status.read_text(encoding="utf-8")
+        for line, target in local_links(text):
+            path_part = unquote(target.partition("#")[0])
+            if not path_part:
+                continue
+            if not (self.root / path_part).exists():
+                self.add(
+                    "warning",
+                    "status-link-missing",
+                    status,
+                    line,
+                    f"status link target does not exist: {target}",
+                )
         for path in manifest:
-            if path.name not in text and str(path) not in text:
+            if not mentions_path(text, path, self.root):
                 self.add(
                     "warning",
                     "status-missing-entry",
@@ -1034,6 +1428,7 @@ def run(
                     )
         checker.check_outline(paths or [])
         checker.check_status(paths or [])
+        checker.check_visual_register()
     return checker
 
 

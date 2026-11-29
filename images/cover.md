@@ -2,6 +2,8 @@
 
 **Status:** Planned. The template ships without a cover image.
 
+`visuals.md` records interior maps, figures, and images. This file is the cover's production and rights record; the cover is not counted as an interior visual.
+
 Add `cover.jpg` to this directory and fill in this record before release.
 
 ## Master asset

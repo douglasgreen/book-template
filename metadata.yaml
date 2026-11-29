@@ -7,6 +7,10 @@ language: "en-US"
 lang: "en-US"
 genre: "general non-fiction"
 cover-image-alt: "Front cover of The Template Book by Author Name."
+# Accessibility metadata lives in tools/epub-metadata.xml and is injected into
+# the EPUB package document by tools/epub_metadata.py. Update that file before
+# release; do not claim accessModeSufficient="textual" if an image carries an
+# argument that the alt text and prose do not convey.
 # The KDP EPUB omits the cover by design; KDP adds the marketing cover
 # uploaded during title setup. The epub-with-cover target sets the cover
 # image on the command line for wide-distribution editions.

@@ -1,6 +1,6 @@
 table_id,display,title,panel,row_id,row_label,period,universe,source_keys,status,blocker,note
-app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-01,Introduction,current,manuscript file,app-b-conventions,verified,,Stable file and prefix pattern.
-app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-02,Chapter,current,manuscript file,app-b-conventions,verified,,Prefix uses the two-digit chapter number.
-app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-03,Appendix A,current,manuscript file,app-b-conventions,verified,,Appendix letters are lowercase in file names.
-app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-04,Appendix B,current,manuscript file,app-b-conventions,verified,,Appendix letters are lowercase in file names.
-app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-05,Appendix C,current,manuscript file,app-b-conventions,verified,,Appendix letters are lowercase in file names.
+app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-01,Introduction,2026,template repository,app-b-conventions,verified,,Stable file and prefix pattern.
+app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-02,Chapter,2026,template repository,app-b-conventions,verified,,Prefix uses the two-digit chapter number.
+app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-03,Appendix A,2026,template repository,app-b-conventions,verified,,Appendix letters are lowercase in file names.
+app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-04,Appendix B,2026,template repository,app-b-conventions,verified,,Appendix letters are lowercase in file names.
+app-b-table-01,"App. B, Table 1","Manuscript file and note-key conventions",—,t01-05,Appendix C,2026,template repository,app-b-conventions,verified,,Appendix letters are lowercase in file names.

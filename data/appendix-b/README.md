@@ -1,16 +1,18 @@
 # Appendix B production record
 
-**Status:** Demonstration dataset. All printed cells verified against the template documents, November 28, 2026. The table is a reference table, not an external data series.
+**Status:** Demonstration dataset. All printed cells verified against the template documents, November 29, 2026. The table is a reference table, not an external data series.
 
 ## What is here
 
 | File | Purpose |
 |---|---|
+| [`contract.md`](contract.md) | Frozen table design: claim, rows, columns, units, universe, period, and verification standard. |
 | [`ledger.csv`](ledger.csv) | One row per displayed row in App. B, Table 1. |
-| [`table-01.csv`](table-01.csv) | Long-format cell records for App. B, Table 1. |
+| [`table-01.csv`](table-01.csv) | Long-format cell records for App. B, Table 1, including the leading label column. |
 | [`checks.md`](checks.md) | Checks run and their results. |
+| [`exceptions.md`](exceptions.md) | Unresolved gaps and decisions; currently none. |
 
-A real dataset also uses `contract.md` for the frozen table design and `exceptions.md` for unresolved gaps. The demonstration is small enough that the README and the checks file carry those decisions.
+The demonstration includes the contract and exceptions record so the full workflow is visible even for a small reference table.
 
 ## Counts
 
@@ -19,7 +21,7 @@ A real dataset also uses `contract.md` for the frozen table design and `exceptio
 | Printed rows | 5 |
 | Printed columns (including the row label) | 4 |
 | Printed cells (rows × columns) | 20 |
-| Data cells in `table-01.csv` | 15 |
+| Data cells in `table-01.csv` | 20 |
 | Verified cells | 20 |
 | `n.a.` cells | 0 |
 | `not_applicable` cells | 0 |
@@ -29,18 +31,19 @@ A real dataset also uses `contract.md` for the frozen table design and `exceptio
 The ledger uses the fields in [`docs/data.md`](../../docs/data.md#4-ledger-schema). The cell file uses the fields in [`docs/data.md`](../../docs/data.md#5-cell-schema). The key fields for this dataset are:
 
 - `row_id`: `t01-01` through `t01-05`.
-- `column_id`: `file_pattern`, `note_prefix`, `example`.
+- `column_id`: `unit`, `file_pattern`, `note_prefix`, `example`.
+- The `unit` cell records carry the printed row labels; the leading label column is a cell column too.
 - `source_key`: `app-b-conventions`, which resolves to the note in `chapters/appendix-b.md`.
 - `status`: `verified` for every printed cell.
 
 ## How to reproduce the table
 
 1. Open `ledger.csv` and confirm five rows.
-2. Open `table-01.csv` and confirm four cells per row.
+2. Open `table-01.csv` and confirm four cell records per row, including the `unit` label cell.
 3. Check that every cell has a non-empty `value`.
 4. Check that every `source_key` resolves to `app-b-conventions`.
 5. Confirm that the manuscript table has the same five rows and four columns.
-6. Run the checks in `checks.md`.
+6. Run the checks in `checks.md` and `make check-data`.
 
 ## What this dataset demonstrates
 

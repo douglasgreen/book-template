@@ -39,7 +39,7 @@ Authors, editors, and writing agents who want a reusable system for a Kindle-fir
 
 ### 1.6 Genre
 
-General non-fiction demonstration. This sample uses the full generic module set to exercise the architecture. A real book chooses a genre document from [`docs/genres/`](docs/genres/README.md) and records it here; the genre sets the required modules and the evidence and narrative rules.
+General non-fiction demonstration. This sample uses the full generic module set to exercise the architecture. The demonstration intentionally links only the genre index, not a subject genre document, so `metadata.yaml` keeps the demonstration label. A real book chooses a genre document from [`docs/genres/`](docs/genres/README.md), names it here, and updates `metadata.yaml genre:` to match; the genre sets the required modules and the evidence and narrative rules.
 
 ---
 
@@ -232,7 +232,7 @@ Every display table has an owner, a claim, a caption, a source line, and a textu
 
 ## 7. Visuals
 
-The demonstration registers no maps, figures, or images. [`visuals.md`](visuals.md) contains the register and the template row.
+The demonstration registers no maps, figures, or images. [`visuals.md`](visuals.md) contains the register and the template row. The marketing cover is recorded separately in [`images/cover.md`](images/cover.md) and is not an interior visual.
 
 A real book records every visual in `visuals.md` before it is promised in a chapter or appendix. The six-question test in [`docs/visuals.md`](docs/visuals.md#2-does-the-visual-earn-its-place) decides whether an argument needs a visual or a table.
 
@@ -240,7 +240,7 @@ A real book records every visual in `visuals.md` before it is promised in a chap
 
 ## 8. Length and budget
 
-**Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages exclude images, image captions, and combined note lists.
+**Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages exclude images, image captions, and combined note lists. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Table captions are therefore counted as table apparatus, not as image captions.
 
 | Component | Words | Text pages | Notes |
 |---|---:|---:|---|
@@ -287,12 +287,12 @@ Choose the genre document from [`docs/genres/`](docs/genres/README.md) and name 
 
 ## 10. Manuscript manifest
 
-| File | Unit | Status | Notes |
-|---|---|---|---|
-| [`chapters/00-introduction.md`](chapters/00-introduction.md) | Introduction | Seeded | Replace the demonstration text. |
-| [`chapters/01-chapter-1.md`](chapters/01-chapter-1.md) | Chapter 1 | Seeded | Replace the demonstration text. |
-| [`chapters/appendix-a.md`](chapters/appendix-a.md) | Appendix A | Seeded | Documents. |
-| [`chapters/appendix-b.md`](chapters/appendix-b.md) | Appendix B | Seeded | Data tables. |
-| [`chapters/appendix-c.md`](chapters/appendix-c.md) | Appendix C | Seeded | Glossary and reference. |
+| File | Unit | Notes |
+|---|---|---|
+| [`chapters/00-introduction.md`](chapters/00-introduction.md) | Introduction | Replace the demonstration text. |
+| [`chapters/01-chapter-1.md`](chapters/01-chapter-1.md) | Chapter 1 | Replace the demonstration text. |
+| [`chapters/appendix-a.md`](chapters/appendix-a.md) | Appendix A | Documents. |
+| [`chapters/appendix-b.md`](chapters/appendix-b.md) | Appendix B | Data tables. |
+| [`chapters/appendix-c.md`](chapters/appendix-c.md) | Appendix C | Glossary and reference. |
 
-The authoritative status record is [`status.md`](status.md). This table is a manifest, not a second status log.
+The authoritative status record is [`status.md`](status.md). This table is a manifest only; it does not carry file status.

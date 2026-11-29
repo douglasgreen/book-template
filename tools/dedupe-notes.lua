@@ -1,4 +1,7 @@
--- Render each distinct named note once.
+-- Render each distinct named note once. This filter is opt-in.
+--
+-- The default build does not use it. Enable with:
+--     make DEDUPE_NOTES=1 epub
 --
 -- Pandoc expands every reference to a named footnote into a separate Note
 -- element, so a key used three times becomes three printed notes. This filter

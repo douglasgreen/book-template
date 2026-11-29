@@ -8,7 +8,7 @@
 
 **Related documents.** [Book design](book-design.md) · [Visuals](visuals.md) · [Data](data.md) · [Writing process](writing-process.md) · [House style](style.md)
 
-**Source versions.** The comprehensive source is Amazon's *Amazon Kindle Publishing Guidelines*, version 2026.3 (cited as **KPG 2026.3**). The KDP Help pages in [§13](#13-sources-and-recheck-policy) were compiled for this template from the project's November 2026 KDP reference. KDP changes its rules; recheck the sources before upload. When the comprehensive PDF and a current KDP Help page differ, the more specific or more recent Help page usually describes what the upload system does; the difference is noted where it matters.
+**Source versions.** The comprehensive source is Amazon's *Amazon Kindle Publishing Guidelines*, version 2026.3 (cited as **KPG 2026.3**). The KDP Help pages in [§13](#13-sources-and-recheck-policy) were compiled for this template from the project's November 2026 KDP reference. **Source snapshot:** 2026-11; this template has not rechecked the live pages since compilation. Recheck the sources before upload and record the date in `status.md` and [§13](#13-sources-and-recheck-policy). When the comprehensive PDF and a current KDP Help page differ, the more specific or more recent Help page usually describes what the upload system does; the difference is noted where it matters.
 
 **Not legal advice.** Rights, public-domain, and royalty classifications need the author's own review. Confirm with KDP and, where the stakes warrant, counsel.
 
@@ -364,20 +364,20 @@ The KDP ceiling is not the design target. A 6-inch screen collapses a five-colum
 - **Bold leading cell.** In Markdown, keep the house caption paragraph after the table and bold the first cell of each body row.
 - **Caption, source line, notes.** The caption states what the table shows, the date or period, the unit, the universe, and the limit. The source line names the series, repository, identifier, and transformation. The notes carry cell-specific caveats.
 
-### 8.3 Accessibility gaps to fix in the build
+### 8.3 Table accessibility in the build
 
-Pandoc produces `<thead>` and `<th>` header cells for column headers, which is good. Two gaps remain:
+Pandoc produces `<thead>` and `<th>` header cells for column headers, which is good. The template closes the two remaining gaps with [`tools/table-accessibility.lua`](../tools/table-accessibility.lua):
 
-1. **Captions are paragraphs after the table, not `<caption>` elements.** A `<caption>` is the semantic way to provide a table caption. A small Lua filter can move the caption paragraph into a `<caption>` before the table.
-2. **Leading cells are bold `<td>` cells, not row headers.** For screen readers, promote the leading cell to `<th scope="row">` where it labels the row.
+1. **Captions.** The filter moves a following `**Caption.**` paragraph into the table's caption, so Pandoc emits a `<caption>` element.
+2. **Row headers.** The filter promotes a bold leading body cell to `<th scope="row">` for screen readers.
 
-A Lua filter is preferable to hand-editing every table; it keeps the Markdown source readable. If the project does not use a filter, record the accessibility gap and fix it before release.
+The Markdown source stays readable: the caption paragraph follows the table, and the leading cell stays bold. The filter applies to HTML, PDF, and EPUB builds. Verify the rendered page: the caption should appear above the table, and the leading cells should remain visually identifiable. If a table's leading bold cell is not a row label, do not bold it; the house table standard uses the leading cell as the row label.
 
 ### 8.4 Table actions
 
 - Test every table at font size 3 on a phone profile and a 6-inch e-reader profile.
 - Split any table that is cut off or requires horizontal panning.
-- Add `<caption>` semantics and row headers.
+- Confirm that the table-accessibility filter produced `<caption>` semantics and row headers; do not hand-edit the generated EPUB.
 - Do not rasterize tables to solve layout problems; that trades a layout issue for an accessibility failure.
 - Check that table text is not split across cells or cut off at the right edge.
 - Check that a data appendix's source lines and notes remain attached to the right panel after any split.
@@ -410,20 +410,20 @@ The reference is an `epub:type="noteref"` link. This is close to KDP's preferred
 
 ### 9.3 The repeated-note problem
 
-Pandoc expands a named note at every reference. If the build uses a dedupe filter that keeps the first note and replaces later references with a link to it, the later reference is a plain internal link without `epub:type="noteref"`, and the note's backlink returns to the first reference only. A reader who follows a repeated note from a later page may not have a return link to that page. KDP requires bidirectional links for notes; this is a potential compliance gap for any key referenced more than once.
+Pandoc expands a named note at every reference. The default build does not deduplicate notes: each reference keeps its own note, `epub:type="noteref"` link, and return link. That is the safe KDP choice, at the cost of repeating note text.
 
-Two fixes:
+An optional [`tools/dedupe-notes.lua`](../tools/dedupe-notes.lua) can print each distinct note once and replace later references with a link to it. If enabled with `make DEDUPE_NOTES=1 epub`, the later reference is a plain internal link without `epub:type="noteref"`, and the note's backlink returns to the first reference only. KDP requires bidirectional links for notes; this is a potential compliance gap for any key referenced more than once. The filter also keys on rendered note body text, so two different keys with identical bodies in different chapters can merge.
 
-1. **Do not dedupe.** Let Pandoc print a separate note for each reference. This preserves a one-to-one backlink at the cost of repeated note text.
-2. **Extend the filter.** Give every reference its own anchor and append a matching backlink to the single note. The note carries several return links, one per reference.
+Two choices:
 
-Test the pop-up behavior in Kindle Previewer. Ensure the pop-up is not blank and the return link lands on the right reference.
+1. **Keep the default: do not dedupe.** Pandoc prints a separate note for each reference and preserves a one-to-one backlink.
+2. **Opt in and test.** Enable `DEDUPE_NOTES=1` only after extending the filter to add a matching backlink per reference and testing the pop-up behavior in Kindle Previewer. Keep note bodies distinct across chapters.
 
 ### 9.4 Cross-references and external links
 
 - The book uses cross-references such as “Ch. 11, §2.2” and “App. B, Table 2”. In the EPUB, link the most important ones to the relevant location.
 - A Lua filter can map a chapter number to the split XHTML file and a section number to the heading ID. It needs a stable map of chapter files and section anchors.
-- Before release, run a link checker over the note URLs.
+- Before release, run a link checker over the note URLs; `make linkcheck` runs the configured checker over `chapters/`.
 - Replace dead links with archived copies, or mark them “(URL inactive)” as KDP recommends.
 - Make link text more specific than a repeated “Consulted text” label where possible.
 - Remove or replace links to prohibited categories.
@@ -456,7 +456,7 @@ A useful EPUB 3 accessibility metadata block includes, at minimum:
 <meta property="schema:accessibilitySummary">A reflowable book with a linked table of contents, structured headings, HTML tables, and alt text for maps and figures.</meta>
 ```
 
-Do not copy that block blindly. If a map's argument is not fully available in the alt text and surrounding prose, `accessModeSufficient` should not claim that text alone is sufficient. Run the DAISY Consortium's ACE accessibility checker on the EPUB, as KDP recommends, and reconcile its findings with the metadata.
+Do not copy that block blindly. If a map's argument is not fully available in the alt text and surrounding prose, `accessModeSufficient` should not claim that text alone is sufficient. The template keeps the block in [`tools/epub-metadata.xml`](../tools/epub-metadata.xml) and injects it into the package document with [`tools/epub_metadata.py`](../tools/epub_metadata.py); Pandoc 3.1.11 does not emit arbitrary accessibility `meta` elements itself. The script also adds the package `xml:lang` and the DPUB ARIA roles that Pandoc omits for the TOC, note references, and notes. Update the file before release. Run the DAISY Consortium's ACE accessibility checker on the EPUB (`make ace` when it is installed), as KDP recommends, and reconcile its findings with the metadata.
 
 KDP asks about accessibility features during title setup. Choose the answers after the accessibility pass, not before, and make sure they match the EPUB metadata.
 
@@ -490,10 +490,12 @@ The release gate is not the place to discover that a promised visual was never p
 | Check | Tool or evidence | Pass condition |
 |---|---|---|
 | **Structural checker** | `make check` | Passes, or every remaining finding is a declared blocker. |
+| **Data parity** | `make check-data` | Passes, or every remaining finding is a declared blocker. |
 | **Unit tests** | `make test` | Passes. |
 | **EPUB build** | `make epub` | Produces the KDP EPUB without a cover. |
 | **With-cover EPUB** | `make epub-with-cover` | Produces the wide-distribution edition when a cover exists. |
 | **EPUBCheck** | `make epubcheck` / `make epubcheck-with-cover` | 0 fatals, 0 errors, 0 warnings, or every remaining finding is declared. |
+| **Accessibility metadata** | `tools/epub-metadata.xml` and the package document | `schema:accessMode`, `accessModeSufficient`, `accessibilityFeature`, `accessibilityHazard`, and the summary match the book and the ACE report. |
 | **Kindle conversion** | Kindle Previewer 4 or KDP Online Previewer | Converts without errors; Enhanced Typesetting status checked. |
 | **Cover** | KDP cover criteria and Previewer | Dimensions, ratio, resolution, color, file size, content, and one-cover behavior. |
 | **TOC links** | Previewer, Go To menu | Every entry resolves and is in order. |
@@ -506,6 +508,7 @@ The release gate is not the place to discover that a promised visual was never p
 | **External links** | Link checker and archive | No broken or prohibited links. |
 | **Accessibility** | ACE checker | Findings reconciled with the EPUB metadata and KDP answers. |
 | **Metadata** | KDP title setup | Title, subtitle, author, language, description, keywords, categories, and rights match the file. |
+| **KDP sources** | `status.md` and this document | The source snapshot is recorded and still labeled un-rechecked; recheck the KDP Help pages and guidelines before upload. |
 | **AI disclosure** | KDP title setup | Every AI-generated asset and text is disclosed; AI-assisted work is classified. |
 | **Rights** | KDP publishing rights | The selection matches the license and the author's actual rights. |
 | **Missing content** | Outline, `visuals.md`, `data/`, manuscript | No promised visual, table, appendix, or section is absent. |
@@ -572,7 +575,7 @@ Do not optimize the book to a byte count before the visuals exist. Produce the v
 
 ## 13. Sources and Recheck Policy
 
-All web sources in this table were compiled for the template from the project's November 2026 KDP reference. The Kindle Publishing Guidelines PDF is version 2026.3. KDP changes its rules; recheck the sources before upload.
+All web sources in this table were compiled for the template from the project's November 2026 KDP reference. The Kindle Publishing Guidelines PDF is version 2026.3. **Source snapshot:** 2026-11; live pages have not been rechecked since compilation. KDP changes its rules; recheck the sources before upload and update this line and the matching entry in [`status.md`](../status.md).
 
 | Key | Source | Used for |
 |---|---|---|
@@ -625,8 +628,8 @@ In each case, follow the stricter or more current operational rule and verify in
 | **Body text** | Defaults only; no forced font, size, line height, color, background, or justification. |
 | **Images** | JPEG/PNG; RGB/sRGB; 300 PPI; 1,200 × 1,800 full page; 80% width for text-bearing images; alt text. |
 | **Tables** | HTML, not images; under 100 rows and 11 columns; captions and headers; test at font size 3. |
-| **Notes** | `aside` plus `epub:type="footnote"`; bidirectional links; end of chapter or book. |
-| **Accessibility** | Language, headings, lists, table headers, alt text, contrast, ACE check. |
+| **Notes** | `aside` plus `epub:type="footnote"`; bidirectional links; one note per reference by default; end of chapter or book. |
+| **Accessibility** | Language, headings, lists, table headers, alt text, contrast, ACE check, and EPUB accessibility metadata. |
 | **Validation** | Kindle Previewer 4; EPUBCheck is necessary but not sufficient. |
 | **AI** | Disclose AI-generated text, images, and translations; AI-assisted does not require disclosure. |
 | **Public domain** | May require proof; 35% only; not KDP Select eligible; differentiation rules if a free store version exists. |

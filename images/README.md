@@ -26,6 +26,7 @@ Create `source/`, `maps/`, `figures/`, and `photos/` when the first asset needs 
 ## The cover
 
 - The marketing cover master is `images/cover.jpg`; the production record is `images/cover.md`.
+- The cover is not an interior visual and is not counted in `visuals.md`.
 - The KDP EPUB omits the cover; KDP adds the marketing cover during title setup.
 - `make epub-with-cover` embeds the cover for wide distribution.
 - `make html` and `make pdf` include a cover page when `images/cover.jpg` exists. The alt text comes from `metadata.yaml` (`cover-image-alt`).

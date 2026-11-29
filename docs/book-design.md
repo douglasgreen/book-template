@@ -148,7 +148,7 @@ Parts are optional interpretive groupings. They are useful when a book has a lar
 ### Measuring words per page
 
 1. Build a footnote-free PDF proof.
-2. Count body words, excluding notes, captions, and fenced code.
+2. Count body words, excluding image captions, image alt text, footnote definitions, and fenced or inline code. Table cells, table captions, source lines, and headings count as text. Use the checker's count, which follows this definition.
 3. Divide body words by the PDF's page count.
 4. Record the measure in `outline.md` with the date and layout assumptions.
 5. Recheck it after a layout change; do not silently equate a Markdown page with a finished page.

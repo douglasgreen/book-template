@@ -155,7 +155,10 @@ Avoid the passive when it hides the actor. Use it when the actor is unknown, irr
 | **Emphasis** | Italic for titles, foreign terms, and selective emphasis | Bold for whole paragraphs |
 | **Bold labels** | **The claim.** at the start of a paragraph | Bold for ordinary emphasis |
 
+Raw HTML attribute delimiters are not prose quotation marks; the structural checker ignores quotes inside tags. Attribute text, including alt text, still follows house style and is checked by hand or by the visual register review.
+
 - Use American English unless the book's subject or publisher requires another variety. The default is -ize/-ization, behavior, defense, center, program, labor, analyze, judgment.
+- American spelling is a manual check. The structural checker flags a fixed set of typography errors, but it does not enforce -ize, -or, -ense, -er, or other spelling variants; a copy edit or a dedicated style tool must do that.
 - Use the serial comma when it prevents ambiguity. The book may choose a consistent serial-comma policy; record it in `outline.md` if it differs from the publisher's default.
 - Use one space after a period.
 - Do not use small caps, letter-spacing, or all-caps for body text. They do not survive every reading system and they slow reading.

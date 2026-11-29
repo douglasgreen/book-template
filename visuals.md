@@ -1,10 +1,10 @@
 # Visual Register
 
-**Status:** No visuals are registered for the demonstration book.
+**Status:** No interior visuals are registered for the demonstration book. The marketing cover is recorded separately in [`images/cover.md`](images/cover.md).
 
 **Authority.** This file is the book-specific register of maps, figures, and images. The invariant visual system is [`docs/visuals.md`](docs/visuals.md). The book plan is [`outline.md`](outline.md). Data tables are recorded in the outline and in [`data/`](data/).
 
-**Rule.** No map, figure, or image enters a chapter or appendix without a row here. A row is a promise; a missing asset at release is a blocker, not a detail.
+**Rule.** No map, figure, or image enters a chapter or appendix without a row here. A row is a promise; a missing asset at release is a blocker, not a detail. The marketing cover is outside this register: it is recorded in [`images/cover.md`](images/cover.md) and is not counted as an interior visual.
 
 ---
 
@@ -12,7 +12,7 @@
 
 | ID | Display | Type | Owner | Title | Claim | Coverage | Source keys | Rights | Asset | Caption | Alt | Status | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — | — | — | — | — | — | No visuals registered. |
+| — | — | — | — | — | — | — | — | — | — | — | — | — | No interior visuals registered. |
 
 ### Field guide
 

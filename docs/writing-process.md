@@ -147,15 +147,15 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 
 **Do:**
 
-1. Read [data](data.md) and create `data/<owner>/` with a README, ledger, cell files, and checks.
-2. Freeze the table contract: rows, columns, units, universes, and display numbers. Do not add a table, panel, or series without updating the outline and the contract together.
-3. Seed every cell, then open the cited source and verify it against the exact locator.
+1. Read [data](data.md) and create `data/<owner>/` with a README, contract, ledger, cell files, checks, and an exceptions record.
+2. Freeze the table contract: rows, columns, units, universes, periods, and display numbers. Do not add a table, panel, or series without updating the outline and the contract together.
+3. Seed every cell, including the leading row-label column, then open the cited source and verify it against the exact locator.
 4. Run the arithmetic and cross-table checks. Record results in `checks.md`.
 5. Draft the manuscript table from the verified data. Do not retype values by hand.
 6. Add the caption, source line, and notes. Test the table at the Kindle font size described in [Kindle requirements](kindle.md#8-tables).
-7. Update `status.md` and the outline's table register.
+7. Run `make check-data`; update `status.md` and the outline's table register.
 
-**Exit check.** Every printed cell is `verified` or explicitly `n.a.` or `not_applicable`; no blank cells; every source key resolves; the checks pass; the table fits the display constraints or is split into panels.
+**Exit check.** Every printed cell, including every row label, is `verified` or explicitly `n.a.` or `not_applicable`; no blank cells; every source key resolves; `make check-data` passes; the table fits the display constraints or is split into panels.
 
 ---
 
@@ -207,7 +207,7 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 3. Check Appendix A's excerpts against the cited editions; Appendix B's tables against the data records and every textual reference; a maps or gazetteer appendix against the visual register and actual assets; a chronology against the chapter dates; a further-reading appendix against the works the book discusses.
 4. Read the openings, roadmaps, summaries, closing notes, and bridges in sequence. Match each bridge to the next opening.
 5. Confirm that the Introduction's stated method and language conventions match the manuscript.
-6. Rerun `make check --strict`, the unit checks affected by integration edits, and the build.
+6. Rerun `make check --strict`, `make check-data`, the unit checks affected by integration edits, and the build.
 
 **Exit check.** Boundaries and appendices agree; the registers and status records are current; all affected checks have been rerun after integration edits.
 
@@ -219,19 +219,20 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 
 **Do:**
 
-1. Run `make check` and `make test`.
+1. Run `make check`, `make check-data`, and `make test`.
 2. Build the EPUB with `make epub`. Build the with-cover edition with `make epub-with-cover` only when a cover exists.
-3. Validate both editions with `make epubcheck` and `make epubcheck-with-cover`.
-4. Build the PDF and HTML proofs with `make pdf` and `make html`; inspect representative pages and known difficult passages.
-5. Run the Kindle-specific checks in [Kindle requirements](kindle.md#11-quality-assurance-and-the-release-gate) on a supported machine or in KDP Online Previewer. EPUBCheck is necessary but not sufficient.
+3. Validate both editions with `make epubcheck` and `make epubcheck-with-cover`. Run `make ace` when ACE is installed and reconcile the report with `tools/epub-metadata.xml` and the KDP accessibility answers.
+4. Build the PDF and HTML proofs with `make pdf` and `make html`; inspect representative pages and known difficult passages. Verify that table captions render as `<caption>` and leading cells as row headers.
+5. Run the Kindle-specific checks in [Kindle requirements](kindle.md#11-quality-assurance-and-the-release-gate) on a supported machine or in KDP Online Previewer. EPUBCheck is necessary but not sufficient. Run `make linkcheck` when the link-checking tool is installed.
 6. Prepare the KDP metadata: title, subtitle, description, keywords, categories, language, AI disclosure, and publishing-rights selection. Follow [Kindle requirements](kindle.md#5-metadata-and-title-setup).
-7. Reconcile the measured text length, excluding images and notes, with the budget. Recheck the words-per-page measure after layout changes.
-8. Remove planning debris, resolve editorial blockers, and retain permanent citations and scholarly caveats.
-9. Archive the release: build date, tool versions, source commit, cover master, and final assets.
+7. Recheck the KDP source pages and record the date in `status.md` and `docs/kindle.md` if it changes.
+8. Reconcile the measured text length, excluding images and notes, with the budget. Recheck the words-per-page measure after layout changes.
+9. Remove planning debris, resolve editorial blockers, and retain permanent citations and scholarly caveats.
+10. Archive the release: build date, tool versions, source commit, cover master, and final assets.
 
 **Do not:** Claim that a build or a Kindle Previewer pass succeeded when it was not run. Do not delete evidence or caveats to make the book look finished.
 
-**Exit check.** The package validates; the EPUB opens and navigates; notes, tables, images, and cover behave correctly; the metadata matches the file; remaining limitations are reported.
+**Exit check.** The package validates; the EPUB opens and navigates; notes, tables, images, and cover behave correctly; accessibility metadata matches the book and the ACE report; the KDP metadata matches the file; remaining limitations are reported.
 
 ---
 

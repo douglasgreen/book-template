@@ -29,13 +29,15 @@ The demonstration manuscript is a scaffold, not a finished book. Replace it when
 
 ## Build and check
 
-Requirements: Python 3, Pandoc, GNU Make, and (for the cover and PDF proof) ImageMagick 7 and WeasyPrint. EPUBCheck is optional but recommended. Kindle Previewer is a manual check on Windows or macOS, or in KDP Online Previewer.
+Requirements: Python 3, Pandoc, GNU Make, and (for the cover and PDF proof) ImageMagick 7 and WeasyPrint. EPUBCheck is optional but recommended; ACE and `lychee` are optional release checks. Kindle Previewer is a manual check on Windows or macOS, or in KDP Online Previewer.
 
 ```bash
 make check       # structural checker, strict
-make test        # checker unit tests
+make check-data  # data records and printed-table parity, strict
+make test        # tool unit tests
 make epub        # KDP EPUB 3, without a cover
 make epubcheck   # validate the KDP EPUB
+make ace         # accessibility check with ACE, when installed
 make pdf         # PDF proof
 make html        # browser proof
 make clean       # remove build/

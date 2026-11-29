@@ -168,7 +168,7 @@ th, td {
 }
 
 /* === Appendix reference tables === */
-/* Compact setting for wide multi-panel tables; see data/app-b/contract.md. */
+/* Compact setting for wide multi-panel tables; see data/appendix-b/contract.md. */
 .appendix-table table {
   font-size: 8pt;
   line-height: 1.2;

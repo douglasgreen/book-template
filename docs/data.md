@@ -49,7 +49,7 @@ data/
 - **`checks.md`** records the checks actually run and their results.
 - **`exceptions.md`** records unresolved discrepancies, access failures, and decisions that must be made before a table is called verified.
 
-Small tables may not need every file. A one-table appendix still needs a README, a ledger, a cell file, and a checks record. Do not put raw restricted data in the repository; see [§9](#9-csv-conventions) and [visuals §8](visuals.md#8-rights-and-provenance).
+Small tables may not need every file. A one-table appendix still needs a README, a contract, a ledger, a cell file, a checks record, and an exceptions record; write “No unresolved exceptions” when there are none. Do not put raw restricted data in the repository; see [§9](#9-csv-conventions) and [visuals §8](visuals.md#8-rights-and-provenance).
 
 ---
 
@@ -82,11 +82,11 @@ The contract is frozen when the table enters drafting. A later change to the con
 | `table_id` | Stable ID, for example `app-b-table-01` or `ch12-table-01`. |
 | `display` | Printed number, for example `App. B, Table 1` or `Ch. 12, Table 1`. |
 | `title` | Printed table title. |
-| `panel` | Panel letter, if the table is split into panels. Empty if no panels. |
+| `panel` | Panel letter, if the table is split into panels. `—` if the table has no panels; a blank cell is a production error. |
 | `row_id` | Stable row key, for example `t01-a-01`. |
 | `row_label` | Printed row label. |
-| `period` | Observation year or period used in the row. |
-| `universe` | Geographic, population, or organizational universe for the row. |
+| `period` | Observation year or period used in the row. A reference table may use the template or source version year and must define it in the contract. |
+| `universe` | Geographic, population, organizational, or document universe for the row. A reference table may use the repository or dataset as its universe and must define it in the contract. |
 | `source_keys` | Semicolon-separated note keys that support the row; the first is primary. |
 | `status` | `not_started`, `unverified`, `verified`, `n_a`, `not_applicable`, `reserve`, or a `pending_*` status. |
 | `blocker` | Named access or editorial blocker, if any. |
@@ -120,6 +120,7 @@ Every printed row has a row ID. A reserve row is allowed only when the table des
 Rules:
 
 - No cell may have an empty `value`.
+- The leading label column is a printed cell column too. Give every printed row label a cell record, using the contract's label-column ID such as `unit` or `label`, so the printed cell count equals the cell-record count.
 - A cell that is not available is `n.a.`; a cell that does not apply is `—`.
 - A calculated cell states the inputs and the formula in `transformation` or `note`.
 - A cell with a secondary locator says “as cited in …” in the source key or note.
@@ -182,7 +183,7 @@ A source without a `note_key` is a production blocker. A source with `redistribu
 
 1. **Write the contract.** Freeze the claim, rows, columns, units, universes, display numbers, and source keys.
 2. **Create the ledger.** One row per displayed row, including panels and reserve rows.
-3. **Seed the cells.** Add every cell for every row and column. Do not add a column or row outside the contract.
+3. **Seed the cells.** Add every cell for every row and column, including the leading label column. Do not add a column or row outside the contract.
 4. **Verify.** Open the cited source and check the printed cell against the exact locator. Set the cell to `verified`, `n_a`, or `not_applicable`. If access fails, set the appropriate `pending_*` status and record it in `exceptions.md`.
 5. **Resolve rows.** When every cell in a row is resolved, set the ledger row to `verified`.
 6. **Check.** Run the arithmetic, uniqueness, range, and cross-table checks. Record the results in `checks.md`.
@@ -259,11 +260,12 @@ Record the checks and their results in `checks.md`.
 ### Table checks
 
 - The printed row and column count match the contract.
-- Every printed cell matches its `display_value`.
+- Every printed cell, including every row label, matches its `display_value`.
 - The caption, source line, and notes match the data record.
 - The table is cited by number in the surrounding text.
 - The table passes the font-size-3 and narrow-screen tests.
 - The table appears in `outline.md`, `status.md`, and the data README.
+- `make check-data` passes: ledger rows, cell columns, and row labels agree with the manuscript table.
 
 ### Cross-table checks
 
@@ -280,10 +282,11 @@ Record the checks and their results in `checks.md`.
 - [ ] The contract freezes rows, columns, units, universes, and display numbers.
 - [ ] The ledger has one row per displayed row, including panels and reserve rows.
 - [ ] Every cell has a value, a source key, a locator, and a status.
+- [ ] The leading label column has a cell record for every printed row.
 - [ ] No printed cell is `unverified`, `pending_image`, `pending_paywall`, or `pending_print`.
 - [ ] Every source key resolves to a manuscript note.
 - [ ] Arithmetic, uniqueness, range, and cross-table checks pass.
-- [ ] The printed table matches the verified data.
+- [ ] The printed table matches the verified data, and `make check-data` passes.
 - [ ] The caption, source line, and notes are complete.
 - [ ] The table is cited by number in the text.
 - [ ] The table passes the font-size-3 and narrow-screen tests, or is split.
