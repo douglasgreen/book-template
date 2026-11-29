@@ -6,7 +6,7 @@
 
 **Use this when.** Starting a book, resuming work, deciding what to do next, or reporting progress. This is the index to the rest of the system: each stage links to the document that governs its details.
 
-**Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/history.md)
+**Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
 **Contents.** [Principles](#1-principles) · [Stage map](#2-stage-map) · [Setup](#3-stage-0--set-up-the-book) · [Plan](#4-stage-1--plan-the-book) · [Seed](#5-stage-2--seed-every-manuscript-file) · [Research](#6-stage-3--research-each-unit) · [Draft](#7-stage-4--draft-the-prose) · [Data](#8-stage-5--build-the-data-tables) · [Visuals](#9-stage-6--produce-the-visuals) · [Check](#10-stage-7--check-each-unit) · [Integrate](#11-stage-8--integrate-the-book) · [Release](#12-stage-9--build-and-release) · [Status](#13-status-vocabulary) · [Scope](#14-scope-discipline-and-reporting) · [Acceptance](#15-whole-book-acceptance-checklist)
 
@@ -53,7 +53,7 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 1. Copy the template repository to a new directory named for the book.
 2. Update `metadata.yaml`: title, subtitle, author, rights, language, genre, and `cover-image-alt`.
 3. Replace the demonstration text in `README.md` with a short overview of the book and links to its book-specific documents.
-4. Choose the genre document in `docs/genres/` (for example, [history](genres/history.md)) or write a new `docs/genres/<genre>.md` from the history model. Record the choice in `outline.md`.
+4. Choose a genre document from the [genre index](genres/README.md) or write a new `docs/genres/<genre>.md` from the closest model. Record the choice in `outline.md`.
 5. Fill the book-specific header of `outline.md`: guiding question, thesis, audience, scope, research cutoff, and through-lines.
 6. Create the initial `status.md` and `visuals.md` from their templates.
 7. Replace the demonstration chapters when the real outline is ready. Do not edit `docs/`, `AGENTS.md`, `styles/`, or `tools/` to fit one book unless the system itself needs to change.

@@ -4,9 +4,9 @@
 
 **Audience.** The author, editor, and fact-checker of a history book.
 
-**Use this when.** The book's dominant genre is history, or a chapter makes a historical argument. For the generic book architecture, see [book design](book-design.md). For citation format, see [evidence](evidence.md).
+**Use this when.** The book's dominant genre is history, or a chapter makes a historical argument. For the generic book architecture, see [book design](../book-design.md). For citation format, see [evidence](../evidence.md).
 
-**Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [House style](style.md) · [Visuals](visuals.md) · [Writing process](writing-process.md). To add another genre, see [book design §10](book-design.md#10-genre-conventions) and [AGENTS §10](../AGENTS.md#10-adding-a-genre-document).
+**Related documents.** [Book design](../book-design.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §10](../../AGENTS.md#10-adding-a-genre-document).
 
 **Contents.** [Commitments](#1-core-commitments) · [Chapter modules](#2-required-chapter-modules) · [Evidence](#3-evidence-and-interpretation) · [Narrative](#4-narrative-conventions) · [Dates and names](#5-dates-names-and-places) · [Numbers](#6-numbers-and-statistics) · [Visuals](#7-visuals) · [Pitfalls](#8-common-pitfalls) · [Checklist](#9-history-checklist)
 
@@ -29,7 +29,7 @@ A history book in this template is an argued interpretation of the past, written
 
 ## 2. Required chapter modules
 
-A history chapter in this template uses the following modules from [book design](book-design.md#3-chapter-architecture):
+A history chapter in this template uses the following modules from [book design](../book-design.md#3-chapter-architecture):
 
 | Module | Requirement | History-specific rule |
 |---|---|---|
@@ -161,7 +161,7 @@ History visuals are arguments about space, time, or evidence.
 - **Photographs** need a rights basis, a credit, and a caption that identifies the moment, not just the subject.
 - **Community-held and Indigenous material** needs community review, not only a copyright clearance. A generic web map is a finding aid, not a boundary authority.
 - **No AI-generated historical maps.** Use deterministic cartography and plotting. Record any AI-assisted cleanup.
-- **Every visual** needs a register row, a caption, a source line, alt text, and a date. Follow [visuals](visuals.md).
+- **Every visual** needs a register row, a caption, a source line, alt text, and a date. Follow [visuals](../visuals.md).
 
 ---
 

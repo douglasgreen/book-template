@@ -13,13 +13,13 @@ This repository is a working template. The book-specific files currently contain
 - **Manuscript:** [`chapters/`](chapters/) — the Introduction, chapters, and appendices.
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and the publication images.
-- **Genre conventions:** [`docs/genres/history.md`](docs/genres/history.md) is the worked example. Add `docs/genres/<genre>.md` for another genre.
+- **Genre conventions:** [`docs/genres/`](docs/genres/README.md) indexes the genre documents: history, philosophy, religion, language, science, mathematics, technology, computing, politics, and economics. Add `docs/genres/<genre>.md` for another genre.
 
 ## Using the template
 
 1. Copy the repository to a new directory named for the book.
 2. Update [`metadata.yaml`](metadata.yaml) and this README for the new book.
-3. Choose or write the genre document in [`docs/`](docs/).
+3. Choose a genre document from [`docs/genres/`](docs/genres/README.md) or write a new `docs/genres/<genre>.md`.
 4. Fill [`outline.md`](outline.md) before creating manuscript files. Follow [the writing process](docs/writing-process.md).
 5. Seed the Introduction, chapters, and appendices in `chapters/` from the outline.
 6. Build the data records in `data/` and the visuals in `images/` as the outline requires.
@@ -55,7 +55,7 @@ The build writes to `build/`, which is not committed. The KDP EPUB deliberately 
 | [`docs/visuals.md`](docs/visuals.md) | Visual decisions, register, numbering, production, captions, alt text, rights, and QA. |
 | [`docs/data.md`](docs/data.md) | Data records, ledgers, cells, verification, and table assembly. |
 | [`docs/kindle.md`](docs/kindle.md) | KDP and Kindle requirements, from format and cover to notes, tables, accessibility, and release. |
-| [`docs/genres/history.md`](docs/genres/history.md) | History genre conventions and a model for other genre documents. |
+| [`docs/genres/`](docs/genres/README.md) | Genre conventions for history, philosophy, religion, language, science, mathematics, technology, computing, politics, and economics. |
 
 ## License
 

@@ -6,7 +6,7 @@
 
 **Use this when.** Planning the book, seeding chapter files, deciding whether a chapter needs a scene, a debate, a table, or a visual, or checking that the manuscript has the right shape.
 
-**Related documents.** [Writing process](writing-process.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [History conventions](genres/history.md)
+**Related documents.** [Writing process](writing-process.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
 **Contents.** [Principles](#1-design-principles) · [Structure](#2-book-structure) · [Chapter modules](#3-chapter-architecture) · [Introduction](#4-the-introduction) · [Appendices](#5-appendices) · [Parts](#6-parts) · [Length and budget](#7-length-and-budget) · [Files and naming](#8-files-and-naming) · [Kindle-first constraints](#9-kindle-first-constraints-by-design) · [Genre conventions](#10-genre-conventions) · [Checklist](#11-design-checklist)
 
@@ -270,9 +270,10 @@ These decisions belong in the outline and the chapter architecture. They are not
 
 The generic modules above are a menu. A genre document selects the required modules and adds conventions for evidence, voice, and visuals.
 
-- **History:** [`docs/genres/history.md`](genres/history.md) is the worked example. It requires epigraphs, a documented opening scene, a debate section, legacies, study questions, and further reading.
-- **Other genres:** copy `docs/genres/history.md` to `docs/genres/<genre>.md`, replace the history-specific sections, and link the new document from `AGENTS.md` and `outline.md`. Do not edit `docs/genres/history.md` to serve a different genre.
-- **Mixed books:** choose the dominant genre for the chapter architecture and record the exceptions in `outline.md`. A business history may use history's scene-and-debate modules and a how-to book's checklists.
+- **Available genres:** [history](genres/history.md), [philosophy](genres/philosophy.md), [religion](genres/religion.md), [language](genres/language.md), [science](genres/science.md), [mathematics](genres/math.md), [technology](genres/technology.md), [computing](genres/computing.md), [politics](genres/politics.md), and [economics](genres/economics.md). The [genre index](genres/README.md) summarizes the required modules and when to use each document.
+- **History** is the worked example. It requires epigraphs, a documented opening scene, a debate section, legacies, study questions, and further reading. The other documents follow its structure and replace the history-specific rules.
+- **Mixed books:** choose the dominant genre for the chapter architecture and record the exceptions in `outline.md`. A business history may use history's scene-and-debate modules and a how-to book's checklists. A book on the philosophy of science uses philosophy's argument architecture and science's evidence rules for its empirical premises.
+- **Adding a genre:** choose the closest existing document as the model, keep the nine-section structure, and follow [AGENTS §10](../AGENTS.md#10-adding-a-genre-document). Do not edit an existing genre document to serve a different genre.
 
 The outline must name the genre document and the modules it requires. A chapter file that omits a required module is incomplete, even if the prose reads well.
 

@@ -6,7 +6,7 @@
 
 **Use this when.** Researching a unit, drafting a sourced claim, checking a quotation, reconciling statistics, or reviewing a chapter's notes.
 
-**Related documents.** [Writing process](writing-process.md) · [Book design](book-design.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [History conventions](genres/history.md)
+**Related documents.** [Writing process](writing-process.md) · [Book design](book-design.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Genre conventions](genres/README.md)
 
 **Contents.** [Principles](#1-principles) · [Source hierarchy](#2-source-hierarchy) · [Reading and verification](#3-reading-and-verification) · [Citation notes](#4-citation-notes) · [Quotations](#5-quotations) · [Numbers](#6-numbers) · [Editorial notes](#7-editorial-notes) · [Search and AI tools](#8-search-and-ai-tools) · [Access failures](#9-access-failures) · [Checklist](#10-evidence-checklist)
 
