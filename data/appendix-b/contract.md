@@ -19,10 +19,10 @@ Five printed rows, in this order:
 | Row ID | Row label |
 |---|---|
 | `t01-01` | Introduction |
-| `t01-02` | Chapter |
-| `t01-03` | Appendix A |
-| `t01-04` | Appendix B |
-| `t01-05` | Appendix C |
+| `t01-02` | Part introduction |
+| `t01-03` | Chapter |
+| `t01-04` | Appendix |
+| `t01-05` | Glossary |
 
 There are no reserve rows and no panels.
 
@@ -50,6 +50,6 @@ Every printed cell has one cell record with a value, a source key, a locator, a 
 
 ## Out of scope
 
-- File-name patterns for parts, divider files, or other optional manuscript units.
+- File-name patterns for part conclusions, prefaces, or other optional manuscript units.
 - Note-key naming conventions for sources that are not manuscript notes.
 - A change to the file-name or note-key vocabulary. That is a system change, not a data update.

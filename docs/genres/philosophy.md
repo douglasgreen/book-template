@@ -6,7 +6,7 @@
 
 **Use this when.** The book's dominant genre is philosophy, or a chapter makes a conceptual, ethical, or argumentative claim. For the generic book architecture, see [book design](../book-design.md). For citation format, see [evidence](../evidence.md).
 
-**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §10](../../AGENTS.md#10-adding-a-genre-document).
+**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document).
 
 **Contents.** [Commitments](#1-core-commitments) · [Chapter modules](#2-required-chapter-modules) · [Evidence](#3-evidence-and-argument) · [Narrative](#4-narrative-conventions) · [Terms and notation](#5-terms-distinctions-and-notation) · [Numbers](#6-numbers-and-formal-claims) · [Visuals](#7-visuals) · [Pitfalls](#8-common-pitfalls) · [Checklist](#9-philosophy-checklist)
 
@@ -187,7 +187,7 @@ Philosophy visuals are arguments about structure, not decoration.
 | **Intuition as proof** | A thought experiment's verdict is asserted without defense. | State the intuition, its scope, and the argument that it should count. |
 | **Anachronism** | Later categories are read into an earlier text. | Name the reconstruction and its limits; use the text's own vocabulary where it matters. |
 | **Doxography** | The chapter reports positions but argues nothing. | Add the assessment: what each position establishes and where it fails. |
-| **Jargon without definition** | “Hylomorphic”, “deontic”, “supervenience” appear unexplained. | Define at first use or move the term to a glossary appendix. |
+| **Jargon without definition** | “Hylomorphic”, “deontic”, “supervenience” appear unexplained. | Define at first use or move the term to the glossary. |
 | **Quote mining** | A sentence is used against the argument of the work it comes from. | Give the surrounding passage and the author's purpose. |
 | **Provincial universalism** | One tradition's problems are treated as philosophy itself. | State the tradition and the scope; include other traditions where the claim is universal. |
 | **Rigged thought experiment** | The description assumes the conclusion. | Vary the description and show which feature does the work. |

@@ -37,7 +37,7 @@ Create `source/`, `maps/`, `figures/`, and `photos/` when the first asset needs 
 1. Apply the six-question test in [`docs/visuals.md`](../docs/visuals.md#2-does-the-visual-earn-its-place).
 2. Add a row to [`visuals.md`](../visuals.md) with the ID, display number, owner, claim, source, rights, asset path, caption, alt text, and status.
 3. Put the editable master in `source/` and the publication asset in `maps/`, `figures/`, or `photos/`.
-4. Add the HTML figure block to the chapter with the caption, source line, credit, and alt text.
+4. Add the HTML figure block to the part, chapter, appendix, or back-matter file with the caption, source line, credit, and alt text.
 5. Test at 3.5 inches and in grayscale.
 6. Build the EPUB and PDF and inspect the rendered page.
 

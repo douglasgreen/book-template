@@ -6,7 +6,7 @@
 
 **Use this when.** The book's dominant genre is computing, or a chapter explains an algorithm, a system, a program, a benchmark, or a software practice. For the generic book architecture, see [book design](../book-design.md). For citation format, see [evidence](../evidence.md).
 
-**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §10](../../AGENTS.md#10-adding-a-genre-document).
+**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document).
 
 **Contents.** [Commitments](#1-core-commitments) · [Chapter modules](#2-required-chapter-modules) · [Evidence](#3-evidence-and-code) · [Narrative](#4-narrative-conventions) · [Terms and listings](#5-terms-versions-and-listings) · [Numbers](#6-numbers-and-complexity) · [Visuals](#7-visuals) · [Pitfalls](#8-common-pitfalls) · [Checklist](#9-computing-checklist)
 

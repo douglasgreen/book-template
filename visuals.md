@@ -4,7 +4,7 @@
 
 **Authority.** This file is the book-specific register of maps, figures, and images. The invariant visual system is [`docs/visuals.md`](docs/visuals.md). The book plan is [`outline.md`](outline.md). Data tables are recorded in the outline and in [`data/`](data/).
 
-**Rule.** No map, figure, or image enters a chapter or appendix without a row here. A row is a promise; a missing asset at release is a blocker, not a detail. The marketing cover is outside this register: it is recorded in [`images/cover.md`](images/cover.md) and is not counted as an interior visual.
+**Rule.** No map, figure, or image enters a part, chapter, appendix, or named back-matter file without a row here. A row is a promise; a missing asset at release is a blocker, not a detail. The marketing cover is outside this register: it is recorded in [`images/cover.md`](images/cover.md) and is not counted as an interior visual.
 
 ---
 
@@ -21,7 +21,7 @@
 | `ID` | Stable planning ID, for example `ch08-map-01`. Never reuse it. |
 | `Display` | Printed number, for example `Map 5`, `Figure 2`, `Image 3`. |
 | `Type` | `map`, `figure`, `image`, `diagram`, `chart`, or `facsimile`. |
-| `Owner` | Owning chapter or appendix and section. |
+| `Owner` | Owning part, chapter, appendix, or named back-matter file and section. |
 | `Title` | Short display title. |
 | `Claim` | The argument the visual supports, in one sentence. |
 | `Coverage` | Geographic extent, period, and observation dates. |
@@ -33,7 +33,7 @@
 | `Status` | `planned`, `sourced`, `produced`, or `verified`. |
 | `Blocker` | The next unresolved production or rights issue. |
 
-Use separate book-wide sequences for maps, figures, and images. Number tables within their owning chapter or appendix: “Ch. 16, Table 1”, “App. B, Table 2”.
+Use separate book-wide sequences for maps, figures, and images. Number tables within their owning part, chapter, appendix, or named back-matter file: “Ch. 16, Table 1”, “App. B, Table 2”, “Glossary, Table 1”.
 
 ---
 
@@ -44,7 +44,7 @@ Use separate book-wide sequences for maps, figures, and images. Number tables wi
 - **Stable IDs:** `ch08-map-01`, `ch16-figure-01`, `app-b-table-02`.
 - **Files:** lowercase, two-digit sequence, hyphen: `map-05.png`, `figure-02.svg`, `image-03.jpg`.
 - **Folders:** editable masters in `images/source/`; publication assets in `images/maps/`, `images/figures/`, or `images/photos/`.
-- **References:** from a chapter, use `../images/maps/map-05.png`.
+- **References:** from `front/` or `back/`, use `../images/maps/map-05.png`; from `body/NN-part/`, use `../../images/maps/map-05.png`.
 
 See [`docs/visuals.md`](docs/visuals.md#4-numbering-and-file-layout) for the full layout and [`docs/kindle.md`](docs/kindle.md#7-images-maps-and-charts) for the KDP limits.
 

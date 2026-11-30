@@ -1,10 +1,10 @@
 # The Template Book — Book Outline
 
-**Status:** Demonstration plan. The repository ships with a one-chapter sample so the build, checker, and document system can be exercised. Replace this outline with the real book's plan.
+**Status:** Demonstration plan. The repository ships with one part and one chapter so the build, checker, and document system can be exercised. Replace this outline with the real book's plan.
 
 **Authority.** This file is the book plan. [`status.md`](status.md) is the current state. [`visuals.md`](visuals.md) is the visual register. The invariant process is [`docs/writing-process.md`](docs/writing-process.md).
 
-**Contents.** [Overview](#1-book-overview) · [Structure](#2-structure-at-a-glance) · [Introduction](#3-introduction) · [Chapters](#4-chapters) · [Appendices](#5-appendices) · [Tables and data](#6-tables-and-data) · [Visuals](#7-visuals) · [Budget](#8-length-and-budget) · [Conventions](#9-conventions-and-terminology) · [Manifest](#10-manuscript-manifest)
+**Contents.** [Overview](#1-book-overview) · [Structure](#2-structure-at-a-glance) · [Front matter](#3-front-matter) · [Parts and chapters](#4-parts-and-chapters) · [Back matter](#5-back-matter) · [Tables and data](#6-tables-and-data) · [Visuals](#7-visuals) · [Budget](#8-length-and-budget) · [Conventions](#9-conventions-and-terminology) · [Manifest](#10-manuscript-manifest)
 
 ---
 
@@ -32,7 +32,7 @@ Authors, editors, and writing agents who want a reusable system for a Kindle-fir
 
 1. **Argument:** every unit makes a claim and supports it.
 2. **Evidence:** every sourced claim has a citation note with a precise locator.
-3. **Structure:** the outline, chapter architecture, and file manifest agree.
+3. **Structure:** the outline, part and chapter architecture, and file manifest agree.
 4. **Production:** data and visuals are planned, sourced, and verified before they are promised to the reader.
 5. **Reader experience:** the book survives a small grayscale screen, a reflowable layout, and a screen reader.
 6. **Reproducibility:** the build, the checks, and the release record can be repeated.
@@ -47,23 +47,45 @@ General non-fiction demonstration. This sample uses the full generic module set 
 
 | Unit | File | Words | Text pages | Purpose |
 |---|---|---:|---:|---|
-| **Introduction** | [`chapters/00-introduction.md`](chapters/00-introduction.md) | 511 | 2 | State the template's problem, method, and route. |
-| **Chapter 1** | [`chapters/01-chapter-1.md`](chapters/01-chapter-1.md) | 2,252 | 5 | Demonstrate the chapter architecture and the linked records. |
-| **Appendix A** | [`chapters/appendix-a.md`](chapters/appendix-a.md) | 464 | 1 | Show a document appendix and a model chapter brief. |
-| **Appendix B** | [`chapters/appendix-b.md`](chapters/appendix-b.md) | 291 | 1 | Show a data table backed by a `data/` record. |
-| **Appendix C** | [`chapters/appendix-c.md`](chapters/appendix-c.md) | 264 | 1 | Provide a glossary and reference table. |
+| **Introduction** | [`front/00-introduction.md`](front/00-introduction.md) | 546 | 2 | State the template's problem, method, and route. |
+| **Part 1 Introduction** | [`body/01-part/00-part-introduction.md`](body/01-part/00-part-introduction.md) | 297 | 1 | Frame the part and hand the reader to Chapter 1. |
+| **Chapter 1** | [`body/01-part/01-chapter-1.md`](body/01-part/01-chapter-1.md) | 2,270 | 5 | Demonstrate the chapter architecture and the linked records. |
+| **Part 1 Conclusion** | [`body/01-part/02-part-conclusion.md`](body/01-part/02-part-conclusion.md) | 219 | 1 | Harvest the part's insight and hand the reader to the back matter. |
+| **Appendix A** | [`back/00-appendix-a.md`](back/00-appendix-a.md) | 464 | 1 | Show a document appendix and a model chapter brief. |
+| **Appendix B** | [`back/01-appendix-b.md`](back/01-appendix-b.md) | 289 | 1 | Show a data table backed by a `data/` record. |
+| **Glossary** | [`back/02-glossary.md`](back/02-glossary.md) | 290 | 1 | Define the system's terms as named back matter. |
 | **Front/back matter** | Generated | — | 2 | Title page, rights, contents. |
-| **Total** | — | 3,782 | 12 | Demonstration only, not a publication target. |
+| **Total** | — | 4,375 | 14 | Demonstration only, not a publication target. |
 
-The demonstration has one chapter. A real book may have any number of chapters. Appendices are lettered and are not renumbered when chapters are added. The word counts are the current checker counts for the demonstration; a real book records targets from [`docs/sizing.md`](docs/sizing.md) and updates them from the draft.
+The demonstration has one part and one chapter. A real book has one to twelve parts and one to fifty chapters. Part divisions are mandatory: every chapter lives in `body/NN-part/`, even when the book has only one part. A part holds at least one chapter. A part introduction and a part conclusion are optional, but a part with neither is a silent grouping that does not appear in the book's table of contents.
 
-An optional preface uses the fixed file `chapters/00-preface.md`, is built before the Introduction, and is not Chapter 1. Parts are outline-level groupings by default; a part divider file requires a manifest and build change. Do not raise `--toc-depth` to create parts; keep the TOC at depth 1.
+Files use a sequential two-digit prefix inside each directory. The chapter number is global and need not match the local file prefix: `body/02-part/01-chapter-3.md` is the first file in Part 2 and Chapter 3 in the book. Part directories are `01-part`, `02-part`, and so on.
+
+A real book chooses a length band before fixing the count: **Short** is 8–15 chapters, **Medium** is 16–30, and **Long** is 31–50. At 9,000 words a chapter, a part of three to six chapters is roughly 27,000–54,000 words. Avoid a one-chapter part unless the structure requires it. The hard limits are 50 chapters and 12 parts.
 
 ---
 
-## 3. Introduction
+## 3. Front matter
 
-**File:** [`chapters/00-introduction.md`](chapters/00-introduction.md)
+### 3.1 Preface (optional)
+
+**File:** `front/00-preface.md` when used; the Introduction then becomes `front/01-introduction.md`.
+
+**Purpose.** A short note on the book's origin, scope, or limits that would interrupt the Introduction if it were placed there.
+
+**Rules:**
+
+- The Preface is optional. When absent, the Introduction is `front/00-introduction.md` and no renumbering is needed.
+- When present, it is the first manuscript file and the Introduction follows it.
+- It has one H1 and no chapter number. Use the `preface-` note prefix.
+- Budget its words and pages separately from the generated front/back allowance.
+- Do not use it for acknowledgments, a second introduction, or a summary of the whole book.
+
+**Word target:** 1,000–3,000 for a full-length book; 500–1,500 for a short book.
+
+### 3.2 Introduction
+
+**File:** [`front/00-introduction.md`](front/00-introduction.md)
 
 **Purpose.** Introduce the book's problem, state the thesis, explain the method and the reader's route, and define the vocabulary the chapters use.
 
@@ -74,7 +96,7 @@ An optional preface uses the fixed file `chapters/00-preface.md`, is built befor
 3. The method: plan, seed, research, draft, produce data and visuals, check, integrate, release.
 4. Sources and limits: the demonstration cites the build tool and the KDP requirements; it is not a subject-matter history.
 5. Language and terms: unit, stage, register, contract, gate, text page.
-6. The reader's route: Introduction, Chapter 1, Appendices A–C.
+6. The reader's route: Part 1, Chapter 1, Appendices A–B, Glossary.
 7. Notes: one combined list at the end.
 
 **Word target:** 500.
@@ -83,11 +105,25 @@ An optional preface uses the fixed file `chapters/00-preface.md`, is built befor
 
 ---
 
-## 4. Chapters
+## 4. Parts and chapters
 
-### 4.1 Chapter 1 — The Shape of a Chapter
+### 4.1 Part 1 — The System at Work
 
-**File:** [`chapters/01-chapter-1.md`](chapters/01-chapter-1.md)
+**Directory:** [`body/01-part/`](body/01-part/)
+
+**Purpose.** Frame the demonstration's single chapter and test the smallest complete part: a part introduction, a chapter, and a part conclusion.
+
+**Chapters:** Chapter 1.
+
+**Part argument:** A book is easier to trust when its plan, state, evidence, and production records are separate but linked. The part tests that claim at the scale of one chapter.
+
+**Part introduction:** [`body/01-part/00-part-introduction.md`](body/01-part/00-part-introduction.md). States the part's question, explains why the demonstration is small, and hands the reader to Chapter 1. **Word target:** 300 in the demonstration; 500–1,500 in a full-length book.
+
+**Part conclusion:** [`body/01-part/02-part-conclusion.md`](body/01-part/02-part-conclusion.md). Harvests the chapter's lesson, states the bridge to the back matter, and introduces no new evidence. **Word target:** 220 in the demonstration; 300–800 in a full-length book.
+
+### 4.2 Chapter 1 — The Shape of a Chapter
+
+**File:** [`body/01-part/01-chapter-1.md`](body/01-part/01-chapter-1.md)
 
 **Title:** Chapter 1. The Shape of a Chapter
 
@@ -98,7 +134,7 @@ An optional preface uses the fixed file `chapters/00-preface.md`, is built befor
 **Coverage and exclusions:**
 
 - Covers the chapter architecture, the role of the outline and status record, and the relationship between prose, notes, tables, and visuals.
-- Excludes data-table production and visual production; those are demonstrated in Appendices A–C and documented in `docs/data.md` and `docs/visuals.md`.
+- Excludes data-table production and visual production; those are demonstrated in Appendices A–B and documented in `docs/data.md` and `docs/visuals.md`.
 
 **Planned sections:**
 
@@ -120,20 +156,44 @@ An optional preface uses the fixed file `chapters/00-preface.md`, is built befor
 
 **Required modules:** None beyond the generic set; the demonstration exercises the full module menu.
 
-**Backward connection:** The Introduction defines the problem and the vocabulary.
+**Backward connection:** The part introduction states the question and the scale of the demonstration.
 
-**Next-unit hand-off:** Appendix A shows a document appendix and a model chapter brief; the chapter's closing note hands the reader to it.
+**Next-unit hand-off:** The part conclusion gathers the chapter's lesson and hands the reader to Appendix A.
 
 **Word target:** 2,200.
 
-### 4.2 Template for additional chapters
+### 4.3 Template for an additional part
+
+Copy this block into the outline for each new part. Keep the fields; delete the demonstration text.
+
+```markdown
+### 4.N Part N — [Title]
+
+**Directory:** [`body/NN-part/`](body/NN-part/)
+
+**Purpose.** [What this part does in the book's argument.]
+
+**Chapters:** [Chapter numbers and titles.]
+
+**Part argument:** [The claim that connects the chapters.]
+
+**Part introduction:** [`body/NN-part/00-part-introduction.md`](body/NN-part/00-part-introduction.md). [Purpose, contents, and word target.] Optional.
+
+**Part conclusion:** [`body/NN-part/MM-part-conclusion.md`](body/NN-part/MM-part-conclusion.md). [Purpose and word target.] Optional.
+
+**Hand-off:** [What the next part or unit takes up.]
+```
+
+A part is a structural unit, not a date bin or a second table of contents. Use it when the argument changes phase, evidence base, geography, or method. A part with one chapter is allowed only when the structure requires it.
+
+### 4.4 Template for an additional chapter
 
 Copy this block into the outline for each new chapter. Keep the fields; delete the demonstration text.
 
 ```markdown
 ### 4.N Chapter N — [Title]
 
-**File:** [`chapters/NN-chapter-N.md`](chapters/NN-chapter-N.md)
+**File:** [`body/PP-part/MM-chapter-N.md`](body/PP-part/MM-chapter-N.md)
 
 **Title:** Chapter N. [Title]
 
@@ -167,16 +227,16 @@ Copy this block into the outline for each new chapter. Keep the fields; delete t
 **Word target:** [Target, based on the budget.]
 ```
 
-Do not add a chapter file without an outline entry and a status row. Do not insert a chapter in the middle after drafting; append it as the next number or perform a coordinated renumbering.
+The file prefix `MM` is the chapter's position inside its part. The chapter number `N` is global. Do not add a chapter file without an outline entry and a status row. Do not insert a chapter in the middle after drafting; append it as the next global number or perform a coordinated renumbering.
 
-### 4.3 Template for a practical chapter
+### 4.5 Template for a practical chapter
 
 Use this block for a genre whose reader asks “What should I do?” rather than “What happened?” or “What is the argument?” It replaces the debate, study questions, and legacies with a worked example, objections, a checklist, and a scope boundary. Keep the generic title, opening, framing, roadmap, numbered sections, summary, resources, and notes.
 
 ```markdown
 ### 4.N Chapter N — [Title]
 
-**File:** [`chapters/NN-chapter-N.md`](chapters/NN-chapter-N.md)
+**File:** [`body/PP-part/MM-chapter-N.md`](body/PP-part/MM-chapter-N.md)
 
 **Title:** Chapter N. [Title]
 
@@ -214,11 +274,23 @@ A practical chapter still makes an argument: the method has a reason, the reason
 
 ---
 
-## 5. Appendices
+## 5. Back matter
+
+Back matter contains the appendices and any named reference files the book needs. Appendices are lettered and use `NN-appendix-X.md`. A glossary, bibliography, references list, further-reading guide, afterword, or index is **not** an appendix: it uses its own name (`NN-glossary.md`, `NN-bibliography.md`, and so on) and follows the appendix files in the back-matter sequence.
+
+Order in `back/`:
+
+1. `NN-afterword.md` (optional), if the book has one.
+2. `NN-appendix-a.md`, `NN-appendix-b.md`, … in contiguous letters.
+3. `NN-glossary.md` (optional).
+4. One works list: `NN-bibliography.md`, `NN-references.md`, or `NN-further-reading.md` (optional).
+5. `NN-index.md` (optional).
+
+At least one appendix is required. Choose at most one works list.
 
 ### 5.1 Appendix A — Documents
 
-**File:** [`chapters/appendix-a.md`](chapters/appendix-a.md)
+**File:** [`back/00-appendix-a.md`](back/00-appendix-a.md)
 
 **Purpose.** Demonstrate a document appendix and provide a model chapter brief that a writer can copy.
 
@@ -234,7 +306,7 @@ A practical chapter still makes an argument: the method has a reason, the reason
 
 ### 5.2 Appendix B — Data Tables
 
-**File:** [`chapters/appendix-b.md`](chapters/appendix-b.md)
+**File:** [`back/01-appendix-b.md`](back/01-appendix-b.md)
 
 **Purpose.** Demonstrate a table built from a verified `data/` record.
 
@@ -248,11 +320,11 @@ A practical chapter still makes an argument: the method has a reason, the reason
 
 **Word target:** 290.
 
-### 5.3 Appendix C — Glossary and Reference
+### 5.3 Glossary
 
-**File:** [`chapters/appendix-c.md`](chapters/appendix-c.md)
+**File:** [`back/02-glossary.md`](back/02-glossary.md)
 
-**Purpose.** Define the template's terms and provide a compact reference table.
+**Purpose.** Define the template's terms in a reader-facing reference. The glossary is named back matter, not an appendix, because it defines the book's own vocabulary rather than carrying evidence that would interrupt the narrative.
 
 **Contents:**
 
@@ -261,9 +333,9 @@ A practical chapter still makes an argument: the method has a reason, the reason
 
 **Data/visual dependencies:** none.
 
-**Word target:** 260.
+**Word target:** 290.
 
-A real book chooses its own appendices. Common types are documents, data tables, maps and gazetteer, chronology, historiography or further reading, glossary, methodology, exercises, and an HTML index when the book chooses one. Every appendix must contain the material it promises. Use the [sizing type menu](docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
+A real book chooses its own appendices. Common appendix types are documents, data tables, maps and gazetteer, chronology, historiography, methodology, and exercises. A glossary, works list, further-reading guide, and HTML index are named back matter. Every appendix must contain the material it promises. Use the [sizing type menu](docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
 
 ---
 
@@ -273,7 +345,7 @@ A real book chooses its own appendices. Common types are documents, data tables,
 |---|---|---|---|---|
 | **Ch. 1, Table 1** | Chapter 1, §1 | The writing stages and their saved outputs. | `docs/writing-process.md` (no external dataset) | Demonstration |
 | **App. B, Table 1** | Appendix B | File names and note-key prefixes follow a stable convention. | [`data/appendix-b/`](data/appendix-b/README.md) | Demonstration |
-| **App. C, Table 1** | Appendix C | The system's terms have precise meanings. | `docs/` glossary (no external dataset) | Planned |
+| **Glossary, Table 1** | Glossary | The system's terms have precise meanings. | `docs/` glossary (no external dataset) | Planned |
 
 Every display table has an owner, a claim, a caption, a source line, and a textual reference. A table backed by external data has a `data/<owner>/` record following [`docs/data.md`](docs/data.md). A table that summarizes the book's own rules does not need an external dataset, but it still needs a source line.
 
@@ -283,7 +355,7 @@ Every display table has an owner, a claim, a caption, a source line, and a textu
 
 The demonstration registers no maps, figures, or images. [`visuals.md`](visuals.md) contains the register and the template row. The marketing cover is recorded separately in [`images/cover.md`](images/cover.md) and is not an interior visual.
 
-A real book records every visual in `visuals.md` before it is promised in a chapter or appendix. The six-question test in [`docs/visuals.md`](docs/visuals.md#2-does-the-visual-earn-its-place) decides whether an argument needs a visual or a table.
+A real book records every visual in `visuals.md` before it is promised in a part, chapter, appendix, or named back-matter file. The six-question test in [`docs/visuals.md`](docs/visuals.md#2-does-the-visual-earn-its-place) decides whether an argument needs a visual or a table.
 
 ---
 
@@ -291,19 +363,21 @@ A real book records every visual in `visuals.md` before it is promised in a chap
 
 **Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages are a planning allowance, not a PDF page count: each line is `ceil(body words ÷ 500)`, and the total is the sum of the rounded lines plus the fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Run `make budget` to compare the checker count with this table; `make budget-check` fails on drift.
 
-For a real book, start from [`docs/sizing.md`](docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count and appendix types; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. If the book uses the optional preface, add a `Preface` row and pass `--preface-pages`; the 10-page front/back allowance does not include it. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
+For a real book, start from [`docs/sizing.md`](docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count, part count, appendix types, and named back matter; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. The estimator models part framing at 2 pages (1,000 words) per part introduction and 1 page (500 words) per part conclusion by default, and it derives about one part per four chapters unless `--parts` is given. Add a `Preface` row and pass `--preface-pages` if the book uses one. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
 
 | Component | Words | Text pages | Notes |
 |---|---:|---:|---|
-| Introduction | 511 | 2 | 511 ÷ 500 = 1.02, rounded up to 2. |
-| Chapter 1 | 2,252 | 5 | 2,252 ÷ 500 = 4.50, rounded up to 5. |
+| Introduction | 546 | 2 | 546 ÷ 500 = 1.09, rounded up to 2. |
+| Part 1 Introduction | 297 | 1 | — |
+| Chapter 1 | 2,270 | 5 | 2,270 ÷ 500 = 4.54, rounded up to 5. |
+| Part 1 Conclusion | 219 | 1 | — |
 | Appendix A | 464 | 1 | — |
-| Appendix B | 291 | 1 | — |
-| Appendix C | 264 | 1 | — |
+| Appendix B | 289 | 1 | — |
+| Glossary | 290 | 1 | Named back matter, not an appendix. |
 | Front/back matter | — | 2 | Generated title page, rights, contents. |
-| **Total** | **3,782** | **12** | Demonstration only. |
+| **Total** | **4,375** | **14** | Demonstration only. |
 
-The budget is a planning allowance, not a claim about the rendered PDF. The PDF includes notes, headings, and tables and may be longer. The demonstration's 16-page PDF is longer than the 12-page text allowance because the units are short, the headings are frequent, the front matter has its own pages, and the tables consume space; that is a property of a scaffold, not a reason to inflate the word targets. Recalibrate the measure on the first full-length chapter and reconcile the measured text length, excluding images and notes, with this table at release.
+The budget is a planning allowance, not a claim about the rendered PDF. The PDF includes notes, headings, and tables and may be longer. The demonstration's 18-page PDF is longer than the 14-page text allowance because the units are short, the headings are frequent, the front matter has its own pages, and the tables consume space; that is a property of a scaffold, not a reason to inflate the word targets. Recalibrate the measure on the first full-length chapter and reconcile the measured text length, excluding images and notes, with this table at release.
 
 ---
 
@@ -315,9 +389,9 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 - **Currency:** US dollars when a price is given; constant dollars must name the index and base year.
 - **Number style:** spell out one through nine in prose; use figures for 10 and above and in tables.
 - **Quotation style:** curly quotation marks and apostrophes; spaced em dashes; en dashes for ranges; ellipsis character.
-- **Note keys:** `preface-`, `intro-`, `ch01-`, `app-a-`, and so on, followed by a descriptive phrase.
-- **Cross-references:** “Ch. 1, §2.1”; “App. B, Table 1”; no space after §.
-- **Index:** no index, HTML index, or print-only index. State which.
+- **Note keys:** `preface-`, `intro-`, `partNN-`, `chNN-`, `app-a-`, `glossary-`, `bibliography-`, and so on, followed by a descriptive phrase.
+- **Cross-references:** “Part 1”; “Ch. 1, §2.1”; “App. B, Table 1”; no space after §.
+- **Index:** no index, HTML index, or print-only index. State which. An HTML index is `back/NN-index.md`, not an appendix.
 - **Answer key:** location, access, and rights, if the book has exercises.
 - **Translation:** policy for translated quotations, titles, and terms.
 - **Calendars:** policy for dates from more than one system.
@@ -327,7 +401,7 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 
 | Term | Meaning |
 |---|---|
-| **Unit** | One manuscript file: the Introduction, a chapter, or an appendix. |
+| **Unit** | One manuscript file: the Preface, the Introduction, a part framing file, a chapter, an appendix, or a named back-matter file. |
 | **Stage** | A step in the writing process with a saved output and a gate. |
 | **Gate** | The condition that must be met before the next stage. |
 | **Register** | The book-specific record of visuals (`visuals.md`) or data (`data/`). |
@@ -346,7 +420,7 @@ Fill this checklist before drafting. A new genre inherits these decisions rather
 | Decision | This book | Notes |
 |---|---|---|
 | **Genre document** | — | Name the `docs/genres/<genre>.md` file and the modules it requires. |
-| **Index** | No index | Choose no index, HTML index, or print-only index. |
+| **Index** | No index | Choose no index, HTML index (`back/NN-index.md`), or print-only index. |
 | **Exercises and answer key** | None | Location, access, and rights if the book has exercises. |
 | **Translation policy** | None | How translated quotations, titles, and terms are marked. |
 | **Calendar policy** | Gregorian | How dates from other systems are shown and converted. |
@@ -365,10 +439,14 @@ The genre documents say which of these decisions are mandatory for that genre. A
 
 | File | Unit | Notes |
 |---|---|---|
-| [`chapters/00-introduction.md`](chapters/00-introduction.md) | Introduction | Replace the demonstration text. |
-| [`chapters/01-chapter-1.md`](chapters/01-chapter-1.md) | Chapter 1 | Replace the demonstration text. |
-| [`chapters/appendix-a.md`](chapters/appendix-a.md) | Appendix A | Documents. |
-| [`chapters/appendix-b.md`](chapters/appendix-b.md) | Appendix B | Data tables. |
-| [`chapters/appendix-c.md`](chapters/appendix-c.md) | Appendix C | Glossary and reference. |
+| [`front/00-introduction.md`](front/00-introduction.md) | Introduction | Replace the demonstration text. |
+| [`body/01-part/00-part-introduction.md`](body/01-part/00-part-introduction.md) | Part 1 Introduction | Replace the demonstration text. |
+| [`body/01-part/01-chapter-1.md`](body/01-part/01-chapter-1.md) | Chapter 1 | Replace the demonstration text. |
+| [`body/01-part/02-part-conclusion.md`](body/01-part/02-part-conclusion.md) | Part 1 Conclusion | Replace the demonstration text. |
+| [`back/00-appendix-a.md`](back/00-appendix-a.md) | Appendix A | Documents. |
+| [`back/01-appendix-b.md`](back/01-appendix-b.md) | Appendix B | Data tables. |
+| [`back/02-glossary.md`](back/02-glossary.md) | Glossary | Named back matter, not an appendix. |
+
+The preface is optional and is not present in this demonstration. When used, it is `front/00-preface.md` and the Introduction moves to `front/01-introduction.md`.
 
 The authoritative status record is [`status.md`](status.md). This table is a manifest only; it does not carry file status.

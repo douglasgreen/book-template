@@ -31,7 +31,7 @@ Table 1 summarizes the stages and the output each one leaves behind. The table i
 | Stage | Saved output | Gate |
 |---|---|---|
 | **Set up** | A configured repository with metadata, README, outline, status, and visual register. | The project has a title, author, genre, and plan. |
-| **Plan** | A complete outline with chapter and appendix entries, budgets, tables, and visuals. | Every manuscript file has an entry; the budget reconciles. |
+| **Plan** | A complete outline with part, chapter, appendix, and back-matter entries, budgets, tables, and visuals. | Every manuscript file has an entry; the budget reconciles. |
 | **Seed** | One file per unit, each containing its outline entry and architecture. | Every file exists and passes the structural check. |
 | **Research** | A researched outline with a citation trail in each unit. | Every substantive claim has a source and locator. |
 | **Draft** | Full prose for each unit. | The architecture is present; citations remain attached. |
@@ -159,7 +159,7 @@ The separation of plan, state, evidence, and production is not unique to books. 
 
 *A closing note.* A chapter is finished when its argument is visible, its evidence is traceable, and its shape helps the reader rather than displaying itself. The modules are a means to that end.
 
-*And a bridge.* Appendix A takes the chapter brief as its document and shows how the same architecture looks when it is written as a reusable form.
+*And a bridge.* The part conclusion gathers the chapter’s lesson and hands the reader to the back matter. Appendix A then takes the chapter brief as its document and shows how the same architecture looks when it is written as a reusable form.
 
 [^ch01-epigraph]: Editorial check — replace this placeholder with a documented epigraph, its attribution, and a citation note at the researched stage.
 

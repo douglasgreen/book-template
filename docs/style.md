@@ -31,7 +31,7 @@
 - A longer sentence earns its length through a clear turn, not stacked clauses.
 - Prefer concrete nouns and active verbs. Start with a person where that clarifies a policy or decision.
 - Cut “it is important to note”, “arguably”, “of course”, “in many ways”, “the fact that”, and “it should be noted”.
-- Define a technical term at first use. If the book needs the term repeatedly, add it to the glossary appendix or the book's terminology section.
+- Define a technical term at first use. If the book needs the term repeatedly, add it to the glossary or the book's terminology section.
 
 ### Paragraphs
 

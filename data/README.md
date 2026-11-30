@@ -1,6 +1,6 @@
 # Data Records
 
-This directory holds the records behind the book's tables. A table in `chapters/` is a view of a verified record here, not a hand-typed list.
+This directory holds the records behind the book's tables. A table in `front/`, `body/`, or `back/` is a view of a verified record here, not a hand-typed list.
 
 **Authority.** The data system is [`docs/data.md`](../docs/data.md). The book plan is [`outline.md`](../outline.md). The status of each dataset is in [`status.md`](../status.md) and in the dataset's own README.
 
@@ -18,7 +18,7 @@ data/
     exceptions.md      # known gaps and decisions
 ```
 
-An owner is an appendix, a chapter, or a named reference unit. Use lowercase directory names: `appendix-b`, `appendix-c`, `ch12`.
+An owner is a part, a chapter, an appendix, or a named back-matter file. Use lowercase directory names: `appendix-b`, `ch12`, `glossary`.
 
 ## Current datasets
 

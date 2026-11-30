@@ -1,21 +1,21 @@
 table_id,panel,row_id,row_label,column_id,column_label,value,display_value,unit,observation_year,universe,source_key,locator,transformation,status,note
 app-b-table-01,—,t01-01,Introduction,unit,Unit,Introduction,Introduction,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
-app-b-table-01,—,t01-01,Introduction,file_pattern,File pattern,00-introduction.md,00-introduction.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Stable path.
+app-b-table-01,—,t01-01,Introduction,file_pattern,File pattern,front/00-introduction.md,front/00-introduction.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Stable path.
 app-b-table-01,—,t01-01,Introduction,note_prefix,Note prefix,intro-,intro-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Descriptive keys follow the prefix.
 app-b-table-01,—,t01-01,Introduction,example,Example,[^intro-scope],[^intro-scope],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
-app-b-table-01,—,t01-02,Chapter,unit,Unit,Chapter,Chapter,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
-app-b-table-01,—,t01-02,Chapter,file_pattern,File pattern,NN-chapter-N.md,NN-chapter-N.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,N is the chapter number.
-app-b-table-01,—,t01-02,Chapter,note_prefix,Note prefix,chNN-,chNN-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the two-digit chapter number in the key.
-app-b-table-01,—,t01-02,Chapter,example,Example,[^ch01-pandoc],[^ch01-pandoc],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
-app-b-table-01,—,t01-03,Appendix A,unit,Unit,Appendix A,Appendix A,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
-app-b-table-01,—,t01-03,Appendix A,file_pattern,File pattern,appendix-a.md,appendix-a.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
-app-b-table-01,—,t01-03,Appendix A,note_prefix,Note prefix,app-a-,app-a-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
-app-b-table-01,—,t01-03,Appendix A,example,Example,[^app-a-brief],[^app-a-brief],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
-app-b-table-01,—,t01-04,Appendix B,unit,Unit,Appendix B,Appendix B,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
-app-b-table-01,—,t01-04,Appendix B,file_pattern,File pattern,appendix-b.md,appendix-b.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
-app-b-table-01,—,t01-04,Appendix B,note_prefix,Note prefix,app-b-,app-b-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
-app-b-table-01,—,t01-04,Appendix B,example,Example,[^app-b-conventions],[^app-b-conventions],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
-app-b-table-01,—,t01-05,Appendix C,unit,Unit,Appendix C,Appendix C,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
-app-b-table-01,—,t01-05,Appendix C,file_pattern,File pattern,appendix-c.md,appendix-c.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
-app-b-table-01,—,t01-05,Appendix C,note_prefix,Note prefix,app-c-,app-c-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
-app-b-table-01,—,t01-05,Appendix C,example,Example,[^app-c-glossary],[^app-c-glossary],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-02,Part introduction,unit,Unit,Part introduction,Part introduction,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
+app-b-table-01,—,t01-02,Part introduction,file_pattern,File pattern,body/01-part/00-part-introduction.md,body/01-part/00-part-introduction.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,The part directory carries the two-digit part number.
+app-b-table-01,—,t01-02,Part introduction,note_prefix,Note prefix,part01-,part01-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the two-digit part number in the key.
+app-b-table-01,—,t01-02,Part introduction,example,Example,[^part01-route],[^part01-route],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-03,Chapter,unit,Unit,Chapter,Chapter,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
+app-b-table-01,—,t01-03,Chapter,file_pattern,File pattern,body/01-part/01-chapter-1.md,body/01-part/01-chapter-1.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,The file prefix is local to the part.
+app-b-table-01,—,t01-03,Chapter,note_prefix,Note prefix,ch01-,ch01-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the global two-digit chapter number in the key.
+app-b-table-01,—,t01-03,Chapter,example,Example,[^ch01-pandoc],[^ch01-pandoc],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-04,Appendix,unit,Unit,Appendix,Appendix,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
+app-b-table-01,—,t01-04,Appendix,file_pattern,File pattern,back/00-appendix-a.md,back/00-appendix-a.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Appendix letters are lowercase in file names.
+app-b-table-01,—,t01-04,Appendix,note_prefix,Note prefix,app-a-,app-a-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the appendix letter in the key.
+app-b-table-01,—,t01-04,Appendix,example,Example,[^app-a-brief],[^app-a-brief],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.
+app-b-table-01,—,t01-05,Glossary,unit,Unit,Glossary,Glossary,label,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Printed row label.
+app-b-table-01,—,t01-05,Glossary,file_pattern,File pattern,back/02-glossary.md,back/02-glossary.md,pattern,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Glossary follows the appendices as named back matter.
+app-b-table-01,—,t01-05,Glossary,note_prefix,Note prefix,glossary-,glossary-,prefix,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Use the back-matter name in the key.
+app-b-table-01,—,t01-05,Glossary,example,Example,[^glossary-terms],[^glossary-terms],example,2026,template repository,app-b-conventions,docs/book-design.md §8,none,verified,Illustrative key.

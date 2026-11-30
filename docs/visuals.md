@@ -2,7 +2,7 @@
 
 **Purpose.** Define the visual program: how to decide whether a visual earns its place, how to number and name it, where assets live, how to produce and caption them, and how to record rights and verification.
 
-**Audience.** The author, visual editor, cartographer, chart maker, and anyone integrating a visual into a chapter or appendix.
+**Audience.** The author, visual editor, cartographer, chart maker, and anyone integrating a visual into a part, chapter, appendix, or named back-matter file.
 
 **Use this when.** A chapter needs a map, figure, image, diagram, or chart; a visual is promised in the outline; or a visual is being checked for release.
 
@@ -19,7 +19,7 @@
 3. **Design for the smallest screen first.** Most readers will see the visual on a phone or a 6–7 inch e-reader, in grayscale, at a width of roughly 3.5–4.2 inches.
 4. **Text is HTML.** Captions, source lines, credits, and alt text belong in the manuscript, not baked into the image.
 5. **Rights are per object.** Public domain is not a global clearance. A public-domain base map with a copyrighted inset is not clear.
-6. **The register is the promise.** No visual enters a chapter or appendix without a register row. A catalog of absent visuals is a release blocker, not a plan.
+6. **The register is the promise.** No visual enters a part, chapter, appendix, or named back-matter file without a register row. A catalog of absent visuals is a release blocker, not a plan.
 
 ---
 
@@ -62,7 +62,7 @@ The book-specific register is [`visuals.md`](../visuals.md) in the repository ro
 | `id` | Stable planning ID, for example `ch08-map-01` or `ch16-figure-01`. Never reuse it. |
 | `display` | Printed number, for example `Map 5`, `Figure 2`, `Image 3`. |
 | `type` | `map`, `figure`, `image`, `diagram`, `chart`, or `facsimile`. |
-| `owner` | Owning chapter or appendix and section. |
+| `owner` | Owning part, chapter, appendix, or named back-matter file and section. |
 | `title` | Short display title. |
 | `claim` | The argument the visual supports, in one sentence. |
 | `coverage` | Geographic extent, period, and observation dates. |
@@ -77,7 +77,7 @@ The book-specific register is [`visuals.md`](../visuals.md) in the repository ro
 ### Stable IDs and display numbers
 
 - Use separate book-wide sequences for maps, figures, and images: “Map 12”, “Figure 3”, “Image 2”.
-- Number tables within their owning chapter or appendix: “Ch. 16, Table 1”, “App. B, Table 2”.
+- Number tables within their owning part, chapter, appendix, or named back-matter file: “Ch. 16, Table 1”, “App. B, Table 2”, “Glossary, Table 1”.
 - Use stable planning IDs such as `ch16-map-01` and `app-b-table-02`. They disambiguate records; they are not prose citations.
 - Assign display numbers centrally in the outline, not independently in chapter drafts.
 - Freeze released numbering. A necessary renumbering is a coordinated change to the register, manuscript, captions, and references.
@@ -117,7 +117,7 @@ images/
 ```
 
 - **`images/source/`** holds editable masters and source material. It is not linked from the manuscript.
-- **`images/maps/`**, **`images/figures/`**, and **`images/photos/`** hold publication assets. The chapter links to these.
+- **`images/maps/`**, **`images/figures/`**, and **`images/photos/`** hold publication assets. The manuscript links to these.
 - **`images/cover.jpg`** is the marketing cover master. `images/cover.md` records its production and rights.
 - Use lowercase file names, a two-digit sequence, and a hyphen: `map-05.png`, `figure-02.svg`, `image-03.jpg`.
 - The file name uses the display number, not the stable ID: `map-05.png` for `Map 5`.
@@ -127,10 +127,14 @@ images/
 
 ### Manuscript reference
 
-Use a relative path from the chapter file:
+Use a relative path from the manuscript file. From `front/` or `back/`, the path is one level up; from `body/NN-part/`, it is two levels up:
 
 ```markdown
+<!-- front/ or back/ -->
 ![Alt text](../images/maps/map-05.png)
+
+<!-- body/NN-part/ -->
+![Alt text](../../images/maps/map-05.png)
 ```
 
 or a Pandoc figure block / raw HTML `<figure>` with a `<figcaption>`. The build must resolve the same path in EPUB, HTML, and PDF. Verify the rendered output; a path that works in one target may fail in another.

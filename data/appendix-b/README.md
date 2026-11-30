@@ -33,7 +33,7 @@ The ledger uses the fields in [`docs/data.md`](../../docs/data.md#4-ledger-schem
 - `row_id`: `t01-01` through `t01-05`.
 - `column_id`: `unit`, `file_pattern`, `note_prefix`, `example`.
 - The `unit` cell records carry the printed row labels; the leading label column is a cell column too.
-- `source_key`: `app-b-conventions`, which resolves to the note in `chapters/appendix-b.md`.
+- `source_key`: `app-b-conventions`, which resolves to the note in `back/01-appendix-b.md`.
 - `status`: `verified` for every printed cell.
 
 ## How to reproduce the table

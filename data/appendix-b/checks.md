@@ -14,9 +14,9 @@
 | No blank values | Check every `value` field in `table-01.csv`. | Pass. |
 | No blank panels | Check every `panel` field. | Pass; `—` for a table without panels. |
 | Unique row and column pairs | Check every `(row_id, column_id)` pair. | Pass. |
-| Source keys resolve | Check that `app-b-conventions` is defined in `chapters/appendix-b.md`. | Pass. |
+| Source keys resolve | Check that `app-b-conventions` is defined in `back/01-appendix-b.md`. | Pass. |
 | Locators present | Check every cell's `locator`. | Pass; all point to `docs/book-design.md` §8. |
-| Display values match the manuscript | Compare the five rows and four columns to `chapters/appendix-b.md`. | Pass. |
+| Display values match the manuscript | Compare the five rows and four columns to `back/01-appendix-b.md`. | Pass. |
 | Caption present | Check for `**Caption.** Table 1.` after the table. | Pass. |
 | Textual reference present | Check that the chapter cites Table 1 in the text. | Pass. |
 | Table width | Count columns. | 4, within the house standard. |

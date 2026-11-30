@@ -10,11 +10,11 @@ Table 1 lists the convention for each unit type. The values are stable file patt
 
 | Unit | File pattern | Note prefix | Example |
 |---|---|---|---|
-| **Introduction** | `00-introduction.md` | `intro-` | `[^intro-scope]` |
-| **Chapter** | `NN-chapter-N.md` | `chNN-` | `[^ch01-pandoc]` |
-| **Appendix A** | `appendix-a.md` | `app-a-` | `[^app-a-brief]` |
-| **Appendix B** | `appendix-b.md` | `app-b-` | `[^app-b-conventions]` |
-| **Appendix C** | `appendix-c.md` | `app-c-` | `[^app-c-glossary]` |
+| **Introduction** | `front/00-introduction.md` | `intro-` | `[^intro-scope]` |
+| **Part introduction** | `body/01-part/00-part-introduction.md` | `part01-` | `[^part01-route]` |
+| **Chapter** | `body/01-part/01-chapter-1.md` | `ch01-` | `[^ch01-pandoc]` |
+| **Appendix** | `back/00-appendix-a.md` | `app-a-` | `[^app-a-brief]` |
+| **Glossary** | `back/02-glossary.md` | `glossary-` | `[^glossary-unit]` |
 
 **Caption.** Table 1. Manuscript file and note-key conventions.
 

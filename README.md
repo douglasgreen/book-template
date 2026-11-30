@@ -10,7 +10,7 @@ This repository is a working template. The book-specific files currently contain
 - **Book plan:** [`outline.md`](outline.md) — the argument, structure, chapter entries, appendices, budgets, and conventions.
 - **Current state:** [`status.md`](status.md) — stage, file status, production status, blockers.
 - **Visual register:** [`visuals.md`](visuals.md) — maps, figures, images, captions, alt text, rights.
-- **Manuscript:** [`chapters/`](chapters/) — the optional preface, the Introduction, chapters, and appendices.
+- **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/) — the optional preface and Introduction; mandatory part divisions with chapters and optional part framing; appendices and named back matter.
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and the publication images.
 - **Genre conventions:** [`docs/genres/`](docs/genres/README.md) indexes the 29 genre documents: 17 academic and humanities genres plus 12 trade and practical genres (biography, business, self-help, personal finance, sociology, nature, education, journalism, health, travel, cooking, and spirituality). Add `docs/genres/<genre>.md` for another genre.
@@ -21,7 +21,7 @@ This repository is a working template. The book-specific files currently contain
 2. Update [`metadata.yaml`](metadata.yaml) and this README for the new book.
 3. Choose a genre document from [`docs/genres/`](docs/genres/README.md) or write a new `docs/genres/<genre>.md`.
 4. Estimate the book's length with [`docs/sizing.md`](docs/sizing.md) and `tools/estimate_book.py`, then fill [`outline.md`](outline.md) before creating manuscript files. Follow [the writing process](docs/writing-process.md).
-5. Seed the Introduction, chapters, and appendices in `chapters/` from the outline.
+5. Seed the Introduction in `front/`, the mandatory part directories and chapters in `body/`, and the appendices and named back matter in `back/` from the outline.
 6. Build the data records in `data/` and the visuals in `images/` as the outline requires.
 7. Check each unit, integrate the book, and release it with [the Kindle requirements](docs/kindle.md).
 
@@ -53,8 +53,8 @@ The build writes to `build/`, which is not committed. The KDP EPUB deliberately 
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Development, build, check, and repository instructions. |
 | [`docs/writing-process.md`](docs/writing-process.md) | The stages from setup to release, with outputs and gates. |
-| [`docs/book-design.md`](docs/book-design.md) | The book's structure, chapter modules, length, file naming, and Kindle-first design. |
-| [`docs/sizing.md`](docs/sizing.md) | Calibrated chapter, Introduction, and appendix size estimates, with the `tools/estimate_book.py` workflow. |
+| [`docs/book-design.md`](docs/book-design.md) | The book's structure, parts, chapter modules, length, file naming, and Kindle-first design. |
+| [`docs/sizing.md`](docs/sizing.md) | Calibrated part, chapter, Introduction, appendix, and back-matter size estimates, with the `tools/estimate_book.py` workflow. |
 | [`docs/style.md`](docs/style.md) | Prose, typography, titles, cross-references, table style, and code/recipe/checklist conventions. |
 | [`docs/evidence.md`](docs/evidence.md) | Source standards, reading and verification, citation notes, quotations, numbers, and ethics, consent, and legal risk. |
 | [`docs/visuals.md`](docs/visuals.md) | Visual decisions, register, numbering, production, captions, alt text, rights, and QA. |

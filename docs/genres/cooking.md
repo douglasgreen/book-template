@@ -6,7 +6,7 @@
 
 **Use this when.** The book's dominant genre is cooking or food, or a chapter gives a recipe, a technique, or a food claim. For the generic book architecture, see [book design](../book-design.md). For citation format, see [evidence](../evidence.md). For nutrition and health claims, see [health](health.md).
 
-**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §10](../../AGENTS.md#10-adding-a-genre-document).
+**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Writing process](../writing-process.md) · [Genre index](README.md). To add another genre, see [book design §10](../book-design.md#10-genre-conventions) and [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document).
 
 **Contents.** [Commitments](#1-core-commitments) · [Chapter modules](#2-required-chapter-modules) · [Evidence](#3-evidence-testing-and-sources) · [Narrative](#4-narrative-conventions) · [Recipes and equipment](#5-recipes-and-equipment) · [Measures and food safety](#6-measures-and-food-safety) · [Visuals](#7-visuals) · [Pitfalls](#8-common-pitfalls) · [Checklist](#9-cooking-and-food-checklist)
 
@@ -41,7 +41,7 @@ A cooking chapter in this template uses the following modules from [book design]
 | **Numbered sections** | Required | Usually `## 1.` through `## 5.` or `## 6.`, with `### N.M` subsections. Open each section with its claim. |
 | **Feature box** | Required | A 150–250-word close reading of an ingredient, a technique, a tool, or a producer. Lead with **The ingredient.** or **The technique.** |
 | **Visuals and tables** | Recommended | Use a process photo, a step diagram, a cut diagram, or a comparison table where it carries the method. Every promised item must exist. |
-| **Recipe block** | Required | The fixed schema in [§5](#5-recipes-measures-and-food-safety): yield, time, equipment, ingredients, method, doneness, safety, variations, make-ahead, source. |
+| **Recipe block** | Required | The fixed schema in [§5](#5-recipes-and-equipment): yield, time, equipment, ingredients, method, doneness, safety, variations, make-ahead, source. |
 | **Technique** | Required | The principle behind the recipe: heat, gluten, emulsion, fermentation, or another mechanism. |
 | **Troubleshooting** | Required | The likely failures and their fixes. |
 | **Variations** | Required | At least one tested variation or substitution, with the change in time, liquid, or temperature. |

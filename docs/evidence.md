@@ -83,7 +83,7 @@ Use sources in this order. Record why a lower tier was necessary.
 
 ### One combined list
 
-All source citations, explanatory notes, scholarly qualifications, and working editorial questions use the same named-footnote system and appear in one list at the end of the manuscript unit. Do not split citations into a separate `## Sources`, `## References`, or bibliography list. A citation note can also explain uncertainty; there is no need for two notes for one evidentiary problem.
+All source citations, explanatory notes, scholarly qualifications, and working editorial questions use the same named-footnote system and appear in one list at the end of the manuscript unit. Do not split a unit's citations into a separate `## Sources`, `## References`, or bibliography list. A citation note can also explain uncertainty; there is no need for two notes for one evidentiary problem. A dedicated back-matter works list (`back/NN-bibliography.md`, `NN-references.md`, or `NN-further-reading.md`) is a reader's guide, not a substitute for the unit's citation notes.
 
 ### Named references
 
@@ -294,6 +294,6 @@ A reader-facing note does not need the consent form, but the project record must
 - [ ] Private identifiers and consent records are outside the repository.
 - [ ] No invented scene detail, unread-source attribution, or unsupported correction remains.
 - [ ] Editorial notes are resolved or declared as blockers.
-- [ ] One combined note list per unit; no separate Sources or References heading.
+- [ ] One combined note list per unit; no separate Sources or References heading inside a chapter or appendix. A dedicated back-matter works list is not a citation list.
 - [ ] Every key has exactly one definition and at least one reference.
 - [ ] The checker passes, or every remaining finding is declared as a blocker.

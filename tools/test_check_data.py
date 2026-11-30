@@ -16,7 +16,7 @@ CHAPTER = """# Appendix B — Test
 
 | Unit | File |
 |---|---|
-| **Introduction** | `00-introduction.md` |
+| **Introduction** | `front/00-introduction.md` |
 
 **Caption.** Table 1. Test table.
 """
@@ -27,7 +27,7 @@ app-b-table-01,"App. B, Table 1",Test,—,r1,Introduction,2026,test,src,verified
 
 CELLS = """table_id,panel,row_id,row_label,column_id,column_label,value,display_value,unit,observation_year,universe,source_key,locator,transformation,status,note
 app-b-table-01,—,r1,Introduction,unit,Unit,Introduction,Introduction,label,2026,test,src,loc,none,verified,
-app-b-table-01,—,r1,Introduction,file,File,00-introduction.md,00-introduction.md,pattern,2026,test,src,loc,none,verified,
+app-b-table-01,—,r1,Introduction,file,File,front/00-introduction.md,front/00-introduction.md,pattern,2026,test,src,loc,none,verified,
 """
 
 
@@ -35,10 +35,10 @@ class CheckDataTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        (self.root / "chapters").mkdir()
+        (self.root / "back").mkdir()
         self.owner = self.root / "data" / "appendix-b"
         self.owner.mkdir(parents=True)
-        (self.root / "chapters" / "appendix-b.md").write_text(
+        (self.root / "back" / "01-appendix-b.md").write_text(
             CHAPTER, encoding="utf-8"
         )
         for name in ("README.md", "contract.md", "checks.md", "exceptions.md"):

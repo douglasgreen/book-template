@@ -13,16 +13,23 @@ source/notes lines. Image captions, image alt text, footnote definitions,
 link destinations, and fenced or inline code are excluded. Data-record
 consistency is checked separately by tools/check_data.py.
 
-The manifest is discovered from chapters/:
+The manifest is discovered from front/, body/, and back/:
 
-    00-preface.md        (optional)
-    00-introduction.md
-    NN-chapter-N.md      (contiguous chapter numbers from 1)
-    appendix-a.md ...    (contiguous letters from a)
+    front/00-preface.md                  (optional; Introduction moves to 01)
+    front/00-introduction.md
+    body/01-part/00-part-introduction.md (optional)
+    body/01-part/01-chapter-1.md
+    body/01-part/02-part-conclusion.md   (optional)
+    body/02-part/01-chapter-2.md
+    back/00-appendix-a.md ...            (contiguous appendix letters)
+    back/02-glossary.md ...              (named back matter after appendices)
+
+Prefixes are sequential within each directory. A chapter number is global and
+need not match its local file prefix: body/02-part/01-chapter-3.md is valid.
 
 Usage:
     python3 tools/check_book.py
-    python3 tools/check_book.py chapters/01-chapter-1.md
+    python3 tools/check_book.py body/01-part/01-chapter-1.md
     python3 tools/check_book.py --strict
     python3 tools/check_book.py --json
 
@@ -43,11 +50,29 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
-CHAPTERS = "chapters"
-PREFACE_NAME = "00-preface.md"
-INTRO_NAME = "00-introduction.md"
-CHAPTER_RE = re.compile(r"^(\d+)-chapter-(\d+)\.md$")
-APPENDIX_RE = re.compile(r"^appendix-([a-z])\.md$")
+FRONT = "front"
+BODY = "body"
+BACK = "back"
+MAX_PARTS = 12
+MAX_CHAPTERS = 50
+PART_DIR_RE = re.compile(r"^(\d{2})-part$")
+FRONT_RE = re.compile(r"^(\d{2})-(preface|introduction)\.md$")
+PART_INTRO_RE = re.compile(r"^(\d{2})-part-introduction\.md$")
+PART_CONCLUSION_RE = re.compile(r"^(\d{2})-part-conclusion\.md$")
+CHAPTER_RE = re.compile(r"^(\d{2})-chapter-(\d+)\.md$")
+APPENDIX_RE = re.compile(r"^(\d{2})-appendix-([a-z])\.md$")
+BACK_MATTER_RE = re.compile(
+    r"^(\d{2})-(afterword|glossary|bibliography|references|further-reading|index)\.md$"
+)
+BACK_MATTER_KINDS = (
+    "afterword",
+    "glossary",
+    "bibliography",
+    "references",
+    "further-reading",
+    "index",
+)
+WORKS_LIST_KINDS = ("bibliography", "references", "further-reading")
 
 # Raw HTML is allowed in the manuscript for figures, tables, and other
 # structural markup. Blank tags and comments before typography checks so
@@ -130,138 +155,411 @@ class Stats:
 # Manifest discovery
 
 
+def manuscript_paths(root: Path) -> list[Path]:
+    """Return every Markdown file in the three manuscript directories."""
+    paths: list[Path] = []
+    front = root / FRONT
+    if front.is_dir():
+        paths.extend(sorted(front.glob("*.md")))
+    body = root / BODY
+    if body.is_dir():
+        for part in sorted(
+            path
+            for path in body.iterdir()
+            if path.is_dir() and PART_DIR_RE.match(path.name)
+        ):
+            paths.extend(sorted(part.glob("*.md")))
+    back = root / BACK
+    if back.is_dir():
+        paths.extend(sorted(back.glob("*.md")))
+    return paths
+
+
+def check_sequence(
+    add,
+    entries: list[tuple[str, str, Path]],
+    directory: Path,
+    label: str,
+) -> None:
+    """Require two-digit prefixes 00, 01, 02, ... within one directory."""
+    if not entries:
+        return
+    prefixes = [prefix for prefix, _, _ in entries]
+    expected = [f"{number:02d}" for number in range(len(entries))]
+    if prefixes != expected:
+        add(
+            "error",
+            "file-sequence",
+            directory,
+            1,
+            f"{label} file prefixes are {prefixes}, expected {expected}",
+        )
+
+
 def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
     """Discover the stable manuscript manifest and report naming problems.
 
-    The manifest order is Preface (optional), Introduction, chapters by number,
-    appendices by letter. The function does not require the outline; a separate
-    check compares the manifest to outline.md.
+    Front matter is the optional Preface and the required Introduction. Body
+    matter is one or more part directories, each containing chapters and
+    optional part framing. Back matter is at least one appendix followed by
+    optional named files such as a glossary or bibliography. The function does
+    not require the outline; a separate check compares the manifest to
+    outline.md.
     """
-    chapters_dir = root / CHAPTERS
     paths: list[Path] = []
     issues: list[Issue] = []
+    known: set[Path] = set()
 
     def add(level: str, code: str, path: Path, line: int, message: str) -> None:
         issues.append(Issue(level, code, path, line, message))
 
-    intro = chapters_dir / INTRO_NAME
-    preface = chapters_dir / PREFACE_NAME
-    known: set[Path] = {intro.resolve(), preface.resolve()}
-    if preface.exists():
-        paths.append(preface)
-    if intro.exists():
-        paths.append(intro)
-    else:
-        add("error", "file-missing", intro, 1, "introduction file is missing")
-
-    chapter_files = sorted(chapters_dir.glob("*-chapter-*.md"))
-    parsed_chapters: list[tuple[int, Path]] = []
-
-    for path in chapter_files:
-        match = CHAPTER_RE.match(path.name)
-        if not match:
-            add(
-                "warning",
-                "file-name",
-                path,
-                1,
-                "chapter file should be named NN-chapter-N.md",
-            )
-            known.add(path.resolve())
-            continue
-        prefix_text, number_text = match.group(1), match.group(2)
-        number = int(number_text)
-        expected_prefix = str(number).zfill(2)
-        if prefix_text != expected_prefix:
-            add(
-                "error",
-                "chapter-prefix",
-                path,
-                1,
-                f"file prefix {prefix_text!r} does not match chapter number "
-                f"{number}; expected {expected_prefix!r}",
-            )
-        parsed_chapters.append((number, path))
+    def unknown(path: Path, expected: str) -> None:
+        add(
+            "warning",
+            "file-name",
+            path,
+            1,
+            f"file name does not match the manuscript convention: {expected}",
+        )
         known.add(path.resolve())
 
-    parsed_chapters.sort(key=lambda item: item[0])
-    chapter_numbers = [number for number, _ in parsed_chapters]
-    if not parsed_chapters:
+    # -- front matter ------------------------------------------------------
+    front_dir = root / FRONT
+    front_entries: list[tuple[str, str, Path]] = []
+    if not front_dir.is_dir():
+        add(
+            "error",
+            "front-missing",
+            front_dir,
+            1,
+            "front/ directory is missing; it must contain the Introduction",
+        )
+    else:
+        for path in sorted(front_dir.glob("*.md")):
+            match = FRONT_RE.match(path.name)
+            if not match:
+                unknown(path, "NN-preface.md or NN-introduction.md")
+                continue
+            front_entries.append((match.group(1), match.group(2), path))
+            known.add(path.resolve())
+        front_entries.sort(key=lambda item: item[0])
+        check_sequence(add, front_entries, front_dir, "front")
+        kinds = [kind for _, kind, _ in front_entries]
+        if "introduction" not in kinds:
+            add(
+                "error",
+                "file-missing",
+                front_dir / "00-introduction.md",
+                1,
+                "introduction file is missing from front/",
+            )
+        if kinds not in (["introduction"], ["preface", "introduction"]):
+            add(
+                "error",
+                "front-order",
+                front_dir,
+                1,
+                "front matter must be the optional Preface followed by the "
+                f"Introduction; found {kinds}",
+            )
+        paths.extend(path for _, _, path in front_entries)
+
+    # -- body parts --------------------------------------------------------
+    body_dir = root / BODY
+    part_dirs: list[tuple[int, Path]] = []
+    all_chapters: list[tuple[int, Path]] = []
+    if not body_dir.is_dir():
+        add(
+            "error",
+            "body-missing",
+            body_dir,
+            1,
+            "body/ directory is missing; part divisions are required",
+        )
+    else:
+        for path in sorted(body_dir.iterdir()):
+            if not path.is_dir():
+                continue
+            match = PART_DIR_RE.match(path.name)
+            if not match:
+                add(
+                    "warning",
+                    "part-name",
+                    path,
+                    1,
+                    "part directory should be named NN-part, for example 01-part",
+                )
+                continue
+            part_dirs.append((int(match.group(1)), path))
+        part_dirs.sort(key=lambda item: item[0])
+        part_numbers = [number for number, _ in part_dirs]
+        if not part_dirs:
+            add(
+                "error",
+                "part-missing",
+                body_dir,
+                1,
+                "at least one body/NN-part/ directory is required",
+            )
+        else:
+            expected = list(range(1, len(part_dirs) + 1))
+            if part_numbers != expected:
+                add(
+                    "error",
+                    "part-sequence",
+                    body_dir,
+                    1,
+                    f"part numbers are {part_numbers}, expected {expected}",
+                )
+            if len(part_dirs) > MAX_PARTS:
+                add(
+                    "error",
+                    "part-limit",
+                    body_dir,
+                    1,
+                    f"{len(part_dirs)} parts found; the maximum is {MAX_PARTS}",
+                )
+
+    for part_number, part_dir in part_dirs:
+        entries: list[tuple[str, str, Path]] = []
+        chapter_entries: list[tuple[int, Path]] = []
+        introductions: list[tuple[str, str, Path]] = []
+        conclusions: list[tuple[str, str, Path]] = []
+        for path in sorted(part_dir.glob("*.md")):
+            match = PART_INTRO_RE.match(path.name)
+            if match:
+                entry = (match.group(1), "introduction", path)
+                entries.append(entry)
+                introductions.append(entry)
+                known.add(path.resolve())
+                continue
+            match = PART_CONCLUSION_RE.match(path.name)
+            if match:
+                entry = (match.group(1), "conclusion", path)
+                entries.append(entry)
+                conclusions.append(entry)
+                known.add(path.resolve())
+                continue
+            match = CHAPTER_RE.match(path.name)
+            if match:
+                number = int(match.group(2))
+                entries.append((match.group(1), f"chapter:{number}", path))
+                chapter_entries.append((number, path))
+                all_chapters.append((number, path))
+                known.add(path.resolve())
+                continue
+            unknown(
+                path,
+                "NN-part-introduction.md, NN-chapter-N.md, or "
+                "NN-part-conclusion.md",
+            )
+        entries.sort(key=lambda item: item[0])
+        check_sequence(add, entries, part_dir, "part")
+        if not chapter_entries:
+            add(
+                "error",
+                "part-chapter-missing",
+                part_dir,
+                1,
+                "each part must contain at least one chapter file",
+            )
+        if len(introductions) > 1:
+            add(
+                "error",
+                "part-introduction-count",
+                part_dir,
+                1,
+                "a part may have at most one part-introduction file",
+            )
+        if len(conclusions) > 1:
+            add(
+                "error",
+                "part-conclusion-count",
+                part_dir,
+                1,
+                "a part may have at most one part-conclusion file",
+            )
+        if introductions and entries[0][1] != "introduction":
+            add(
+                "error",
+                "part-introduction-order",
+                part_dir,
+                1,
+                "the part introduction must be the first file in the part",
+            )
+        if conclusions and entries[-1][1] != "conclusion":
+            add(
+                "error",
+                "part-conclusion-order",
+                part_dir,
+                1,
+                "the part conclusion must be the last file in the part",
+            )
+        if chapter_entries:
+            local_numbers = [number for number, _ in chapter_entries]
+            if local_numbers != sorted(local_numbers):
+                add(
+                    "error",
+                    "chapter-order",
+                    part_dir,
+                    1,
+                    f"chapter files are out of order: {local_numbers}",
+                )
+        paths.extend(path for _, _, path in entries)
+
+    chapter_numbers = [number for number, _ in all_chapters]
+    if not all_chapters:
         add(
             "error",
             "chapter-missing",
-            chapters_dir,
+            body_dir,
             1,
             "at least one chapter file is required",
         )
     else:
-        expected = list(range(1, len(parsed_chapters) + 1))
-        if chapter_numbers != expected:
-            first_bad = next(
-                (
-                    number
-                    for number, want in zip(chapter_numbers, expected)
-                    if number != want
-                ),
-                chapter_numbers[-1],
+        if len(all_chapters) > MAX_CHAPTERS:
+            add(
+                "error",
+                "chapter-limit",
+                body_dir,
+                1,
+                f"{len(all_chapters)} chapters found; the maximum is "
+                f"{MAX_CHAPTERS}",
             )
+        expected = list(range(1, len(all_chapters) + 1))
+        if chapter_numbers != expected:
             add(
                 "error",
                 "chapter-sequence",
-                chapters_dir,
+                body_dir,
                 1,
-                f"chapter numbers are {chapter_numbers}, expected {expected}; "
-                f"first mismatch is {first_bad}",
+                f"chapter numbers in reading order are {chapter_numbers}, "
+                f"expected {expected}",
             )
-    paths.extend(path for _, path in parsed_chapters)
-
-    appendix_files = sorted(chapters_dir.glob("appendix-*.md"))
-    parsed_appendices: list[tuple[str, Path]] = []
-    for path in appendix_files:
-        match = APPENDIX_RE.match(path.name)
-        if not match:
-            add(
-                "warning",
-                "file-name",
-                path,
-                1,
-                "appendix file should be named appendix-a.md ...",
-            )
-            known.add(path.resolve())
-            continue
-        parsed_appendices.append((match.group(1), path))
-        known.add(path.resolve())
-
-    parsed_appendices.sort(key=lambda item: item[0])
-    appendix_letters = [letter for letter, _ in parsed_appendices]
-    if not parsed_appendices:
-        add(
-            "error",
-            "appendix-missing",
-            chapters_dir,
-            1,
-            "at least one appendix file is required",
-        )
-    else:
-        expected = [chr(ord("a") + i) for i in range(len(parsed_appendices))]
-        if appendix_letters != expected:
+        if chapter_numbers != sorted(chapter_numbers):
             add(
                 "error",
-                "appendix-sequence",
-                chapters_dir,
+                "chapter-order",
+                body_dir,
                 1,
-                f"appendix letters are {appendix_letters}, expected {expected}",
+                "chapters must appear in ascending chapter-number order",
             )
-    paths.extend(path for _, path in parsed_appendices)
 
-    for path in sorted(chapters_dir.glob("*.md")):
+    # -- back matter -------------------------------------------------------
+    back_dir = root / BACK
+    back_entries: list[tuple[str, str, Path]] = []
+    appendix_entries: list[tuple[str, str, Path]] = []
+    back_matter_entries: list[tuple[str, str, Path]] = []
+    if not back_dir.is_dir():
+        add(
+            "error",
+            "back-missing",
+            back_dir,
+            1,
+            "back/ directory is missing; it must contain at least one appendix",
+        )
+    else:
+        for path in sorted(back_dir.glob("*.md")):
+            match = APPENDIX_RE.match(path.name)
+            if match:
+                entry = (match.group(1), f"appendix:{match.group(2)}", path)
+                back_entries.append(entry)
+                appendix_entries.append(entry)
+                known.add(path.resolve())
+                continue
+            match = BACK_MATTER_RE.match(path.name)
+            if match:
+                entry = (match.group(1), match.group(2), path)
+                back_entries.append(entry)
+                back_matter_entries.append(entry)
+                known.add(path.resolve())
+                continue
+            unknown(
+                path,
+                "NN-appendix-a.md or NN-afterword.md, NN-glossary.md, "
+                "NN-bibliography.md, NN-references.md, NN-further-reading.md, "
+                "or NN-index.md",
+            )
+        back_entries.sort(key=lambda item: item[0])
+        check_sequence(add, back_entries, back_dir, "back")
+
+        appendix_letters = [
+            kind.split(":", 1)[1] for _, kind, _ in appendix_entries
+        ]
+        if not appendix_entries:
+            add(
+                "error",
+                "appendix-missing",
+                back_dir,
+                1,
+                "at least one appendix file is required in back/",
+            )
+        else:
+            expected = [
+                chr(ord("a") + i) for i in range(len(appendix_entries))
+            ]
+            if appendix_letters != expected:
+                add(
+                    "error",
+                    "appendix-sequence",
+                    back_dir,
+                    1,
+                    f"appendix letters are {appendix_letters}, expected "
+                    f"{expected}",
+                )
+
+        kind_counts = Counter(kind for _, kind, _ in back_matter_entries)
+        for kind, count in sorted(kind_counts.items()):
+            if count > 1:
+                add(
+                    "error",
+                    "back-matter-duplicate",
+                    back_dir,
+                    1,
+                    f"{count} {kind} files found; at most one is allowed",
+                )
+        works = [kind for kind in WORKS_LIST_KINDS if kind in kind_counts]
+        if len(works) > 1:
+            add(
+                "error",
+                "back-matter-duplicate",
+                back_dir,
+                1,
+                "choose one works list: bibliography, references, or "
+                f"further-reading; found {works}",
+            )
+
+        if appendix_entries:
+            first_appendix = back_entries.index(appendix_entries[0])
+            last_appendix = back_entries.index(appendix_entries[-1])
+            for index, (_, kind, path) in enumerate(back_entries):
+                if kind == "afterword" and index > first_appendix:
+                    add(
+                        "error",
+                        "back-matter-order",
+                        path,
+                        1,
+                        "the afterword must precede the appendices",
+                    )
+                if kind in ("glossary", *WORKS_LIST_KINDS, "index"):
+                    if index < last_appendix:
+                        add(
+                            "error",
+                            "back-matter-order",
+                            path,
+                            1,
+                            f"{kind} must follow the appendices",
+                        )
+        paths.extend(path for _, _, path in back_entries)
+
+    for path in manuscript_paths(root):
         if path.resolve() not in known:
             add(
                 "warning",
                 "file-extra",
                 path,
                 1,
-                "file is not part of the stable manifest",
+                "file is not part of the stable manuscript manifest",
             )
 
     return paths, issues
@@ -269,16 +567,29 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
 
 def expected_prefix(path: Path) -> str | None:
     name = path.name
-    if name == PREFACE_NAME:
-        return "preface-"
-    if name == INTRO_NAME:
-        return "intro-"
-    match = CHAPTER_RE.match(name)
-    if match:
-        return f"ch{match.group(1)}-"
-    match = APPENDIX_RE.match(name)
-    if match:
-        return f"app-{match.group(1)}-"
+    parent = path.parent
+    if parent.name == FRONT:
+        match = FRONT_RE.match(name)
+        if match:
+            return "preface-" if match.group(2) == "preface" else "intro-"
+        return None
+    if parent.name == BACK:
+        match = APPENDIX_RE.match(name)
+        if match:
+            return f"app-{match.group(2)}-"
+        match = BACK_MATTER_RE.match(name)
+        if match:
+            return f"{match.group(2)}-"
+        return None
+    if parent.parent.name == BODY:
+        part_match = PART_DIR_RE.match(parent.name)
+        if not part_match:
+            return None
+        if PART_INTRO_RE.match(name) or PART_CONCLUSION_RE.match(name):
+            return f"part{int(part_match.group(1)):02d}-"
+        match = CHAPTER_RE.match(name)
+        if match:
+            return f"ch{int(match.group(2)):02d}-"
     return None
 
 
@@ -504,7 +815,9 @@ HTML_ATTR_RE = re.compile(
     re.IGNORECASE,
 )
 VISUAL_ID_RE = re.compile(
-    r"\b(?:ch\d+|app-[a-z])-(?:map|figure|image|diagram|chart|facsimile)-\d+\b"
+    r"\b(?:ch\d+|app-[a-z]|part\d+|afterword|glossary|bibliography|"
+    r"references|further-reading|index)-"
+    r"(?:map|figure|image|diagram|chart|facsimile)-\d+\b"
 )
 
 
@@ -1243,6 +1556,12 @@ class Checker:
                 )
 
     def check_sources_heading(self, doc: Doc) -> None:
+        # A dedicated back-matter works list is legitimate. The combined note
+        # list rule applies to manuscript units that carry claim citations.
+        if doc.path.parent.name == BACK and BACK_MATTER_RE.match(doc.path.name):
+            kind = BACK_MATTER_RE.match(doc.path.name).group(2)
+            if kind in WORKS_LIST_KINDS:
+                return
         for i, line in enumerate(doc.masked, start=1):
             if re.match(
                 r"^#{1,6}\s+(?:Sources|References|Bibliography|Works Cited)\s*$",
@@ -1275,7 +1594,9 @@ class Checker:
             if not path_part:
                 continue
             target_path = (self.root / path_part).resolve()
-            if path_part.startswith("chapters/") and target_path.suffix == ".md":
+            if path_part.startswith(
+                (f"{FRONT}/", f"{BODY}/", f"{BACK}/")
+            ) and target_path.suffix == ".md":
                 links.setdefault(target_path, line)
             if not target_path.exists():
                 self.add(
@@ -1424,14 +1745,14 @@ def run(
     if full_manifest:
         if not discovered:
             found = {path.resolve() for path in paths or []}
-            for path in sorted((root / CHAPTERS).glob("*.md")):
+            for path in manuscript_paths(root):
                 if path.resolve() not in found:
                     checker.add(
                         "warning",
                         "file-extra",
                         path,
                         1,
-                        "file is not part of the stable manifest",
+                        "file is not part of the checked manifest",
                     )
         checker.check_outline(paths or [])
         checker.check_status(paths or [])

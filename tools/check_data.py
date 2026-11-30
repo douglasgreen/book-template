@@ -86,18 +86,29 @@ def known_status(value: str) -> bool:
 
 
 def manuscript_for(root: Path, owner: str) -> Path | None:
-    direct = root / "chapters" / f"{owner}.md"
-    if direct.exists():
-        return direct
+    """Find the manuscript file that owns a data record.
+
+    The owner directory keeps the stable names used by the data system:
+    ``appendix-b``, ``ch12``, ``glossary``, and so on. The manuscript file
+    itself lives under front/, body/, or back/ with a two-digit prefix.
+    """
+    for pattern in (
+        f"front/*-{owner}.md",
+        f"body/*/*-{owner}.md",
+        f"back/*-{owner}.md",
+    ):
+        matches = sorted(root.glob(pattern))
+        if matches:
+            return matches[0]
     appendix = re.fullmatch(r"app(?:endix)?-([a-z])", owner)
     if appendix:
-        candidate = root / "chapters" / f"appendix-{appendix.group(1)}.md"
-        if candidate.exists():
-            return candidate
+        matches = sorted(root.glob(f"back/*-appendix-{appendix.group(1)}.md"))
+        if matches:
+            return matches[0]
     chapter = re.fullmatch(r"ch(\d+)", owner)
     if chapter:
         number = int(chapter.group(1))
-        matches = sorted((root / "chapters").glob(f"*-chapter-{number}.md"))
+        matches = sorted(root.glob(f"body/*/*-chapter-{number}.md"))
         if matches:
             return matches[0]
     return None

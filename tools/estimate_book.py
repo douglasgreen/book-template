@@ -13,14 +13,17 @@ the structural and budget checkers:
   are outside the measure.
 
 The default plan is a mid-size book: 20 chapters at 18 pages (9,000 words)
-each, a 20-page (10,000-word) Introduction, three 15-page (7,500-word)
-appendices, and 10 front/back pages. An optional preface is outside the
-default plan; add it with ``--preface-pages`` or ``--preface-words``.
-Override any value on the command line.
+each in five parts, a 1,000-word part introduction and a 500-word part
+conclusion for each part, a 20-page (10,000-word) Introduction, three
+15-page (7,500-word) appendices, and 10 front/back pages. An optional preface
+is outside the default plan; add it with ``--preface-pages`` or
+``--preface-words``. Named back matter such as a glossary or bibliography is
+added with ``--back-matter``.
 
 Usage:
     python3 tools/estimate_book.py
-    python3 tools/estimate_book.py --chapters 30 --appendices documents,chronology,guide
+    python3 tools/estimate_book.py --chapters 30 --parts 6 --appendices documents,chronology,guide
+    python3 tools/estimate_book.py --back-matter glossary,bibliography
     python3 tools/estimate_book.py --target-pages 600 --appendices documents,chronology,guide
     python3 tools/estimate_book.py --json
     python3 tools/estimate_book.py --markdown
@@ -43,10 +46,18 @@ DEFAULT_CHAPTERS = 20
 DEFAULT_CHAPTER_PAGES = 18.0
 DEFAULT_INTRODUCTION_PAGES = 20.0
 DEFAULT_PREFACE_PAGES = 0.0
+DEFAULT_PART_INTRODUCTION_PAGES = 2.0
+DEFAULT_PART_CONCLUSION_PAGES = 1.0
 DEFAULT_APPENDIX_PAGES = 15.0
 DEFAULT_APPENDIX_WORDS = 7500
+DEFAULT_BACK_MATTER_PAGES = 4.0
+DEFAULT_BACK_MATTER_WORDS = 2000
 DEFAULT_FRONT_PAGES = 10
 DEFAULT_APPENDICES = "3"
+DEFAULT_BACK_MATTER = "none"
+MAX_CHAPTERS = 50
+MAX_PARTS = 12
+CHAPTERS_PER_PART = 4
 
 RANGES = {
     "chapter_words": (7100, 10800),
@@ -83,10 +94,10 @@ APPENDIX_TYPES: dict[str, AppendixType] = {
     ),
     "guide": AppendixType(
         "guide",
-        "Historiography / further reading",
+        "Historiography",
         6750,
         True,
-        "Annotated guide to interpretations and sources.",
+        "Annotated essay on interpretations and sources.",
     ),
     "chronology": AppendixType(
         "chronology",
@@ -102,13 +113,6 @@ APPENDIX_TYPES: dict[str, AppendixType] = {
         True,
         "Gazetteer text; map plates are outside the text-page count.",
     ),
-    "glossary": AppendixType(
-        "glossary",
-        "Glossary",
-        3000,
-        False,
-        "Term list; scale with the number of terms.",
-    ),
     "methodology": AppendixType(
         "methodology",
         "Methodology",
@@ -122,13 +126,6 @@ APPENDIX_TYPES: dict[str, AppendixType] = {
         6000,
         False,
         "Scale with the exercise count; an answer key can double the space.",
-    ),
-    "index": AppendixType(
-        "index",
-        "HTML index",
-        3000,
-        False,
-        "Entries and links; no page numbers.",
     ),
     "generic": AppendixType(
         "generic",
@@ -147,14 +144,78 @@ ALIASES = {
     "data-tables": "tables",
     "datatables": "tables",
     "historiography": "guide",
-    "further-reading": "guide",
-    "reading": "guide",
     "map": "maps",
     "gazetteer": "maps",
     "methods": "methodology",
     "method": "methodology",
     "exercise": "exercises",
     "answer-key": "exercises",
+    "other": "generic",
+    "default": "generic",
+}
+
+
+@dataclass(frozen=True)
+class BackMatterType:
+    key: str
+    label: str
+    words: int
+    note: str
+
+
+BACK_MATTER_TYPES: dict[str, BackMatterType] = {
+    "afterword": BackMatterType(
+        "afterword",
+        "Afterword",
+        1000,
+        "A short closing essay after the main text.",
+    ),
+    "glossary": BackMatterType(
+        "glossary",
+        "Glossary",
+        3000,
+        "Term list; scale with the number of terms.",
+    ),
+    "bibliography": BackMatterType(
+        "bibliography",
+        "Bibliography",
+        2000,
+        "Works list; scale with the number of entries.",
+    ),
+    "references": BackMatterType(
+        "references",
+        "References",
+        2000,
+        "Works list; scale with the number of entries.",
+    ),
+    "further-reading": BackMatterType(
+        "further-reading",
+        "Further reading",
+        3000,
+        "Annotated works list; scale with the number of entries.",
+    ),
+    "index": BackMatterType(
+        "index",
+        "HTML index",
+        3000,
+        "Curated entries and links; no page numbers.",
+    ),
+    "generic": BackMatterType(
+        "generic",
+        "Generic back matter",
+        DEFAULT_BACK_MATTER_WORDS,
+        "The default for an unqualified named back-matter file.",
+    ),
+}
+
+BACK_MATTER_ALIASES = {
+    "afterwards": "afterword",
+    "terms": "glossary",
+    "works-cited": "bibliography",
+    "works": "bibliography",
+    "reading": "further-reading",
+    "furtherreading": "further-reading",
+    "html-index": "index",
     "other": "generic",
     "default": "generic",
 }
@@ -171,6 +232,15 @@ class Appendix:
 
 
 @dataclass
+class BackMatter:
+    key: str
+    label: str
+    words: int
+    pages: int
+    note: str
+
+
+@dataclass
 class Estimate:
     measure: int
     front_pages: int
@@ -178,10 +248,16 @@ class Estimate:
     preface_pages: int
     introduction_words: int
     introduction_pages: int
+    parts: int
+    part_introduction_words: int
+    part_introduction_pages: int
+    part_conclusion_words: int
+    part_conclusion_pages: int
     chapters: int
     chapter_words: int
     chapter_pages: int
     appendices: list[Appendix]
+    back_matter: list[BackMatter]
     target: dict | None = None
 
     @property
@@ -193,6 +269,22 @@ class Estimate:
         return sum(appendix.pages for appendix in self.appendices)
 
     @property
+    def part_introduction_total_words(self) -> int:
+        return self.parts * self.part_introduction_words
+
+    @property
+    def part_introduction_total_pages(self) -> int:
+        return self.parts * self.part_introduction_pages
+
+    @property
+    def part_conclusion_total_words(self) -> int:
+        return self.parts * self.part_conclusion_words
+
+    @property
+    def part_conclusion_total_pages(self) -> int:
+        return self.parts * self.part_conclusion_pages
+
+    @property
     def chapter_total_words(self) -> int:
         return self.chapters * self.chapter_words
 
@@ -201,12 +293,23 @@ class Estimate:
         return self.chapters * self.chapter_pages
 
     @property
+    def back_matter_words(self) -> int:
+        return sum(item.words for item in self.back_matter)
+
+    @property
+    def back_matter_pages(self) -> int:
+        return sum(item.pages for item in self.back_matter)
+
+    @property
     def total_words(self) -> int:
         return (
             self.preface_words
             + self.introduction_words
+            + self.part_introduction_total_words
+            + self.part_conclusion_total_words
             + self.chapter_total_words
             + self.appendix_words
+            + self.back_matter_words
         )
 
     @property
@@ -215,8 +318,11 @@ class Estimate:
             self.front_pages
             + self.preface_pages
             + self.introduction_pages
+            + self.part_introduction_total_pages
+            + self.part_conclusion_total_pages
             + self.chapter_total_pages
             + self.appendix_pages
+            + self.back_matter_pages
         )
 
 
@@ -225,6 +331,11 @@ def pages_for(words: int, measure: int) -> int:
     if words <= 0:
         return 0
     return math.ceil(words / measure)
+
+
+def page_label(count: int) -> str:
+    """Return 'page' or 'pages' for display."""
+    return "page" if count == 1 else "pages"
 
 
 def words_for_pages(pages: float, measure: int) -> int:
@@ -369,6 +480,95 @@ def build_appendix_list(
     return appendices
 
 
+def resolve_back_matter_type(name: str) -> BackMatterType | None:
+    key = normalize_type_name(name)
+    key = BACK_MATTER_ALIASES.get(key, key)
+    return BACK_MATTER_TYPES.get(key)
+
+
+def make_back_matter(key: str, words: int, measure: int) -> BackMatter:
+    template = BACK_MATTER_TYPES[key]
+    return BackMatter(
+        key=template.key,
+        label=template.label,
+        words=words,
+        pages=pages_for(words, measure),
+        note=template.note,
+    )
+
+
+def build_back_matter_list(
+    spec: str,
+    measure: int,
+    page_override: float | None,
+    word_override: int | None,
+) -> list[BackMatter]:
+    """Build the named back-matter list from a comma-separated type spec."""
+    items = [item.strip() for item in spec.split(",") if item.strip()]
+    if not items or (len(items) == 1 and items[0].lower() in {"none", "0"}):
+        return []
+
+    if len(items) == 1 and items[0].isdigit():
+        count = int(items[0])
+        if count == 0:
+            return []
+        if word_override is not None:
+            words = word_override
+        elif page_override is not None:
+            words = words_for_pages(page_override, measure)
+        else:
+            words = BACK_MATTER_TYPES["generic"].words
+        return [make_back_matter("generic", words, measure) for _ in range(count)]
+
+    result: list[BackMatter] = []
+    seen_works_list: str | None = None
+    works_lists = {"bibliography", "references", "further-reading"}
+    for item in items:
+        name, separator, page_text = item.partition(":")
+        template = resolve_back_matter_type(name)
+        if template is None:
+            known = ", ".join(sorted(BACK_MATTER_TYPES))
+            raise ValueError(
+                f"unknown back-matter type {name!r}; choose from {known}"
+            )
+        if template.key in works_lists:
+            if seen_works_list is not None:
+                raise ValueError(
+                    "choose one works list: bibliography, references, or "
+                    f"further-reading; found {seen_works_list} and "
+                    f"{template.key}"
+                )
+            seen_works_list = template.key
+        if separator:
+            if word_override is not None:
+                raise ValueError(
+                    "use either --back-matter-words or an explicit "
+                    "'type:pages' value, not both"
+                )
+            try:
+                pages = positive_float(page_text)
+            except argparse.ArgumentTypeError as exc:
+                raise ValueError(
+                    f"invalid page allowance for {name!r}: {exc}"
+                ) from exc
+            words = words_for_pages(pages, measure)
+        elif word_override is not None:
+            words = word_override
+        elif page_override is not None:
+            words = words_for_pages(page_override, measure)
+        else:
+            words = template.words
+        result.append(make_back_matter(template.key, words, measure))
+    return result
+
+
+def auto_parts(chapters: int) -> int:
+    """Return a balanced part count for a chapter count."""
+    if chapters <= 0:
+        return 1
+    return min(MAX_PARTS, max(1, math.ceil(chapters / CHAPTERS_PER_PART)))
+
+
 def resolve_unit(
     pages: float | None,
     words: int | None,
@@ -397,6 +597,18 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
         measure,
         DEFAULT_INTRODUCTION_PAGES,
     )
+    part_introduction_words, part_introduction_pages = resolve_unit(
+        args.part_introduction_pages,
+        args.part_introduction_words,
+        measure,
+        DEFAULT_PART_INTRODUCTION_PAGES,
+    )
+    part_conclusion_words, part_conclusion_pages = resolve_unit(
+        args.part_conclusion_pages,
+        args.part_conclusion_words,
+        measure,
+        DEFAULT_PART_CONCLUSION_PAGES,
+    )
     chapter_words, chapter_pages = resolve_unit(
         args.chapter_pages,
         args.chapter_words,
@@ -409,27 +621,91 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
         args.appendix_pages,
         args.appendix_words,
     )
+    back_matter = build_back_matter_list(
+        args.back_matter,
+        measure,
+        args.back_matter_pages,
+        args.back_matter_words,
+    )
+
+    fixed_pages = (
+        args.front_matter_pages
+        + preface_pages
+        + introduction_pages
+        + sum(appendix.pages for appendix in appendices)
+        + sum(item.pages for item in back_matter)
+    )
+    framing_per_part = part_introduction_pages + part_conclusion_pages
+
+    def total_for(chapter_count: int, part_count: int) -> int:
+        return (
+            fixed_pages
+            + framing_per_part * part_count
+            + chapter_pages * chapter_count
+        )
 
     if args.target_pages is not None:
         if args.chapters is not None:
             raise ValueError("use either --chapters or --target-pages, not both")
-        fixed_pages = (
-            args.front_matter_pages + preface_pages + introduction_pages
-            + sum(appendix.pages for appendix in appendices)
-        )
-        if args.target_pages <= fixed_pages:
-            raise ValueError(
-                f"--target-pages {args.target_pages:g} is at or below the "
-                f"fixed allowance of {fixed_pages} pages"
-            )
-        raw_chapters = (args.target_pages - fixed_pages) / chapter_pages
-        chapters = half_up(raw_chapters)
+        if args.parts is not None:
+            fixed_with_parts = fixed_pages + framing_per_part * args.parts
+            if args.target_pages <= fixed_with_parts:
+                raise ValueError(
+                    f"--target-pages {args.target_pages:g} is at or below the "
+                    f"fixed allowance of {fixed_with_parts} pages"
+                )
+            raw_chapters = (
+                args.target_pages - fixed_with_parts
+            ) / chapter_pages
+            chapters = half_up(raw_chapters)
+            parts = args.parts
+        else:
+            minimum_pages = total_for(1, 1)
+            if args.target_pages < minimum_pages:
+                raise ValueError(
+                    f"--target-pages {args.target_pages:g} is below the "
+                    f"minimum allowance of {minimum_pages} pages for one "
+                    "chapter in one part"
+                )
+            candidates = []
+            for chapter_count in range(1, MAX_CHAPTERS + 1):
+                part_count = auto_parts(chapter_count)
+                pages = total_for(chapter_count, part_count)
+                candidates.append(
+                    (abs(pages - args.target_pages), chapter_count, part_count)
+                )
+            _, chapters, parts = min(candidates)
+            raw_chapters = (
+                args.target_pages - fixed_pages - framing_per_part * parts
+            ) / chapter_pages
         if chapters < 1:
-            raise ValueError("the target allows no chapters; lower the fixed allowance")
+            raise ValueError(
+                "the target allows no chapters; lower the fixed allowance"
+            )
     else:
         chapters = DEFAULT_CHAPTERS if args.chapters is None else args.chapters
         if chapters < 1:
             raise ValueError("a book needs at least one chapter")
+        if chapters > MAX_CHAPTERS:
+            raise ValueError(
+                f"--chapters {chapters} exceeds the maximum of {MAX_CHAPTERS}"
+            )
+        parts = auto_parts(chapters) if args.parts is None else args.parts
+
+    if chapters < 1 or chapters > MAX_CHAPTERS:
+        raise ValueError(
+            f"chapter count {chapters} is outside the supported range "
+            f"1–{MAX_CHAPTERS}"
+        )
+    if parts < 1 or parts > MAX_PARTS:
+        raise ValueError(
+            f"part count {parts} is outside the supported range 1–{MAX_PARTS}"
+        )
+    if parts > chapters:
+        raise ValueError(
+            f"{parts} parts cannot contain {chapters} chapters; each part "
+            "needs at least one chapter"
+        )
 
     estimate = Estimate(
         measure=measure,
@@ -438,10 +714,16 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
         preface_pages=preface_pages,
         introduction_words=introduction_words,
         introduction_pages=introduction_pages,
+        parts=parts,
+        part_introduction_words=part_introduction_words,
+        part_introduction_pages=part_introduction_pages,
+        part_conclusion_words=part_conclusion_words,
+        part_conclusion_pages=part_conclusion_pages,
         chapters=chapters,
         chapter_words=chapter_words,
         chapter_pages=chapter_pages,
         appendices=appendices,
+        back_matter=back_matter,
     )
 
     if args.target_pages is not None:
@@ -451,6 +733,7 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
         estimate.target = {
             "pages": target_pages,
             "chapters": chapters,
+            "parts": parts,
             "estimate_pages": estimate.total_pages,
             "raw_chapters": round(raw_chapters, 3),
         }
@@ -487,6 +770,23 @@ def format_types(measure: int) -> str:
             "",
             "Tables: budget by rows, cells, and a layout proof, not by words alone.",
             "Maps: the allowance is gazetteer text; map plates are outside it.",
+            "",
+            f"Named back matter (pages at {measure:,} words per text page)",
+            "",
+        ]
+    )
+    for template in BACK_MATTER_TYPES.values():
+        lines.append(
+            f"  {template.key:<16} {template.label:<28} "
+            f"{pages_for(template.words, measure):>3} pages  "
+            f"{template.words:>6,} words"
+        )
+    lines.extend(
+        [
+            "",
+            "Use --back-matter glossary,bibliography for named back matter,",
+            "or --back-matter none. Choose at most one of bibliography,",
+            "references, and further-reading.",
         ]
     )
     return "\n".join(lines)
@@ -517,8 +817,16 @@ def format_text(estimate: Estimate) -> str:
         [
             f"  Introduction: {estimate.introduction_pages} pages, "
             f"{estimate.introduction_words:,} words",
+            f"  Parts: {estimate.parts}",
+            f"    introductions: {estimate.part_introduction_total_pages} "
+            f"{page_label(estimate.part_introduction_total_pages)}, "
+            f"{estimate.part_introduction_total_words:,} words",
+            f"    conclusions: {estimate.part_conclusion_total_pages} "
+            f"{page_label(estimate.part_conclusion_total_pages)}, "
+            f"{estimate.part_conclusion_total_words:,} words",
             f"  Chapters: {estimate.chapters} × {estimate.chapter_pages} "
-            f"pages = {estimate.chapter_total_pages:,} pages, "
+            f"{page_label(estimate.chapter_pages)} = "
+            f"{estimate.chapter_total_pages:,} pages, "
             f"{estimate.chapter_total_words:,} words",
         ]
     )
@@ -527,15 +835,33 @@ def format_text(estimate: Estimate) -> str:
         for appendix in estimate.appendices:
             lines.append(
                 f"    {appendix.key:<12} {appendix.label:<34} "
-                f"{appendix.pages:>3} pages, {appendix.words:>6,} words"
+                f"{appendix.pages:>3} {page_label(appendix.pages)}, "
+                f"{appendix.words:>6,} words"
             )
         lines.append(
             f"    {'subtotal':<12} {'':<34} "
-            f"{estimate.appendix_pages:>3} pages, "
+            f"{estimate.appendix_pages:>3} "
+            f"{page_label(estimate.appendix_pages)}, "
             f"{estimate.appendix_words:>6,} words"
         )
     else:
         lines.append("  Appendices: none")
+    if estimate.back_matter:
+        lines.append(f"  Named back matter: {len(estimate.back_matter)}")
+        for item in estimate.back_matter:
+            lines.append(
+                f"    {item.key:<16} {item.label:<28} "
+                f"{item.pages:>3} {page_label(item.pages)}, "
+                f"{item.words:>6,} words"
+            )
+        lines.append(
+            f"    {'subtotal':<16} {'':<28} "
+            f"{estimate.back_matter_pages:>3} "
+            f"{page_label(estimate.back_matter_pages)}, "
+            f"{estimate.back_matter_words:>6,} words"
+        )
+    else:
+        lines.append("  Named back matter: none")
 
     lines.extend(
         [
@@ -549,6 +875,8 @@ def format_text(estimate: Estimate) -> str:
             f"  Chapter: 7,100–10,800 words ({chapter_low}–{chapter_high} pages) each; 95% prediction interval.",
             "  Chapter target: actual output was 0.971 ± 0.016 of a fixed target; add about 3% to meet the allowance.",
             f"  Introduction: 7,900–11,800 words ({intro_low}–{intro_high} pages); one observation, planning assumption.",
+            "  Part introduction: 500–1,500 words; 1,000-word planning default.",
+            "  Part conclusion: 300–800 words; 500-word planning default.",
             "  Appendix: type-dependent; no pooled interval.",
         ]
     )
@@ -557,7 +885,7 @@ def format_text(estimate: Estimate) -> str:
             [
                 "",
                 f"Target: {target['pages']:,} pages",
-                f"  {target['chapters']} chapters gives "
+                f"  {target['chapters']} chapters in {target['parts']} parts gives "
                 f"{target['estimate_pages']:,} pages (nearest to the target).",
             ]
         )
@@ -566,6 +894,7 @@ def format_text(estimate: Estimate) -> str:
 
 def format_markdown(estimate: Estimate) -> str:
     chapter_label = "chapter" if estimate.chapters == 1 else "chapters"
+    part_label = "part" if estimate.parts == 1 else "parts"
     lines = [
         "| Component | Words | Text pages | Notes |",
         "|---|---:|---:|---|",
@@ -579,10 +908,29 @@ def format_markdown(estimate: Estimate) -> str:
         [
             f"| Introduction | {estimate.introduction_words:,} | "
             f"{estimate.introduction_pages} | Sizing estimate. |",
-            f"| Chapters | {estimate.chapter_total_words:,} | "
-            f"{estimate.chapter_total_pages} | {estimate.chapters} "
-            f"{chapter_label} × {estimate.chapter_pages} pages. |",
         ]
+    )
+    if estimate.part_introduction_pages or estimate.part_introduction_words:
+        lines.append(
+            f"| Part introductions | {estimate.part_introduction_total_words:,} | "
+            f"{estimate.part_introduction_total_pages} | "
+            f"{estimate.parts} {part_label} × "
+            f"{estimate.part_introduction_pages} "
+            f"{page_label(estimate.part_introduction_pages)}. |"
+        )
+    if estimate.part_conclusion_pages or estimate.part_conclusion_words:
+        lines.append(
+            f"| Part conclusions | {estimate.part_conclusion_total_words:,} | "
+            f"{estimate.part_conclusion_total_pages} | "
+            f"{estimate.parts} {part_label} × "
+            f"{estimate.part_conclusion_pages} "
+            f"{page_label(estimate.part_conclusion_pages)}. |"
+        )
+    lines.append(
+        f"| Chapters | {estimate.chapter_total_words:,} | "
+        f"{estimate.chapter_total_pages} | {estimate.chapters} "
+        f"{chapter_label} × {estimate.chapter_pages} "
+        f"{page_label(estimate.chapter_pages)}. |"
     )
     if estimate.appendices:
         detail = ", ".join(
@@ -592,6 +940,14 @@ def format_markdown(estimate: Estimate) -> str:
         lines.append(
             f"| Appendices | {estimate.appendix_words:,} | "
             f"{estimate.appendix_pages} | {detail}. |"
+        )
+    if estimate.back_matter:
+        detail = ", ".join(
+            f"{item.key} ({item.pages})" for item in estimate.back_matter
+        )
+        lines.append(
+            f"| Back matter | {estimate.back_matter_words:,} | "
+            f"{estimate.back_matter_pages} | {detail}. |"
         )
     lines.append(
         f"| Front/back matter | — | {estimate.front_pages} | "
@@ -621,6 +977,17 @@ def as_dict(estimate: Estimate) -> dict:
                 "words": estimate.introduction_words,
                 "pages": estimate.introduction_pages,
             },
+            "parts": {
+                "count": estimate.parts,
+                "introduction": {
+                    "words": estimate.part_introduction_words,
+                    "pages": estimate.part_introduction_pages,
+                },
+                "conclusion": {
+                    "words": estimate.part_conclusion_words,
+                    "pages": estimate.part_conclusion_pages,
+                },
+            },
             "chapter": {
                 "count": estimate.chapters,
                 "pages": estimate.chapter_pages,
@@ -641,15 +1008,32 @@ def as_dict(estimate: Estimate) -> dict:
                 "words": estimate.appendix_words,
                 "pages": estimate.appendix_pages,
             },
+            "back_matter": [
+                {
+                    "type": item.key,
+                    "label": item.label,
+                    "words": item.words,
+                    "pages": item.pages,
+                    "note": item.note,
+                }
+                for item in estimate.back_matter
+            ],
+            "back_matter_total": {
+                "words": estimate.back_matter_words,
+                "pages": estimate.back_matter_pages,
+            },
         },
         "estimate": {
             "text_pages": estimate.total_pages,
             "body_words": estimate.total_words,
             "preface_pages": estimate.preface_pages,
             "introduction_pages": estimate.introduction_pages,
+            "part_introduction_pages": estimate.part_introduction_total_pages,
+            "part_conclusion_pages": estimate.part_conclusion_total_pages,
             "chapter_pages_each": estimate.chapter_pages,
             "chapter_total_pages": estimate.chapter_total_pages,
             "appendix_total_pages": estimate.appendix_pages,
+            "back_matter_total_pages": estimate.back_matter_pages,
             "front_matter_pages": estimate.front_pages,
         },
         "ranges": {
@@ -678,7 +1062,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--chapters",
         type=nonnegative_int,
         default=None,
-        help=f"number of chapters (default: {DEFAULT_CHAPTERS})",
+        help=(
+            f"number of chapters, 1–{MAX_CHAPTERS} "
+            f"(default: {DEFAULT_CHAPTERS})"
+        ),
+    )
+    parser.add_argument(
+        "--parts",
+        type=positive_int,
+        default=None,
+        help=(
+            "number of body parts, 1–12 (default: about one part per four "
+            "chapters)"
+        ),
     )
     chapter_group = parser.add_mutually_exclusive_group()
     chapter_group.add_argument(
@@ -711,6 +1107,38 @@ def build_parser() -> argparse.ArgumentParser:
         type=nonnegative_int,
         default=None,
         help="optional preface body words; pages are derived from the measure",
+    )
+    part_introduction_group = parser.add_mutually_exclusive_group()
+    part_introduction_group.add_argument(
+        "--part-introduction-pages",
+        type=nonnegative_float,
+        default=None,
+        help=(
+            "text-page allowance per part introduction; use 0 for none "
+            f"(default: {DEFAULT_PART_INTRODUCTION_PAGES:g})"
+        ),
+    )
+    part_introduction_group.add_argument(
+        "--part-introduction-words",
+        type=nonnegative_int,
+        default=None,
+        help="body words per part introduction; pages are derived",
+    )
+    part_conclusion_group = parser.add_mutually_exclusive_group()
+    part_conclusion_group.add_argument(
+        "--part-conclusion-pages",
+        type=nonnegative_float,
+        default=None,
+        help=(
+            "text-page allowance per part conclusion; use 0 for none "
+            f"(default: {DEFAULT_PART_CONCLUSION_PAGES:g})"
+        ),
+    )
+    part_conclusion_group.add_argument(
+        "--part-conclusion-words",
+        type=nonnegative_int,
+        default=None,
+        help="body words per part conclusion; pages are derived",
     )
     introduction_group = parser.add_mutually_exclusive_group()
     introduction_group.add_argument(
@@ -755,6 +1183,35 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "uniform body words for unqualified appendix types "
             f"(generic default: {DEFAULT_APPENDIX_WORDS:,})"
+        ),
+    )
+    parser.add_argument(
+        "--back-matter",
+        default=DEFAULT_BACK_MATTER,
+        help=(
+            "comma-separated named back-matter types, a count, or 'none' "
+            f"(default: {DEFAULT_BACK_MATTER}); types may carry an explicit "
+            "page allowance, such as glossary:8"
+        ),
+    )
+    back_matter_group = parser.add_mutually_exclusive_group()
+    back_matter_group.add_argument(
+        "--back-matter-pages",
+        type=positive_float,
+        default=None,
+        help=(
+            "uniform text-page allowance for unqualified back-matter types "
+            f"(generic: {DEFAULT_BACK_MATTER_PAGES:g} pages at "
+            f"{DEFAULT_MEASURE} words/page)"
+        ),
+    )
+    back_matter_group.add_argument(
+        "--back-matter-words",
+        type=positive_int,
+        default=None,
+        help=(
+            "uniform body words for unqualified back-matter types "
+            f"(generic default: {DEFAULT_BACK_MATTER_WORDS:,})"
         ),
     )
     parser.add_argument(

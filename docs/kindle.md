@@ -154,8 +154,8 @@ If the TOC includes a list of maps or illustrations, each entry should link to t
 ### 4.2 Design response
 
 - A flat TOC with one entry per manuscript unit is valid and usable.
-- An optional preface (`chapters/00-preface.md`) is a level-one entry at the front of the TOC and does not renumber the chapters.
-- A two-level Part/Chapter TOC is better for a long book, but only if the manuscript has explicit part anchors or divider pages. Do not simply raise `--toc-depth`; that can add hundreds of section entries. The default `--toc-depth=1` is correct for a flat TOC and for outline-level parts.
+- An optional preface (`front/00-preface.md`) is a level-one entry at the front of the TOC and does not renumber the chapters. When it is present, the Introduction is `front/01-introduction.md`.
+- Mandatory part introductions are level-one entries. A flat TOC with a part introduction followed by its chapters is valid and ordered. A two-level Part/Chapter TOC would require a different heading hierarchy; do not simply raise `--toc-depth`, because that adds every level-two section and floods the TOC. The default `--toc-depth=1` is correct for the current structure.
 - Test every TOC link in Kindle Previewer. A TOC that resolves in the browser may fail in the converted book.
 - Do not put page numbers in the TOC or the body. Inline page numbers are a critical KDP quality issue.
 
@@ -164,7 +164,7 @@ If the TOC includes a list of maps or illustrations, each entry should link to t
 A back-of-book index with page numbers is not a Kindle artifact. Reflowable text has no fixed pages, and the reader cannot use a printed page number. The book has three choices:
 
 1. **No index.** Rely on search, the linked TOC, and X-Ray. This is the default for narrative non-fiction.
-2. **HTML index.** A curated back-matter page of entries linked to headings or anchors. Use it for reference works, textbooks, and guides. It is normally an appendix, so it is in the manuscript manifest, linked from the TOC, and tested like any other internal link.
+2. **HTML index.** A curated back-matter page of entries linked to headings or anchors. Use it for reference works, textbooks, and guides. It is named back matter (`back/NN-index.md`), not an appendix, so it is in the manuscript manifest, linked from the TOC, and tested like any other internal link.
 3. **Print index.** Build it from print page proofs for a separate print edition. Do not insert page numbers into the EPUB.
 
 Record the choice in `outline.md`. Do not generate an index mechanically from every word; a concordance is not an index. Do not promise an index in the description or the front matter unless it exists.
@@ -443,7 +443,7 @@ Two choices:
 
 - The book uses cross-references such as “Ch. 11, §2.2” and “App. B, Table 2”. In the EPUB, link the most important ones to the relevant location.
 - A Lua filter can map a chapter number to the split XHTML file and a section number to the heading ID. It needs a stable map of chapter files and section anchors. The template does not ship an auto-link filter: Pandoc's split filenames and heading IDs are derived from the manuscript, and a naive matcher can link “Ch. 1” in a sentence to the wrong chapter or section. Add explicit anchors and a tested filter if the book needs automatic links; otherwise link the important references by hand and keep the textual form as the print fallback.
-- Before release, run a link checker over the note URLs; `make linkcheck` runs the configured checker over `chapters/`. Save the report. For each failure, open the cited passage in an archived copy before replacing the URL; do not bulk-rewrite to an archive that may not contain the passage.
+- Before release, run a link checker over the note URLs; `make linkcheck` runs the configured checker over `front/`, `body/`, and `back/`. Save the report. For each failure, open the cited passage in an archived copy before replacing the URL; do not bulk-rewrite to an archive that may not contain the passage.
 - Replace dead links with archived copies, or mark them “(URL inactive)” as KDP recommends. Record the archive URL and the access date in the note.
 - Make link text more specific than a repeated “Consulted text” label where possible.
 - Remove or replace links to prohibited categories.

@@ -6,7 +6,7 @@
 
 **Use this when.** Setting up a book, writing its outline, or deciding which chapter modules are required.
 
-**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Data](../data.md) · [Writing process](../writing-process.md) · [AGENTS §10](../../AGENTS.md#10-adding-a-genre-document).
+**Related documents.** [Book design](../book-design.md) · [Sizing](../sizing.md) · [Evidence](../evidence.md) · [House style](../style.md) · [Visuals](../visuals.md) · [Data](../data.md) · [Writing process](../writing-process.md) · [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document).
 
 **Contents.** [Choosing a genre](#1-choosing-a-genre) · [Available documents](#2-available-genre-documents) · [Mixed books](#3-mixed-and-adjacent-genres) · [Adding a genre](#4-adding-a-genre-document)
 
@@ -71,7 +71,7 @@ A genre document selects the required modules from the generic chapter architect
 
 The required modules listed here are a summary. The genre document's module table is authoritative: it also states the genre-specific rule for each module, including the opening, the feature box, and the debate or its replacement.
 
-The genre governs the chapter modules, not the appendix count. [Sizing §5](../sizing.md#5-appendix-types-by-genre) maps each genre to the appendix types it commonly needs and gives a usual count; those are planning defaults, not requirements. A history book without a chronology can be right; a philosophy book with no glossary can be right if the terms are defined at first use. The outline decides the appendix program, and the estimator sizes it.
+The genre governs the chapter modules, not the appendix count. [Sizing §5](../sizing.md#5-appendix-types-by-genre) maps each genre to the appendices and named back-matter files it commonly needs and gives a usual appendix count; those are planning defaults, not requirements. A history book without a chronology can be right; a philosophy book with no glossary can be right if the terms are defined at first use. The outline decides the appendix and back-matter program, and the estimator sizes it.
 
 **History** is the worked example and the reference point for the academic documents. The trade documents follow the same nine-section structure but replace the academic debate, study questions, and legacies with the decision, action, safety, and update modules their readers need. Do not force an academic module into a practical chapter, and do not let a practical genre drop the evidence and limits that make the advice responsible.
 
@@ -122,17 +122,17 @@ For a mixed book, state the dominant genre in `outline.md`, name the chapters th
 
 ## 4. Adding a genre document
 
-Follow [AGENTS §10](../../AGENTS.md#10-adding-a-genre-document). In brief:
+Follow [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document). In brief:
 
 1. Copy the closest existing genre document, not necessarily `history.md`. For a practical book, start from the closest trade document; for an academic book, start from the closest humanities or social-science document. Keep the nine-section structure and replace the genre-specific content.
-2. For a practical genre, use the practical chapter template in [outline §4.3](../../outline.md#43-template-for-a-practical-chapter). Do not copy the academic debate and study-question modules into a how-to chapter; the genre document names the replacements.
+2. For a practical genre, use the practical chapter template in [outline §4.3](../../outline.md#45-template-for-a-practical-chapter). Do not copy the academic debate and study-question modules into a how-to chapter; the genre document names the replacements.
 3. Answer the questions every genre document must answer:
    - Which modules are required, and what does each contribute?
    - What counts as evidence, and what does each kind of source establish?
    - What voice, tense, and terminology are conventional?
    - Which numbers, notation, or formal apparatus need rules?
    - Which visuals earn their place, and what are their constraints?
-   - Which appendices the genre commonly needs, with [sizing keys](../sizing.md#4-appendix-type-menu), and which central defaults it uses.
+   - Which appendices and named back-matter files the genre commonly needs, with [sizing keys](../sizing.md#4-appendix-type-menu), and which central defaults it uses.
    - What are the characteristic failures, and how are they fixed?
    - What does a finished unit look like, and which modules may it omit?
 4. Add the document to the correct table in this file, to the genre list in the document map row in [AGENTS.md](../../AGENTS.md), and to the documentation table in [README.md](../../README.md).

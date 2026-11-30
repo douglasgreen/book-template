@@ -17,8 +17,11 @@ The two measures are deliberately separate:
 The outline's budget table must have a header containing ``Component``,
 ``Words``, and ``Text pages``, and the outline must state a measure such as
 "500 words per text page". A row maps to a manuscript file when its component
-is ``Preface``, ``Introduction``, ``Chapter N``, or ``Appendix X``.
-``Front/back matter`` and ``Total`` are handled separately.
+is ``Preface``, ``Introduction``, ``Part N Introduction``, ``Part N
+Conclusion``, ``Chapter N``, ``Appendix X``, or a named back-matter file such
+as ``Glossary``. ``Front/back matter`` and ``Total`` are handled separately.
+Aggregate rows are accepted for chapters, appendices, part introductions,
+part conclusions, and named back matter.
 
 The initial planning allowance is produced by ``tools/estimate_book.py``; its
 ``--markdown`` table uses the aggregate rows this checker accepts. This tool
@@ -151,22 +154,62 @@ def find_budget(text: str) -> Budget:
     return budget
 
 
+def first_match(root: Path, pattern: str) -> Path | None:
+    matches = sorted(root.glob(pattern))
+    return matches[0] if matches else None
+
+
+BACK_MATTER_NAMES = (
+    "afterword",
+    "glossary",
+    "bibliography",
+    "references",
+    "further-reading",
+    "index",
+)
+BACK_MATTER_LABELS = {
+    "afterword": "afterword",
+    "glossary": "glossary",
+    "bibliography": "bibliography",
+    "references": "references",
+    "further reading": "further-reading",
+    "further-reading": "further-reading",
+    "index": "index",
+}
+
+
 def component_path(component: str, root: Path) -> Path | None:
-    text = component.strip()
-    if text.lower() == "preface":
-        return root / "chapters" / "00-preface.md"
-    if text.lower() == "introduction":
-        return root / "chapters" / "00-introduction.md"
+    """Map a budget component to its manuscript file."""
+    text = clean_cell(component)
+    lower = text.lower()
+    if lower == "preface":
+        return first_match(root, "front/*-preface.md")
+    if lower == "introduction":
+        return first_match(root, "front/*-introduction.md")
+    match = re.fullmatch(r"part\s+(\d+)\s+introduction", text, re.IGNORECASE)
+    if match:
+        number = int(match.group(1))
+        return first_match(
+            root,
+            f"body/{number:02d}-part/*-part-introduction.md",
+        )
+    match = re.fullmatch(r"part\s+(\d+)\s+conclusion", text, re.IGNORECASE)
+    if match:
+        number = int(match.group(1))
+        return first_match(
+            root,
+            f"body/{number:02d}-part/*-part-conclusion.md",
+        )
     match = re.fullmatch(r"chapter\s+(\d+)", text, re.IGNORECASE)
     if match:
         number = int(match.group(1))
-        matches = sorted(
-            (root / "chapters").glob(f"[0-9]*-chapter-{number}.md")
-        )
-        return matches[0] if matches else None
+        return first_match(root, f"body/*/*-chapter-{number}.md")
     match = re.fullmatch(r"appendix\s+([A-Za-z])", text, re.IGNORECASE)
     if match:
-        return root / "chapters" / f"appendix-{match.group(1).lower()}.md"
+        letter = match.group(1).lower()
+        return first_match(root, f"back/*-appendix-{letter}.md")
+    if lower in BACK_MATTER_LABELS:
+        return first_match(root, f"back/*-{BACK_MATTER_LABELS[lower]}.md")
     return None
 
 
@@ -182,7 +225,37 @@ def aggregate_kind(component: str) -> str | None:
         return "chapters"
     if text in ("appendices", "appendix group", "all appendices"):
         return "appendices"
+    if text in (
+        "part introductions",
+        "part introduction group",
+        "all part introductions",
+    ):
+        return "part_introductions"
+    if text in (
+        "part conclusions",
+        "part conclusion group",
+        "all part conclusions",
+    ):
+        return "part_conclusions"
+    if text in ("back matter", "named back matter", "all back matter"):
+        return "back_matter"
     return None
+
+
+def aggregate_paths(root: Path, kind: str) -> list[Path]:
+    """Return the manuscript files in an aggregate group."""
+    if kind == "chapters":
+        return sorted(root.glob("body/*/*-chapter-*.md"))
+    if kind == "appendices":
+        return sorted(root.glob("back/*-appendix-*.md"))
+    if kind == "part_introductions":
+        return sorted(root.glob("body/*/*-part-introduction.md"))
+    if kind == "part_conclusions":
+        return sorted(root.glob("body/*/*-part-conclusion.md"))
+    paths: list[Path] = []
+    for name in BACK_MATTER_NAMES:
+        paths.extend(root.glob(f"back/*-{name}.md"))
+    return sorted(paths)
 
 
 class BudgetChecker:
@@ -192,6 +265,7 @@ class BudgetChecker:
         self.budget = Budget()
         self.actual_words = 0
         self.actual_pages = 0
+        self.mapped_paths: set[Path] = set()
 
     def add(
         self, level: str, code: str, path: Path, line: int, message: str
@@ -238,6 +312,36 @@ class BudgetChecker:
             re.fullmatch(r"appendix\s+[A-Za-z]", row.component, re.IGNORECASE)
             for row in self.budget.rows
         )
+        individual_part_introductions = any(
+            re.fullmatch(
+                r"part\s+\d+\s+introduction", row.component, re.IGNORECASE
+            )
+            for row in self.budget.rows
+        )
+        individual_part_conclusions = any(
+            re.fullmatch(
+                r"part\s+\d+\s+conclusion", row.component, re.IGNORECASE
+            )
+            for row in self.budget.rows
+        )
+        individual_back_matter = any(
+            clean_cell(row.component).lower() in BACK_MATTER_LABELS
+            for row in self.budget.rows
+        )
+        duplicate_labels = {
+            "chapters": "Chapters",
+            "appendices": "Appendices",
+            "part_introductions": "Part introductions",
+            "part_conclusions": "Part conclusions",
+            "back_matter": "Back matter",
+        }
+        individual_present = {
+            "chapters": individual_chapters,
+            "appendices": individual_appendices,
+            "part_introductions": individual_part_introductions,
+            "part_conclusions": individual_part_conclusions,
+            "back_matter": individual_back_matter,
+        }
 
         for row in self.budget.rows:
             if row.is_total:
@@ -247,32 +351,17 @@ class BudgetChecker:
             if row.aggregate is not None:
                 if row.words is None and row.pages is None:
                     continue
-                if row.aggregate == "chapters" and individual_chapters:
+                if individual_present[row.aggregate]:
                     self.add(
                         "warning",
                         "budget-aggregate-duplicate",
                         outline,
                         row.line,
-                        "aggregate 'Chapters' row is ignored because individual "
-                        "chapter rows are present",
+                        f"aggregate {duplicate_labels[row.aggregate]!r} row is "
+                        "ignored because individual rows are present",
                     )
                     continue
-                if row.aggregate == "appendices" and individual_appendices:
-                    self.add(
-                        "warning",
-                        "budget-aggregate-duplicate",
-                        outline,
-                        row.line,
-                        "aggregate 'Appendices' row is ignored because individual "
-                        "appendix rows are present",
-                    )
-                    continue
-                pattern = (
-                    "[0-9]*-chapter-*.md"
-                    if row.aggregate == "chapters"
-                    else "appendix-*.md"
-                )
-                paths = sorted((self.root / "chapters").glob(pattern))
+                paths = aggregate_paths(self.root, row.aggregate)
                 if not paths:
                     self.add(
                         "warning",
@@ -290,6 +379,7 @@ class BudgetChecker:
                     row.actual_pages += math.ceil(
                         doc.words / self.budget.measure
                     )
+                    self.mapped_paths.add(path.resolve())
                 self.actual_words += row.actual_words
                 self.actual_pages += row.actual_pages
             elif row.path is not None:
@@ -307,10 +397,25 @@ class BudgetChecker:
                 row.actual_pages = math.ceil(doc.words / self.budget.measure)
                 self.actual_words += doc.words
                 self.actual_pages += row.actual_pages
+                self.mapped_paths.add(row.path.resolve())
             elif row.pages is not None:
-                # Fixed allowance such as front/back matter.
-                row.actual_pages = row.pages
-                self.actual_pages += row.pages
+                if clean_cell(row.component).lower() in (
+                    "front/back matter",
+                    "front matter",
+                    "generated front/back matter",
+                ):
+                    # Fixed allowance such as generated front/back matter.
+                    row.actual_pages = row.pages
+                    self.actual_pages += row.pages
+                else:
+                    self.add(
+                        "warning",
+                        "budget-row-unmapped",
+                        outline,
+                        row.line,
+                        f"budget row {row.component!r} has pages but no "
+                        "manuscript file or aggregate group",
+                    )
             elif row.words:
                 self.add(
                     "warning",
@@ -363,6 +468,16 @@ class BudgetChecker:
                     total.line,
                     f"total says {total.pages} text pages; rounded component "
                     f"pages plus fixed allowances sum to {self.actual_pages}",
+                )
+
+        for path in check_book.manuscript_paths(self.root):
+            if path.resolve() not in self.mapped_paths:
+                self.add(
+                    "warning",
+                    "budget-file-unmapped",
+                    path,
+                    1,
+                    "manuscript file has no row in the outline budget table",
                 )
 
 

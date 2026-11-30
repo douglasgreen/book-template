@@ -5,7 +5,7 @@
  *   make html
  *
  * Or for one chapter, without the cover:
- *   pandoc --metadata-file=metadata.yaml chapters/01-chapter-1.md \
+ *   pandoc --metadata-file=metadata.yaml body/01-part/01-chapter-1.md \
  *     --standalone --toc --css=styles/html.css -o ch01.html
  *
  * This sheet is deliberately more expressive than the Kindle EPUB sheet.

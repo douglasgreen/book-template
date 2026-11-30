@@ -8,7 +8,7 @@
 
 **Related documents.** [Writing process](writing-process.md) · [Sizing](sizing.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
-**Contents.** [Principles](#1-design-principles) · [Structure](#2-book-structure) · [Chapter modules](#3-chapter-architecture) · [Introduction](#4-the-introduction) · [Appendices](#5-appendices) · [Parts](#6-parts) · [Length and budget](#7-length-and-budget) · [Files and naming](#8-files-and-naming) · [Kindle-first constraints](#9-kindle-first-constraints-by-design) · [Genre conventions](#10-genre-conventions) · [Checklist](#11-design-checklist)
+**Contents.** [Principles](#1-design-principles) · [Structure](#2-book-structure) · [Chapter modules](#3-chapter-architecture) · [Introduction](#4-the-introduction) · [Appendices](#5-appendices) · [Parts and framing](#6-parts-and-part-framing) · [Length and budget](#7-length-and-budget) · [Files and naming](#8-files-and-naming) · [Kindle-first constraints](#9-kindle-first-constraints-by-design) · [Genre conventions](#10-genre-conventions) · [Checklist](#11-design-checklist)
 
 ---
 
@@ -29,14 +29,15 @@
 
 | Part | Required? | Job | Where it lives |
 |---|---|---|---|
-| **Front matter** | Yes | Title page, rights, contents. An optional preface uses the fixed file `chapters/00-preface.md`; acknowledgments may be added if the book needs them. | Generated from `metadata.yaml` and the build; the preface is a manuscript file. |
-| **Introduction** | Yes | States the book's question, thesis, method, sources and silences, language, periodization, and reader's route. It is not Chapter 1. | `chapters/00-introduction.md` |
-| **Parts** | Optional | Interpretive groupings of chapters. A part is not a date bin or a second table of contents. | Described in `outline.md`; divider pages are optional. |
-| **Chapters** | Yes, at least one | Each chapter makes a bounded argument, supports it, and hands off to the next unit. | `chapters/NN-chapter-N.md` |
-| **Appendices** | Yes, at least one | Reference material that would interrupt the narrative: documents, data tables, maps, chronology, glossary, methodology, or further reading. | `chapters/appendix-a.md`, `appendix-b.md`, … |
-| **Back matter** | Optional | Acknowledgments, permissions, about the author, or a colophon. Notes stay with their manuscript unit, not in a separate bibliography. | A manuscript file or generated page, depending on the book. |
+| **Front matter** | Yes | Title page, rights, contents. An optional preface sits before the Introduction. Acknowledgments, if any, are generated or added outside the supported manuscript manifest. | Generated from `metadata.yaml` and the build; the preface and Introduction are manuscript files in `front/`. |
+| **Introduction** | Yes | States the book's question, thesis, method, sources and silences, language, periodization, and reader's route. It is not Chapter 1. | `front/00-introduction.md`, or `front/01-introduction.md` when a preface is present. |
+| **Parts** | Yes, at least one | Interpretive groupings of chapters. A part is not a date bin or a second table of contents. | `body/01-part/`, `body/02-part/`, … |
+| **Part framing** | Optional | A part introduction orients the reader; a part conclusion harvests the part and bridges to the next unit. | `body/NN-part/00-part-introduction.md` and `body/NN-part/NN-part-conclusion.md`. |
+| **Chapters** | Yes, at least one | Each chapter makes a bounded argument, supports it, and hands off to the next unit. | `body/NN-part/NN-chapter-N.md`. |
+| **Appendices** | Yes, at least one | Reference material that would interrupt the narrative: documents, data tables, maps, chronology, historiography, methodology, or exercises. | `back/NN-appendix-a.md`, `NN-appendix-b.md`, … |
+| **Named back matter** | Optional | A glossary, bibliography, references list, further-reading guide, afterword, or HTML index. These are not appendices. | `back/NN-glossary.md`, `NN-bibliography.md`, `NN-references.md`, `NN-further-reading.md`, `NN-afterword.md`, or `NN-index.md`. |
 
-The preface (when used), Introduction, chapters, and appendices are the manuscript. The other front and back matter is generated or added only when the book needs it.
+The preface (when used), Introduction, part framing, chapters, appendices, and named back matter are the manuscript. Generated front and back matter is added only when the book needs it. Every chapter lives inside a part; part divisions are mandatory, not an optional outline grouping.
 
 ### Index
 
@@ -48,7 +49,7 @@ A reflowable Kindle book has no fixed pages, so a conventional back-of-book inde
 | **HTML index** | The book is a reference work, a textbook, or a guide whose readers will look up terms repeatedly. | A back-matter page of linked entries. Link each entry to a heading or anchor, never to a page number. Keep the entries curated, test every link, and do not auto-generate a concordance. |
 | **Print index** | A separate print edition needs one. | A print-only index generated from the print page proofs. Do not put page numbers into the EPUB. |
 
-An HTML index is normally an appendix, so it is in the manifest and gets an outline entry, a status row, and a link check. Size it with the `index` key in [sizing](sizing.md#4-appendix-type-menu). A separate back-matter file requires a manifest and build change. A generated index that links to the wrong section is worse than no index.
+An HTML index is named back matter (`back/NN-index.md`), not an appendix. It is in the manifest, gets an outline entry, a status row, and a link check, and it uses the `index` key in the [back-matter menu](sizing.md#42-named-back-matter-types). A generated index that links to the wrong section is worse than no index.
 
 ---
 
@@ -123,7 +124,7 @@ The Introduction is an unnumbered manuscript unit. It does the work no chapter c
 7. **The reader's route.** How the parts and chapters fit together, and how a reader may navigate them.
 8. **Notes.** One combined list at the end, following [evidence](evidence.md).
 
-The Introduction does not need epigraphs, a feature box, a debate section, study questions, or a bridge to Chapter 1 unless the outline says so. It should end by handing the reader to Chapter 1.
+The Introduction does not need epigraphs, a feature box, a debate section, study questions, or a bridge to Chapter 1 unless the outline says so. It should end by handing the reader to the first part introduction, or to Chapter 1 when that part has no framing file.
 
 ---
 
@@ -139,13 +140,26 @@ Appendices are reference material. They support the book without interrupting it
 | **Data tables** | Present series, comparisons, and reference data that would clog the narrative. | Panels, ledgers, units, denominators, source lines, table notes. | `tables` |
 | **Maps and gazetteer** | Locate places and explain spatial arguments. | Maps with dated layers; a dictionary-style gazetteer. | `maps` |
 | **Chronology** | Give a dated sequence the narrative cannot repeat. | Dated entries with event, place, and source. | `chronology` |
-| **Historiography or further reading** | Explain the state of interpretation and guide the reader. | An essay and an annotated bibliography. | `guide` |
-| **Glossary** | Define terms the book uses in a specialized way. | Term, definition, and a cross-reference. | `glossary` |
+| **Historiography** | Explain the state of interpretation and guide the reader. | An essay and an annotated bibliography. | `guide` |
 | **Methodology** | Explain how data were assembled, coded, or estimated. | Inclusion rules, transformations, limitations, and checks. | `methodology` |
 | **Exercises and answer key** | Support courses or individual study. | Questions, tasks, and worked answers. | `exercises` |
-| **HTML index** | Let readers look up terms without page numbers. | Linked entries to headings or anchors, curated and checked. | `index` |
 
 The `Sizing key` column is the argument to `tools/estimate_book.py --appendices`. The calibrated page and word allowances, and the genre-by-genre planning defaults, are in [sizing](sizing.md#4-appendix-type-menu) §4–5.
+
+### Named back matter
+
+A glossary, works list, further-reading guide, afterword, or HTML index is back matter, not an appendix. Name the file after its job and place it in the back-matter sequence:
+
+| Type | File | Job | Sizing key |
+|---|---|---|---|
+| **Afterword** | `back/NN-afterword.md` | A short closing essay after the main text; it precedes the appendices. | `afterword` |
+| **Glossary** | `back/NN-glossary.md` | Define terms the book uses in a specialized way. | `glossary` |
+| **Bibliography** | `back/NN-bibliography.md` | A works list; choose one works-list form. | `bibliography` |
+| **References** | `back/NN-references.md` | A works list; choose one works-list form. | `references` |
+| **Further reading** | `back/NN-further-reading.md` | An annotated reader's guide; choose one works-list form. | `further-reading` |
+| **HTML index** | `back/NN-index.md` | Linked entries to headings or anchors, curated and checked. | `index` |
+
+The back-matter keys are the argument to `tools/estimate_book.py --back-matter`. At most one of bibliography, references, and further-reading is allowed. A glossary is not an appendix merely because it is alphabetical. The named vocabulary is deliberately small; if a book needs another named back-matter type, add it to the checker, the build, and this document in the same change rather than disguising it as an appendix.
 
 ### Appendix rules
 
@@ -174,16 +188,21 @@ The answer key follows the same notation, units, and accessibility rules as the 
 
 ---
 
-## 6. Parts
+## 6. Parts and part framing
 
-Parts are optional interpretive groupings. They are useful when a book has a large number of chapters and the argument moves through distinct phases. A part is not a date bin and not a second table of contents.
+Parts are mandatory. Every chapter lives in `body/NN-part/`, even when the book has only one part. A part is an interpretive group, not a date bin and not a second table of contents.
 
-- Describe each part in `outline.md`: its title, purpose, chapters, and the argument that connects them.
-- A part may be represented only in the outline and the table of contents. Divider pages are optional.
-- **TOC depth.** Keep `--toc-depth=1`. An outline-level part has no manuscript heading, so it does not appear in the TOC; the chapter titles carry the structure. Do not raise the depth to manufacture part entries: that adds every level-two section and floods the TOC.
-- **If the book uses part divider pages,** create one manuscript file per divider, add it to the manifest and the checker, and update the outline, status, and build order. The default template does not ship part divider files because the filename-based build has no safe insertion point between chapters. A divider file that sorts into the wrong place is worse than no divider.
-- A part-ending reflection must have a home and a word budget. It must not become an unplanned extra chapter.
-- **Preface.** An optional preface uses `chapters/00-preface.md`, is built before the Introduction, and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters. It is a manuscript unit; budget its words and pages separately from the 10-page front/back allowance.
+- **Count.** A book has one to twelve parts. The hard maximum is 12.
+- **Chapters.** A part holds at least one chapter. Three to six chapters per part is a balanced default at the calibrated 9,000-word chapter; avoid a one-chapter part unless the structure requires it.
+- **Length bands.** Short is 8–15 chapters, Medium is 16–30, and Long is 31–50. The hard maximum is 50 chapters.
+- **Directory.** `body/01-part/`, `body/02-part/`, and so on. The two-digit prefix is the part number.
+- **File order.** A part introduction is optional and, if present, is the first file. Chapters follow. A part conclusion is optional and, if present, is the last file. Prefixes are sequential from `00`.
+- **Chapter numbers.** The chapter number is global. The file prefix is local to the part. `body/02-part/01-chapter-3.md` is the first file in Part 2 and Chapter 3 in the book.
+- **Part introduction.** 500–1,500 words. State the part's question, scope, and route; do not summarize the chapters in advance or turn the introduction into Chapter 0.
+- **Part conclusion.** 300–800 words, normally shorter than the introduction. Harvest the part's claims and build the bridge to the next unit; introduce no new evidence.
+- **TOC depth.** Keep `--toc-depth=1`. A part introduction is a level-one entry; the chapters are level-one entries too, so the TOC is flat but ordered. Do not raise the depth to manufacture nesting: that adds every level-two section and floods the TOC.
+- **Silent parts.** A part with neither a part introduction nor a part conclusion is a structural grouping only; it does not appear as a named part in the book. Use framing files when the part name should reach the reader.
+- **Preface.** An optional preface uses `front/00-preface.md` and moves the Introduction to `front/01-introduction.md`. It is built before the Introduction and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters. Budget its words and pages separately from the 10-page front/back allowance.
 
 ---
 
@@ -219,16 +238,17 @@ A common calibration for a 10.5–11 pt serif on US Letter with generous margins
 
 ### Estimating before drafting
 
-Use [sizing](sizing.md) and `tools/estimate_book.py` to turn the planned chapter count and appendix program into a body-word and text-page allowance before filling the outline budget. The calibrated defaults for a full-length book are 18 pages (9,000 words) per chapter, a 20-page (10,000-word) Introduction, 15 pages (7,500 words) per generic appendix, and 10 front/back pages. An optional preface is a manuscript unit; add it with `--preface-pages` rather than folding it into the 10-page front/back allowance.
+Use [sizing](sizing.md) and `tools/estimate_book.py` to turn the planned part count, chapter count, appendix program, and named back matter into a body-word and text-page allowance before filling the outline budget. The calibrated defaults for a full-length book are 18 pages (9,000 words) per chapter, a 2-page (1,000-word) part introduction and a 1-page (500-word) part conclusion per part, a 20-page (10,000-word) Introduction, 15 pages (7,500 words) per generic appendix, and 10 front/back pages. An optional preface is a manuscript unit; add it with `--preface-pages` rather than folding it into the 10-page front/back allowance.
 
 ```bash
 make sizing
-python3 tools/estimate_book.py --chapters 30 --appendices documents,chronology,guide
+python3 tools/estimate_book.py --chapters 30 --parts 6 --appendices documents,chronology,guide
+python3 tools/estimate_book.py --back-matter glossary,bibliography
 python3 tools/estimate_book.py --target-pages 600 --appendices documents,chronology,guide
 python3 tools/estimate_book.py --markdown
 ```
 
-The estimator uses the same body-word definition and, by default, the same 500-word measure as `make budget`; pass `--words-per-page` when the layout is calibrated differently. `--markdown` writes an outline-ready budget table with aggregate `Chapters` and `Appendices` rows. `--json` is for other tools. The estimate is a planning allowance, not a promise: reconcile it with `make budget` and the PDF proof.
+The estimator uses the same body-word definition and, by default, the same 500-word measure as `make budget`; pass `--words-per-page` when the layout is calibrated differently. `--markdown` writes an outline-ready budget table with aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows. `--json` is for other tools. The estimate is a planning allowance, not a promise: reconcile it with `make budget` and the PDF proof.
 
 ### Allocating the budget
 
@@ -239,21 +259,25 @@ Use this table in `outline.md` and fill it for the book:
 | Front and back matter outside the manuscript | — | — | — | Generated or added separately. |
 | Preface (optional) | 1 | — | — | A manuscript unit; do not fold into front/back matter. |
 | Introduction | 1 | — | — | — |
-| Part or chapter group | — | — | — | Optional. |
+| Part introductions | P | — | — | Sum of part introduction allowances, or list each part. |
+| Part conclusions | P | — | — | Sum of part conclusion allowances, or list each part. |
 | Chapters | N | — | — | Sum of chapter allowances. |
 | Appendix A | 1 | — | — | — |
 | Appendix B | 1 | — | — | — |
-| Appendix C | 1 | — | — | — |
+| Glossary (optional) | 1 | — | — | Named back matter, not an appendix. |
 | **Total** | — | — | — | Must reconcile with the target. |
 
-Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. A `Chapters` or `Appendices` aggregate row is allowed when the table does not also list the individual units; do not count both. A generic "Part or chapter group" row is a planning note, not a mapped file: list its chapters individually or use the `Chapters` aggregate. Reconcile the arithmetic whenever an allowance changes. Start from the estimator's `--markdown` table when the plan is new; it produces the aggregate form the checker expects. Run `make budget` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget` reports drift; `make budget-check` fails on it. Neither tool replaces the measured PDF at release.
+Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. Aggregate rows are allowed for `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` when the table does not also list the individual units; do not count both. Every manuscript file must be mapped by an individual row or an aggregate group, or `make budget-check` reports `budget-file-unmapped`. Reconcile the arithmetic whenever an allowance changes. Start from the estimator's `--markdown` table when the plan is new; it produces the aggregate form the checker expects. Run `make budget` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget` reports drift; `make budget-check` fails on it. Neither tool replaces the measured PDF at release.
 
 ### Length targets
 
 - **Preface:** optional. Set a target in the outline and budget it separately from the Introduction and front/back matter. The estimator defaults to no preface; pass `--preface-pages` or `--preface-words` when the book uses one.
+- **Part introduction:** 500–1,500 words, with 1,000 words as the estimator default. A short part can use 300–600 words; a part that marks a large shift can use 800–1,500. Do not exceed about 2,000 words; at that point it wants to be a chapter.
+- **Part conclusion:** 300–800 words, with 500 words as the estimator default. Keep it shorter than the part introduction and do not introduce new evidence.
 - **Chapter:** the outline sets a word target, usually 3,000–10,000 words for a general non-fiction chapter. For a full-length book, the calibrated 95% prediction interval is 7,100–10,800 words, with a mean of 9,000 words (18 pages); a chapter that needs 15,000 words may be two chapters. If you write to a fixed target, expect actual output at about 0.971 of it, within about 4%.
 - **Introduction:** long enough to state the problem, thesis, method, scope, and route. A short book usually needs 2,000–6,000 words; a full-length book of 25–50 chapters can justify 8,000–11,000. The estimator defaults to 10,000 words for a full-length book; pass `--introduction-pages` for a shorter one.
-- **Appendix:** set by its type and contents, not by a symmetrical count. The calibrated menu runs from a 6-page gazetteer to a 31-page document anthology; a generic appendix is 15 pages. A data appendix may be longer than a glossary, but dense tables must be budgeted by rows and a layout proof, not words.
+- **Appendix:** set by its type and contents, not by a symmetrical count. The calibrated menu runs from a 6-page gazetteer to a 31-page document anthology; a generic appendix is 15 pages. A data appendix may be longer than a chronology, but dense tables must be budgeted by rows and a layout proof, not words.
+- **Named back matter:** set by its job. A glossary or index is usually 3,000–6,000 words; a works list is 2,000–4,000; an afterword is 1,000–3,000. Choose one works-list form, not three.
 - **Section:** a numbered section should be readable in one sitting. If it has more than four or five subsections, consider splitting it.
 
 Do not pad or omit evidence to hit a page count. Reallocate space or compress repetition instead.
@@ -265,25 +289,35 @@ Do not pad or omit evidence to hit a page count. Reallocate space or compress re
 ### Manuscript files
 
 ```text
-chapters/
-  00-preface.md       # optional
+front/
+  00-preface.md               # optional; Introduction then becomes 01
   00-introduction.md
-  01-chapter-1.md
-  02-chapter-2.md
-  ...
-  NN-chapter-N.md
-  appendix-a.md
-  appendix-b.md
-  appendix-c.md
+body/
+  01-part/
+    00-part-introduction.md   # optional
+    01-chapter-1.md
+    02-chapter-2.md
+    NN-part-conclusion.md     # optional
+  02-part/
+    00-part-introduction.md
+    01-chapter-3.md
+    ...
+back/
+  00-appendix-a.md
+  01-appendix-b.md
+  02-glossary.md              # named back matter, not an appendix
+  03-bibliography.md          # optional; one works list only
 ```
 
-- **Preface:** optional and fixed as `00-preface.md`. It is built before the Introduction and uses the `preface-` note prefix. It has one H1 and no chapter number. Do not use `00-preface.md` for an acknowledgments page or a second introduction.
-- **Introduction:** exactly `00-introduction.md`.
-- **Chapters:** `NN-chapter-N.md`, where `NN` is the zero-padded chapter number and `N` is the same number. Chapter 1 is `01-chapter-1.md`; Chapter 12 is `12-chapter-12.md`.
-- **Appendices:** `appendix-a.md`, `appendix-b.md`, and so on. The letters are contiguous and follow the chapters in the build.
-- **No part files by default.** Parts are an outline-level grouping. Add divider files only if the book needs them, and update the checker and build.
+- **Prefixes:** every file in `front/`, each part directory, and `back/` has a sequential two-digit prefix starting at `00`. The prefix controls reading order inside its directory. It is not a global number.
+- **Preface:** optional, `front/00-preface.md`. When used, the Introduction moves to `front/01-introduction.md`. It uses the `preface-` note prefix, has one H1, and has no chapter number. Do not use it for acknowledgments or a second introduction.
+- **Introduction:** `front/00-introduction.md`, or `front/01-introduction.md` after a preface.
+- **Parts:** `body/NN-part/` with a two-digit part number. Parts are mandatory. A part introduction, if present, is `00-part-introduction.md`; a part conclusion, if present, is the last file and takes the next sequential prefix.
+- **Chapters:** `NN-chapter-N.md`, where `NN` is the local file prefix and `N` is the global chapter number. They need not match. In `body/02-part/`, `01-chapter-3.md` is the first file and Chapter 3.
+- **Appendices:** `NN-appendix-a.md`, `NN-appendix-b.md`, and so on. Letters are contiguous from `a`; the two-digit prefix is the back-matter position.
+- **Named back matter:** `NN-glossary.md`, `NN-bibliography.md`, `NN-references.md`, `NN-further-reading.md`, `NN-afterword.md`, or `NN-index.md`. An afterword precedes the appendices; the other named files follow them. Choose at most one of bibliography, references, and further-reading.
 - **Stable names.** Do not rename or renumber a file to repair a mistaken citation. Repair the citation and the affected planning records.
-- **One level-one heading per file.** The H1 carries the chapter or appendix number and title.
+- **One level-one heading per file.** The H1 carries the part, chapter, or appendix number and title; the preface and named back matter carry their title only.
 - **Titles live inside the file and in `outline.md`, not in the file name.** Changing a title does not change a path.
 
 ### Note-key prefixes
@@ -292,16 +326,20 @@ chapters/
 |---|---|---|
 | Preface | `preface-` | `[^preface-scope]` |
 | Introduction | `intro-` | `[^intro-scope]` |
+| Part 1 introduction or conclusion | `part01-` | `[^part01-route]` |
 | Chapter 1 | `ch01-` | `[^ch01-pandoc]` |
 | Chapter 12 | `ch12-` | `[^ch12-series]` |
 | Appendix A | `app-a-` | `[^app-a-document-1]` |
 | Appendix B | `app-b-` | `[^app-b-census]` |
+| Glossary | `glossary-` | `[^glossary-unit]` |
+| Bibliography / References / Further reading | `bibliography-`, `references-`, `further-reading-` | `[^bibliography-primary]` |
+| Afterword / Index | `afterword-`, `index-` | `[^afterword-scope]` |
 
-Use descriptive keys, not numbers. A key is stable even when its position in the note list changes.
+Use descriptive keys, not numbers. A key is stable even when its position in the note list changes. The prefix uses the global chapter number or part number, not the local file prefix.
 
 ### Build order
 
-The build reads the optional Preface first, then the Introduction, then the chapter files in numeric order, then the appendix files in letter order. Keep the manuscript files in that order; do not rely on directory listing order.
+The build reads `front/` by prefix, then every `body/NN-part/` directory by part number and the files inside it by prefix, then `back/` by prefix. Keep the manuscript files in that order; do not rely on directory listing order.
 
 ### Registers and records
 
@@ -353,9 +391,9 @@ The generic modules above are a menu. A genre document selects the required modu
 
 - **Academic and humanities genres:** [history](genres/history.md), [philosophy](genres/philosophy.md), [religion](genres/religion.md), [language](genres/language.md), [science](genres/science.md), [mathematics](genres/math.md), [technology](genres/technology.md), [computing](genres/computing.md), [politics](genres/politics.md), [economics](genres/economics.md), [law](genres/law.md), [psychology](genres/psychology.md), [medicine](genres/medicine.md), [art](genres/art.md), [music](genres/music.md), [architecture](genres/architecture.md), and [literature](genres/literature.md).
 - **Trade and practical genres:** [biography and memoir](genres/biography.md), [business and management](genres/business.md), [self-help and how-to](genres/self-help.md), [personal finance](genres/personal-finance.md), [sociology and anthropology](genres/sociology.md), [nature and environment](genres/nature.md), [education and textbooks](genres/education.md), [journalism and true crime](genres/journalism.md), [health and wellness](genres/health.md), [travel and guidebooks](genres/travel.md), [cooking and food](genres/cooking.md), and [spirituality and mindfulness](genres/spirituality.md). The [genre index](genres/README.md) summarizes the required modules and when to use each document.
-- **History** is the worked example for the academic documents. The trade documents follow the same nine-section structure but replace the debate, study questions, and legacies with the decision, action, safety, and update modules their readers need. Use the practical chapter template in [outline §4.3](../outline.md#43-template-for-a-practical-chapter) for those books.
+- **History** is the worked example for the academic documents. The trade documents follow the same nine-section structure but replace the debate, study questions, and legacies with the decision, action, safety, and update modules their readers need. Use the practical chapter template in [outline §4.3](../outline.md#45-template-for-a-practical-chapter) for those books.
 - **Mixed books:** choose the dominant genre for the chapter architecture and record the exceptions in `outline.md`. A business history may use history's scene-and-debate modules and a how-to book's checklists. A book on the philosophy of science uses philosophy's argument architecture and science's evidence rules for its empirical premises.
-- **Adding a genre:** choose the closest existing document as the model, keep the nine-section structure, and follow [AGENTS §10](../AGENTS.md#10-adding-a-genre-document). Do not edit an existing genre document to serve a different genre.
+- **Adding a genre:** choose the closest existing document as the model, keep the nine-section structure, and follow [AGENTS §13](../AGENTS.md#13-adding-a-genre-document). Do not edit an existing genre document to serve a different genre.
 
 The outline must name the genre document and the modules it requires. A chapter file that omits a required module is incomplete, even if the prose reads well.
 
@@ -363,20 +401,23 @@ The outline must name the genre document and the modules it requires. A chapter 
 
 ## 11. Design checklist
 
-- [ ] The book has an Introduction, at least one chapter, and at least one appendix.
-- [ ] An optional preface, if used, has an outline entry, a status row, and its own budget row.
+- [ ] The book has an Introduction, at least one body part, at least one chapter, and at least one appendix.
+- [ ] Every chapter lives in a `body/NN-part/` directory; the part count is at most 12 and the chapter count is at most 50.
+- [ ] An optional preface, if used, has an outline entry, a status row, and its own budget row; the Introduction is then `front/01-introduction.md`.
+- [ ] Each part has at least one chapter. Part introductions and conclusions, if used, are in the first and last position and have word targets.
 - [ ] Every chapter has a title, an opening, framing, a roadmap, and numbered sections.
 - [ ] Every chapter has the modules its genre requires; every optional module earns its place.
 - [ ] The Introduction states the question, thesis, method, scope, sources and silences, language, periodization, and reader's route.
 - [ ] Every appendix contains the material it promises.
+- [ ] A glossary, works list, further-reading guide, or index is named back matter, not an appendix.
 - [ ] Every display table has an owner, a data record, a caption, and a source line.
 - [ ] Every visual has a register row, a source, a rights basis, a caption, and alt text.
-- [ ] The text-page budget reconciles and excludes images, captions, and notes.
-- [ ] The chapter count, appendix types, and Introduction allowance were checked with the [sizing estimator](sizing.md), and the assumptions are recorded in the outline.
+- [ ] The text-page budget reconciles and excludes images, captions, and notes; every manuscript file is mapped to a budget row.
+- [ ] The part count, chapter count, appendix types, back-matter set, and Introduction allowance were checked with the [sizing estimator](sizing.md), and the assumptions are recorded in the outline.
 - [ ] The book records an index policy, an answer-key policy (if it has exercises), and its translation, calendar, and unit conventions.
 - [ ] Consent, anonymization, right of reply, and legal review are recorded where the book uses human subjects or makes allegations.
 - [ ] Code, recipes, and checklists reflow at the smallest supported font size and do not require horizontal scrolling.
-- [ ] File names and note-key prefixes follow the conventions.
+- [ ] File names, directory numbers, and note-key prefixes follow the conventions.
 - [ ] The design decisions in [§9](#9-kindle-first-constraints-by-design) are reflected in the outline, not deferred to release.
 - [ ] The genre document is named in `outline.md`, and its required modules are present.
 - [ ] `outline.md`, `status.md`, and `visuals.md` agree with the manuscript.

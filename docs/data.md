@@ -4,7 +4,7 @@
 
 **Audience.** The author, data editor, research assistant, and anyone building or checking a table.
 
-**Use this when.** A chapter or appendix promises a table, a series, a comparison, a chronology, or a dataset. The data record lives in `data/`; the printed table lives in a manuscript file.
+**Use this when.** A part, chapter, appendix, or named back-matter file promises a table, a series, a comparison, a chronology, or a dataset. The data record lives in `data/`; the printed table lives in a manuscript file.
 
 **Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Writing process](writing-process.md)
 
@@ -25,7 +25,7 @@
 
 ## 2. Directory layout
 
-Use one directory per owner. An owner is an appendix, a chapter, or a named reference unit.
+Use one directory per owner. An owner is a part, a chapter, an appendix, or a named back-matter file.
 
 ```text
 data/
@@ -269,7 +269,7 @@ Record the checks and their results in `checks.md`.
 
 ### Cross-table checks
 
-- Shared series agree across the chapter and appendix tables.
+- Shared series agree across the part, chapter, appendix, and back-matter tables.
 - A series has one owner; excerpts cite the owner.
 - Dates, units, universes, and definitions are consistent.
 - A table that reprints a series states the transformation and the source vintage.

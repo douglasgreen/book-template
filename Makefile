@@ -46,7 +46,7 @@ LINKCHECK ?= lychee
 DEDUPE_NOTES ?= 0
 EPUB_METADATA ?= tools/epub-metadata.xml
 # Options for `make sizing`, for example:
-# make sizing SIZING_ARGS="--chapters 30 --appendices documents,chronology,guide"
+# make sizing SIZING_ARGS="--chapters 30 --parts 6 --appendices documents,chronology,guide"
 SIZING_ARGS ?=
 
 # Output slug: the repository directory name, lowercased and hyphenated.
@@ -54,15 +54,14 @@ SIZING_ARGS ?=
 BOOK ?= $(shell basename "$(CURDIR)" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9._-')
 BUILD := build
 
-PREFACE := $(wildcard chapters/00-preface.md)
-INTRO := chapters/00-introduction.md
-# Sort chapters by the numeric prefix, not lexically, so chapter 100 follows
-# chapter 99. The checker uses the same numeric order. The grep keeps the
-# build to the exact NN-chapter-N.md shape the checker accepts.
-CHAPTER_FILES := $(wildcard chapters/[0-9]*-chapter-*.md)
-CHAPTERS := $(shell printf '%s\n' $(CHAPTER_FILES) | grep -E '/[0-9]+-chapter-[0-9]+\.md$$' | sort -t/ -k2,2n | sed '/^$$/d')
-APPENDICES := $(sort $(wildcard chapters/appendix-*.md))
-SOURCES := $(PREFACE) $(INTRO) $(CHAPTERS) $(APPENDICES)
+# The manuscript is split into front matter, body parts, and back matter.
+# Two-digit prefixes make a lexical sort the reading order inside each
+# directory; part directories are sorted by their two-digit part number.
+FRONT := $(sort $(wildcard front/[0-9][0-9]-preface.md) $(wildcard front/[0-9][0-9]-introduction.md))
+PART_DIRS := $(sort $(wildcard body/[0-9][0-9]-part))
+BODY := $(foreach dir,$(PART_DIRS),$(sort $(wildcard $(dir)/[0-9][0-9]-*.md)))
+BACK := $(sort $(wildcard back/[0-9][0-9]-*.md))
+SOURCES := $(FRONT) $(BODY) $(BACK)
 
 METADATA := metadata.yaml
 COVER := images/cover.jpg
@@ -187,7 +186,7 @@ ace: $(BUILD)/$(BOOK).epub
 	$(ACE) -f -o $(BUILD)/ace $<
 
 linkcheck:
-	$(LINKCHECK) --no-progress chapters/
+	$(LINKCHECK) --no-progress front/ body/ back/
 
 imagecheck:
 	@set -e; found=0; \
