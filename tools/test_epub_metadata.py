@@ -86,6 +86,31 @@ class EpubMetadataTest(unittest.TestCase):
         self.assertEqual(1, self.opf().count('property="schema:accessMode"'))
         self.assertEqual(1, self.xhtml().count('role="doc-toc"'))
 
+    def test_replaces_self_closing_schema_metadata(self) -> None:
+        opf = OPF.replace(
+            "    <dc:language>en-US</dc:language>",
+            "    <dc:language>en-US</dc:language>\n"
+            '    <meta property="schema:accessMode" content="visual"/>',
+        )
+        with zipfile.ZipFile(self.epub, "w") as archive:
+            archive.writestr("EPUB/content.opf", opf)
+            archive.writestr("EPUB/text/ch001.xhtml", XHTML)
+        epub_metadata.rewrite_epub(self.epub, self.metadata)
+        text = self.opf()
+        self.assertNotIn('content="visual"', text)
+        self.assertEqual(1, text.count('property="schema:accessMode"'))
+        self.assertIn('property="schema:accessMode">textual</meta>', text)
+
+    def test_adds_aria_roles_with_single_quoted_epub_type(self) -> None:
+        text = (
+            "<nav epub:type='toc'><a epub:type='noteref'>1</a>"
+            "<aside epub:type='footnote'>Note.</aside></nav>"
+        )
+        result = epub_metadata.add_aria_roles(text)
+        self.assertIn('role="doc-toc"', result)
+        self.assertIn('role="doc-noteref"', result)
+        self.assertIn('role="doc-footnote"', result)
+
 
 if __name__ == "__main__":
     unittest.main()

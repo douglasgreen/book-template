@@ -76,6 +76,30 @@ class CheckDataTest(unittest.TestCase):
         )
         self.assertIn("data-panel-empty", self.codes())
 
+    def test_caption_after_source_line(self) -> None:
+        manuscript = self.root / "back" / "01-appendix-b.md"
+        manuscript.write_text(
+            CHAPTER.replace(
+                "**Caption.** Table 1. Test table.",
+                "**Source.** Test source.\n\n**Caption.** Table 1. Test table.",
+            ),
+            encoding="utf-8",
+        )
+        self.assertEqual(set(), self.codes())
+
+    def test_data_record_missing_from_status(self) -> None:
+        (self.root / "status.md").write_text("# Status\n", encoding="utf-8")
+        self.assertIn("data-status-missing", self.codes())
+
+    def test_data_record_linked_from_status(self) -> None:
+        (self.root / "status.md").write_text(
+            "# Status\n\n"
+            "| Dataset |\n|---|\n"
+            "| [data/appendix-b/](data/appendix-b/README.md) |\n",
+            encoding="utf-8",
+        )
+        self.assertNotIn("data-status-missing", self.codes())
+
 
 if __name__ == "__main__":
     unittest.main()

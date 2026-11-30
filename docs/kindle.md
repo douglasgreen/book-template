@@ -432,7 +432,7 @@ The reference is an `epub:type="noteref"` link. This is close to KDP's preferred
 
 Pandoc expands a named note at every reference. The default build does not deduplicate notes: each reference keeps its own note, `epub:type="noteref"` link, and return link. That is the safe KDP choice, at the cost of repeating note text.
 
-An optional [`tools/dedupe-notes.lua`](../tools/dedupe-notes.lua) can print each distinct note once and replace later references with a link to it. If enabled with `make DEDUPE_NOTES=1 epub`, the later reference is a plain internal link without `epub:type="noteref"`, and the note's backlink returns to the first reference only. KDP requires bidirectional links for notes; this is a potential compliance gap for any key referenced more than once. The filter also keys on rendered note body text, so two different keys with identical bodies in different chapters can merge.
+An optional [`tools/dedupe-notes.lua`](../tools/dedupe-notes.lua) can print each distinct note once in each chapter and replace later references with a link to it. If enabled with `make DEDUPE_NOTES=1 epub`, the later reference is a plain internal link without `epub:type="noteref"`, and the note's backlink returns to the first reference only. KDP requires bidirectional links for notes; this is a potential compliance gap for any key referenced more than once. The filter keys on rendered note body text and resets at each level-one heading in the EPUB, so repeats in different chapters stay separate there; the single-document HTML and print proofs share one scope, so two different keys with identical bodies can still merge in those outputs.
 
 Two choices:
 

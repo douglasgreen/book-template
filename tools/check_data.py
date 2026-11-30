@@ -2,9 +2,10 @@
 """Check data records and their printed manuscript tables.
 
 The structural checker (``check_book.py``) checks Markdown. This checker
-checks the CSV records in ``data/`` and compares each ledger table with the
-manuscript table that prints it. It is a Stage 5/8 gate, not a substitute for
-opening the source and verifying a value.
+checks the CSV records in ``data/``, compares each ledger table with the
+manuscript table that prints it, and checks that ``status.md`` links every
+data record. It is a Stage 5/8 gate, not a substitute for opening the source
+and verifying a value.
 
 Usage:
     python3 tools/check_data.py
@@ -85,6 +86,13 @@ def known_status(value: str) -> bool:
     return value in STATUSES or value.startswith("pending_")
 
 
+def is_data_record(directory: Path) -> bool:
+    return any(
+        (directory / name).exists()
+        for name in ("contract.md", "ledger.csv")
+    ) or bool(list(directory.glob("table-*.csv")))
+
+
 def manuscript_for(root: Path, owner: str) -> Path | None:
     """Find the manuscript file that owns a data record.
 
@@ -115,16 +123,21 @@ def manuscript_for(root: Path, owner: str) -> Path | None:
 
 
 def caption_number(doc: check_book.Doc, table: check_book.Table) -> int | None:
-    for offset in range(0, 5):
-        index = table.end + offset
-        if index >= len(doc.lines):
-            break
+    index = table.end
+    limit = min(len(doc.lines), table.end + 12)
+    while index < limit:
         line = doc.lines[index].strip()
         if not line:
+            index += 1
             continue
         if re.match(r"^\*\*Caption\.\*\*", line):
             match = re.search(r"\bTable\s+(\d+)\b", line)
             return int(match.group(1)) if match else None
+        if re.match(r"^\*\*(?:Source|Notes?)\.\*\*", line, re.IGNORECASE):
+            index += 1
+            while index < limit and doc.lines[index].strip():
+                index += 1
+            continue
         break
     return None
 
@@ -156,6 +169,31 @@ class DataChecker:
             if not ledger.exists() and not cells:
                 continue
             self.check_owner(owner, ledger, cells)
+        self.check_status_links(data)
+
+    def check_status_links(self, data: Path) -> None:
+        status = self.root / "status.md"
+        if not status.exists():
+            return
+        text = status.read_text(encoding="utf-8")
+        links = {
+            check_book.unquote(target.partition("#")[0])
+            for _, target in check_book.local_links(text)
+        }
+        for directory in sorted(
+            path for path in data.iterdir() if path.is_dir()
+        ):
+            if not is_data_record(directory):
+                continue
+            prefix = f"data/{directory.name}/"
+            if not any(link.startswith(prefix) for link in links):
+                self.add(
+                    "warning",
+                    "data-status-missing",
+                    directory,
+                    1,
+                    f"data record {directory.name!r} is not listed in status.md",
+                )
 
     def check_owner(
         self, owner: Path, ledger: Path, cells: list[Path]

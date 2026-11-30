@@ -23,7 +23,7 @@ from xml.etree import ElementTree
 
 SCHEMA_PREFIX = "schema: http://schema.org/"
 SCHEMA_META_RE = re.compile(
-    r'\s*<meta\s+property="schema:[^"]*"[^>]*>.*?</meta>',
+    r'\s*<meta\s+property="schema:[^"]*"[^>]*(?:/>|>.*?</meta>)',
     re.DOTALL,
 )
 ARIA_ROLES = {
@@ -58,12 +58,13 @@ def add_aria_roles(text: str) -> str:
         if re.search(r"\brole=", tag, re.IGNORECASE):
             return tag
         name_match = re.match(r"<([A-Za-z]+)", tag)
-        type_match = re.search(r'epub:type="([^"]+)"', tag)
+        type_match = re.search(
+            r"""epub:type\s*=\s*(?:"([^"]+)"|'([^']+)')""", tag
+        )
         if not name_match or not type_match:
             return tag
-        role = ARIA_ROLES.get(
-            (name_match.group(1).lower(), type_match.group(1))
-        )
+        epub_type = type_match.group(1) or type_match.group(2)
+        role = ARIA_ROLES.get((name_match.group(1).lower(), epub_type))
         if role is None:
             return tag
         return tag[:-1] + f' role="{role}">'

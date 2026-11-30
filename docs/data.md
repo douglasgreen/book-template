@@ -143,6 +143,8 @@ Rules:
 | `pending_print` | A print or archival item has not been consulted. |
 | `reserve` | A row held for layout slack; it is not printed. |
 
+The checker also accepts any `pending_*` status. Use it only for a named, documented blocker, and record the blocker in `exceptions.md`; the three `pending_*` values above are the common cases.
+
 A `verified` cell with a secondary locator verifies what the secondary work reports, not the unread original. Say so in the note.
 
 ### Manuscript table status
@@ -221,10 +223,10 @@ The hard KDP limits are in [Kindle §8](kindle.md#8-tables). The house design st
 - **24 rows maximum per table block.** Split at a natural break or move the full series to a data appendix.
 - **Twelve words maximum per cell.** Move definitions and caveats to the caption and notes.
 - **No merged cells, no nested tables, no images of tables.** Use lettered panels if a matrix needs two levels.
-- **Bold leading cell.** In Markdown, keep the house caption paragraph after the table and bold the first cell of each body row.
+- **Bold leading cell.** In Markdown, keep the house caption paragraph immediately after the table and bold the first cell of each body row.
 - **One table, one job.** A table that tries to show election results, legal status, and chronology at once will fail.
 - **Test at font size 3** on a phone profile and a 6-inch e-reader profile. A table with content cut off at the bottom of the screen is a critical quality issue.
-- **Caption, source line, notes.** The caption states what the table shows, the date or period, the unit, the universe, and the limit. The source line names the series, repository, identifier, and transformation. The notes carry cell-specific caveats.
+- **Caption, source line, notes.** Use that order. The caption states what the table shows, the date or period, the unit, the universe, and the limit. The source line names the series, repository, identifier, and transformation. The notes carry cell-specific caveats. The checker tolerates a source or notes paragraph before the caption, but the house order is caption first.
 
 If a table fails the test, split it, shorten the cells, or convert the comparison to prose. Do not shrink the type below the body size or rasterize the table.
 

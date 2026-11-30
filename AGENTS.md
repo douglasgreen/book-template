@@ -89,6 +89,7 @@
 │   ├── test_check_book.py
 │   ├── test_check_budget.py
 │   ├── test_check_data.py
+│   ├── test_dedupe_notes.py
 │   ├── test_estimate_book.py
 │   ├── test_epub_metadata.py
 │   ├── cover.template
@@ -125,7 +126,7 @@ The directories `images/source/`, `images/maps/`, `images/figures/`, and `images
 | `make pdf` | Builds a US Letter PDF proof. Includes the cover when it exists. |
 | `make html` | Builds a standalone browser proof. Includes the cover when it exists. |
 | `make clean` | Removes `build/`. |
-| `make all` | Builds EPUB, validates it, and builds PDF and HTML. |
+| `make all` | Builds EPUB, validates it with EPUBCheck, and builds PDF and HTML. If EPUBCheck is not installed, run `make epub pdf html`. |
 
 The output slug defaults to the repository directory name, slugified. Override it with `make BOOK=my-book epub`. The metadata title is separate; the slug is only the output file name.
 
@@ -162,8 +163,8 @@ Pandoc's Lua filters run from `tools/`; no separate Lua installation is needed.
 - **Outline correspondence:** every manuscript file is linked from `outline.md`; every local outline link resolves; a specific `docs/genres/<genre>.md` link agrees with `metadata.yaml genre:`. These are warnings, so `--strict` fails until the plan and files agree.
 - **Status correspondence:** every manuscript file is named exactly and every local status link resolves. This is a warning, so `--strict` fails until the status record covers the manifest.
 - **Headings:** exactly one level-one heading; no skipped heading levels; numbered `##` sections are sequential from 1; numbered `###` subsections are sequential within their immediate numbered section; a numbered subsection under an unnumbered section is an error.
-- **Notes:** one combined namespace; descriptive keys with the correct prefix; missing, duplicate, and unused definitions; numeric keys; `ibid.`; nested references; citation notes without a “Used for:” annotation; content after the definitions; a separate Sources or References heading inside a chapter or appendix. A dedicated back-matter works list is exempt.
-- **Tables:** header and separator widths; row widths; empty tables; captions; textual references; bold leading cells.
+- **Notes:** one combined namespace; descriptive keys with the correct prefix; missing, duplicate, and unused definitions; numeric keys; `ibid.`; nested references; citation notes without a “Used for:” annotation; placeholder access dates or example URLs; content after the definitions; a separate Sources or References heading inside a chapter or appendix. A dedicated back-matter works list is exempt.
+- **Tables:** header and separator widths; row widths; empty tables; captions, including after a source or notes paragraph; textual references; bold leading cells.
 - **Typography:** straight quotation marks and apostrophes in prose; three periods instead of an ellipsis; non-breaking spaces; hard breaks; tabs; hyphenated number ranges; double hyphens. Raw HTML tags are blanked first, so attribute delimiters such as `alt="..."` are not reported.
 - **Links:** local Markdown links resolve; heading anchors exist.
 - **Images and visuals:** local image targets exist; alt text is present, 140 characters or fewer, and marked decorative with `alt=""`; a meaningful image appears in `visuals.md`; manuscript alt text matches the register; produced/verified register assets exist; the cover is not embedded in the manuscript; visual IDs promised in the outline appear in the register and vice versa.
@@ -217,7 +218,8 @@ Add a failing test before changing a check. Keep the checker's report codes stab
 - the required README, contract, ledger, cell, checks, and exceptions files;
 - CSV headers, non-empty values, unique `(row_id, column_id)` pairs, status vocabulary, and ledger/cell cross-references;
 - `panel = —` when the table has no panels;
-- ledger row count, cell column count, and row labels against the captioned manuscript table.
+- ledger row count, cell column count, and row labels against the captioned manuscript table;
+- a link from `status.md` to every `data/<owner>/` record.
 
 ```bash
 make check-data                              # strict full check
@@ -487,7 +489,9 @@ The genre document should answer: which modules are required, what counts as evi
 | `back-matter-duplicate` | More than one works list, or more than one file of the same named type. | Keep one of bibliography, references, or further-reading, and one of each other named type. |
 | `outline-missing-entry` | A manuscript file is not linked from `outline.md`. | Add the file link to the outline. |
 | `status-missing-entry` | A manuscript file is not listed in `status.md`. | Add a status row for the file. |
+| `data-status-missing` | A `data/<owner>/` record is not linked from `status.md`. | Add a row to §3 of `status.md` with the dataset link and status. |
 | `note-used-for` | A citation note has a URL but no `Used for:` annotation. | Add a concise “Used for:” description. |
+| `note-placeholder-date` / `note-placeholder-url` | A citation note still contains a template placeholder. | Fill in the access date or replace the example URL with the consulted source. |
 | `separate-sources` | A `## Sources` or `## References` heading exists. | Move the details into the combined note list and remove the heading. |
 | `note-numeric-key` | A note key is numeric. | Rename it to a descriptive key with the unit prefix. |
 | `note-duplicate-definition` | The same key is defined twice. | Keep one definition; use a distinct key for a different passage or qualification. |

@@ -2,7 +2,7 @@
 
 **Current stage:** 2 — Seeded (demonstration)
 
-**Last updated:** November 29, 2026
+**Last updated:** November 30, 2026
 
 **Next action:** Replace the demonstration outline and manuscript with the real book, or use the sample to test the build and then reset the status.
 **Authority.** This file is the current state. [`outline.md`](outline.md) is the plan. [`visuals.md`](visuals.md) is the visual register. The status vocabulary and stage gates are in [`docs/writing-process.md`](docs/writing-process.md#13-status-vocabulary).
@@ -50,7 +50,7 @@ The authoritative stage vocabulary is `planned`, `seeded`, `researched`, `drafte
 |---|---|---|---|---|
 | [`data/appendix-b/`](data/appendix-b/README.md) | Appendix B | `verified` | App. B, Table 1 | Demonstration data; replace with the real table contract and verified cells. `make check-data` passes. |
 
-Data status vocabulary: `not_started`, `unverified`, `verified`, `n_a`, `not_applicable`, `pending_image`, `pending_paywall`, `pending_print`, `reserve`. See [`docs/data.md`](docs/data.md#6-status-vocabulary).
+Data status vocabulary: `not_started`, `unverified`, `verified`, `n_a`, `not_applicable`, `pending_image`, `pending_paywall`, `pending_print`, `reserve`, or another documented `pending_*` status. See [`docs/data.md`](docs/data.md#6-status-vocabulary).
 
 ---
 
@@ -87,6 +87,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 
 | Date | Change | Stage affected |
 |---|---|---|
+| November 30, 2026 | Review fixes: dedupe-note numbering scoped to each EPUB chapter, EPUB metadata replacement for self-closing schema elements and single-quoted roles, publication example extensions, HTML proof table wrapping, demo budget note, data status vocabulary and status/data cross-check, caption lookup tolerance, and placeholder access-date and example-URL detection. | 0–2, 5–9 |
 | November 29, 2026 | Restructured the manuscript into `front/`, mandatory `body/NN-part/` divisions with optional part introductions and conclusions, and `back/` with appendices plus named back matter. Updated the build, checker, budget checker, estimator, demonstration, and documentation. | 0–2, 8–9 |
 | November 29, 2026 | Added calibrated book sizing: [`docs/sizing.md`](docs/sizing.md), `tools/estimate_book.py`, `make sizing`, tests, and the appendix type and genre planning menus; linked from design, process, outline, Kindle, and genre documents. | 0–2, 8–9 |
 | November 29, 2026 | Added 12 trade and practical genre documents; a budget checker (`make budget`); optional preface support; code, recipe, and checklist Kindle CSS; index, answer-key, consent, and legal-risk workflows; and text-page definitions. | 0–2, 5–9 |

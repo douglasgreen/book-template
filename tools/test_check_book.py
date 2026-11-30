@@ -31,7 +31,7 @@ Table 1 compares the positions.
 
 **Caption.** Table 1. Test table.
 
-[^intro-one]: Author, *Title* (2020), 1. [Consulted text](https://example.org). Accessed October 29, 2026. Used for: the claim.
+[^intro-one]: Author, *Title* (2020), 1. [Consulted text](https://pandoc.org/MANUAL.html). Accessed October 29, 2026. Used for: the claim.
 """
 
 PART_INTRO = """# Part 1 — Test Part
@@ -189,6 +189,28 @@ class CheckBookTest(unittest.TestCase):
         )
         self.assertIn("note-unused-definition", self.codes(self.check(path)))
 
+    def test_placeholder_access_date(self) -> None:
+        path = self.write(
+            "front/00-introduction.md",
+            "# Introduction — Test\n\nA claim.[^intro-one]\n\n"
+            "[^intro-one]: Author. [Consulted text](https://pandoc.org/MANUAL.html). "
+            "Accessed [actual date]. Used for: the claim.\n",
+        )
+        self.assertIn(
+            "note-placeholder-date", self.codes(self.check(path))
+        )
+
+    def test_placeholder_example_url(self) -> None:
+        path = self.write(
+            "front/00-introduction.md",
+            "# Introduction — Test\n\nA claim.[^intro-one]\n\n"
+            "[^intro-one]: Author. [Consulted text](https://example.org/replace-with-source). "
+            "Accessed October 29, 2026. Used for: the claim.\n",
+        )
+        self.assertIn(
+            "note-placeholder-url", self.codes(self.check(path))
+        )
+
     def test_ragged_table(self) -> None:
         path = self.write(
             "front/00-introduction.md",
@@ -209,6 +231,24 @@ class CheckBookTest(unittest.TestCase):
         found = self.codes(self.check(path))
         self.assertIn("table-reference", found)
         self.assertIn("table-leading-cell", found)
+
+    def test_caption_after_source_line(self) -> None:
+        text = """# Introduction — Test
+
+Table 1 compares the positions.
+
+| Position | Claim |
+|---|---|
+| **A** | B |
+
+**Source.** Test source.
+
+**Caption.** Table 1. Test table.
+"""
+        path = self.write("front/00-introduction.md", text)
+        found = self.codes(self.check(path))
+        self.assertNotIn("table-uncaptioned", found)
+        self.assertNotIn("table-reference", found)
 
     def test_typography(self) -> None:
         path = self.write(

@@ -582,8 +582,10 @@ hr {
         padding: 1rem;
     }
 
-    /* Keep wide reference tables inside their own horizontal scroller
-       rather than forcing the whole page sideways. */
+    /* Proofing fallback: cells wrap, and a table that still overflows
+       scrolls inside its own box rather than forcing the whole page
+       sideways. This is not a layout target; a table that needs the
+       scroller must be split for the EPUB. */
     table {
         display: block;
         width: 100%;
@@ -595,7 +597,6 @@ hr {
     th,
     td {
         padding: 0.4rem 0.45rem;
-        white-space: nowrap;
     }
 }
 

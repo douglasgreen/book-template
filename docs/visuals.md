@@ -119,7 +119,7 @@ images/
 - **`images/source/`** holds editable masters and source material. It is not linked from the manuscript.
 - **`images/maps/`**, **`images/figures/`**, and **`images/photos/`** hold publication assets. The manuscript links to these.
 - **`images/cover.jpg`** is the marketing cover master. `images/cover.md` records its production and rights.
-- Use lowercase file names, a two-digit sequence, and a hyphen: `map-05.png`, `figure-02.svg`, `image-03.jpg`.
+- Use lowercase file names, a two-digit sequence, and a hyphen: `map-05.png`, `figure-02.png`, `image-03.jpg`.
 - The file name uses the display number, not the stable ID: `map-05.png` for `Map 5`.
 - Keep the editable master and the publication asset paired by name: `map-05.svg` in `source/` and `map-05.png` in `maps/`.
 - Do not put the final asset in `data/`. Data and assets have different lifecycles.

@@ -163,6 +163,6 @@ The separation of plan, state, evidence, and production is not unique to books. 
 
 [^ch01-epigraph]: Editorial check — replace this placeholder with a documented epigraph, its attribution, and a citation note at the researched stage.
 
-[^ch01-pandoc]: Pandoc, *Pandoc User’s Guide*, version 3.1.11.1, section on EPUB output. [Consulted text](https://pandoc.org/MANUAL.html). Accessed [actual date]. Used for: §3.1, the statement that Pandoc converts the Markdown source into EPUB, HTML, and print outputs. Limitations: the exact output depends on the installed Pandoc version and the project’s flags.
+[^ch01-pandoc]: Pandoc, *Pandoc User’s Guide*, version 3.1.11.1, section on EPUB output. [Consulted text](https://pandoc.org/MANUAL.html). Accessed November 29, 2026. Used for: §3.1, the statement that Pandoc converts the Markdown source into EPUB, HTML, and print outputs. Limitations: the exact output depends on the installed Pandoc version and the project’s flags.
 
-[^ch01-kdp]: Amazon, *Amazon Kindle Publishing Guidelines*, version 2026.3, §4.2. [Consulted text](https://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf). Accessed [actual date]. Used for: the chapter’s reference to KDP adding the marketing cover rather than requiring it in the manuscript. Limitations: KDP’s rules can change; recheck before upload.
+[^ch01-kdp]: Amazon, *Amazon Kindle Publishing Guidelines*, version 2026.3, §4.2. [Consulted text](https://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf). Accessed November 29, 2026. Used for: the chapter’s reference to KDP adding the marketing cover rather than requiring it in the manuscript. Limitations: KDP’s rules can change; recheck before upload.

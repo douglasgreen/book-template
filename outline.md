@@ -377,6 +377,8 @@ For a real book, start from [`docs/sizing.md`](docs/sizing.md) and `python3 tool
 | Front/back matter | — | 2 | Generated title page, rights, contents. |
 | **Total** | **4,375** | **14** | Demonstration only. |
 
+The demonstration scales the estimator's 10-page front/back allowance down to 2 pages for its seven files; a real book should use the 10-page default, or pass `--front-matter-pages` to record a different decision.
+
 The budget is a planning allowance, not a claim about the rendered PDF. The PDF includes notes, headings, and tables and may be longer. The demonstration's 18-page PDF is longer than the 14-page text allowance because the units are short, the headings are frequent, the front matter has its own pages, and the tables consume space; that is a property of a scaffold, not a reason to inflate the word targets. Recalibrate the measure on the first full-length chapter and reconcile the measured text length, excluding images and notes, with this table at release.
 
 ---

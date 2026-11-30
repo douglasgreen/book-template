@@ -42,7 +42,7 @@ Use separate book-wide sequences for maps, figures, and images. Number tables wi
 - **Maps, figures, images:** book-wide sequences: Map 1, Figure 1, Image 1.
 - **Tables:** per owning unit: Ch. 12, Table 1; App. B, Table 2.
 - **Stable IDs:** `ch08-map-01`, `ch16-figure-01`, `app-b-table-02`.
-- **Files:** lowercase, two-digit sequence, hyphen: `map-05.png`, `figure-02.svg`, `image-03.jpg`.
+- **Files:** lowercase, two-digit sequence, hyphen: `map-05.png`, `figure-02.png`, `image-03.jpg`.
 - **Folders:** editable masters in `images/source/`; publication assets in `images/maps/`, `images/figures/`, or `images/photos/`.
 - **References:** from `front/` or `back/`, use `../images/maps/map-05.png`; from `body/NN-part/`, use `../../images/maps/map-05.png`.
 

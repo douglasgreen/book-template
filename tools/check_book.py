@@ -1083,21 +1083,26 @@ class Checker:
             self.check_table_bold(doc, table)
 
     def find_caption(self, doc: Doc, table: Table) -> None:
-        for offset in range(0, 5):
-            index = table.end + offset
-            if index >= len(doc.lines):
-                break
+        index = table.end
+        limit = min(len(doc.lines), table.end + 12)
+        while index < limit:
             line = doc.lines[index].strip()
             if not line:
+                index += 1
                 continue
             match = re.match(r"^\*\*Caption\.\*\*", line)
-            number_match = re.search(r"Table\s+(\d+)", line)
             if match:
+                number_match = re.search(r"Table\s+(\d+)", line)
                 table.caption = line
                 table.caption_line = index + 1
                 if number_match:
                     table.number = int(number_match.group(1))
                 return
+            if re.match(r"^\*\*(?:Source|Notes?)\.\*\*", line, re.IGNORECASE):
+                index += 1
+                while index < limit and doc.lines[index].strip():
+                    index += 1
+                continue
             break
 
     def check_table_reference(self, doc: Doc, table: Table) -> None:
@@ -1273,6 +1278,28 @@ class Checker:
                         start,
                         f"citation note {key!r} has no 'Used for:' annotation",
                     )
+                if re.search(
+                    r"https?://(?:www\.)?example\.(?:com|org|net)\b",
+                    block,
+                    re.IGNORECASE,
+                ):
+                    self.add(
+                        "warning",
+                        "note-placeholder-url",
+                        doc.path,
+                        start,
+                        f"citation note {key!r} uses an example URL",
+                    )
+            if re.search(
+                r"\bAccessed\s+\[[^\]]*date[^\]]*\]", block, re.IGNORECASE
+            ):
+                self.add(
+                    "warning",
+                    "note-placeholder-date",
+                    doc.path,
+                    start,
+                    f"citation note {key!r} has a placeholder access date",
+                )
 
         common = set(doc.defs) & set(doc.refs)
         if not common:
