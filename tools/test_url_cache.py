@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/url_cache.py.
+"""Tests for tools/url_cache.py.
 
 Run with:
     python3 -m unittest discover -s tools -p 'test_*.py'
