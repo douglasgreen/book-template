@@ -33,6 +33,7 @@
 
 - **New book:** `README.md`, `outline.md`, `docs/writing-process.md`, [`docs/sizing.md`](docs/sizing.md), the [genre document](docs/genres/README.md).
 - **Drafting:** `docs/book-design.md`, `docs/style.md`, `docs/evidence.md`.
+- **Web research:** `python3 scripts/url_cache.py fetch "<url>"` before TinyFish; see §17.
 - **Tables:** `docs/data.md`, `docs/kindle.md` §8.
 - **Visuals:** `docs/visuals.md`, `docs/kindle.md` §7.
 - **Release:** `docs/kindle.md`, `docs/writing-process.md` Stage 9.
@@ -77,6 +78,8 @@
 │   ├── maps/
 │   ├── figures/
 │   └── photos/
+├── scripts/
+│   └── url_cache.py          # local URL-to-Markdown cache (see §17)
 ├── styles/
 │   ├── epub.css
 │   ├── html.css
@@ -98,6 +101,7 @@
 │   ├── epub-metadata.xml
 │   ├── epub_metadata.py
 │   └── table-accessibility.lua
+├── var/cache/urls/           # generated URL cache, gitignored
 └── build/                    # generated, not committed
 ```
 
@@ -127,10 +131,11 @@ The directories `images/source/`, `images/maps/`, `images/figures/`, and `images
 | `make html` | Builds a standalone browser proof. Includes the cover when it exists. |
 | `make clean` | Removes `build/`. |
 | `make all` | Builds EPUB, validates it with EPUBCheck, and builds PDF and HTML. If EPUBCheck is not installed, run `make epub pdf html`. |
+| `python3 scripts/url_cache.py fetch <url>` | Returns cached Markdown/text for a URL, or downloads, converts, caches, and returns it. See §17. |
 
 The output slug defaults to the repository directory name, slugified. Override it with `make BOOK=my-book epub`. The metadata title is separate; the slug is only the output file name.
 
-All outputs go to `build/`, which is gitignored. Do not commit generated files.
+Build outputs go to `build/`, which is gitignored. The URL cache writes to `var/cache/urls/`, also gitignored. Do not commit generated files.
 
 ---
 
@@ -146,6 +151,9 @@ All outputs go to `build/`, which is gitignored. Do not commit generated files.
 | **EPUBCheck** | Recommended | EPUB package validation. |
 | **ACE (`ace`)** | Recommended | EPUB accessibility check. |
 | **`lychee`** | Optional | External-link checking (`make linkcheck`). |
+| **`pdftotext` (poppler-utils)** | For URL cache | PDF text extraction for `scripts/url_cache.py`. |
+| **`antiword`** | Optional | Legacy `.doc` extraction for the URL cache; `catdoc` and LibreOffice are fallbacks. |
+| **`TINYFISH_API_KEY`** | Optional | TinyFish Fetch fallback for blocked or JavaScript-heavy pages. |
 | **Kindle Previewer 4** | Manual | Kindle conversion and visual checks. Windows/macOS, or use KDP Online Previewer. |
 | **`xmllint`, `pngcheck`** | Optional | Visual asset checks. |
 
@@ -543,3 +551,56 @@ The genre document should answer: which modules are required, what counts as evi
 - Do not present the sizing estimate as a measured page count or use it to overrule `make budget` and the PDF proof.
 - Do not delete a citation or a scholarly caveat to make the book look finished.
 - Do not commit secrets, restricted datasets, or third-party assets without a recorded rights basis.
+
+---
+
+## 17. Web research cache
+
+`scripts/url_cache.py` is a local URL cache for research. It converts HTML, PDF, DOC, DOCX, ODT, RTF, and EPUB into Markdown or plain text, stores the result under `var/cache/urls/pages/`, and indexes it in `var/cache/urls/manifest.json`. Manifest updates take an exclusive file lock and replace the JSON atomically, so parallel fetches do not corrupt the index. `var/cache/` is gitignored. The script uses only the Python standard library and Debian command-line converters.
+
+The cache saves repeated page hits and tokens. It is a working aid, not a source of truth: verify quotations, numbers, and time-sensitive claims against the live source, and record the access date in the note.
+
+### Setup
+
+```bash
+sudo apt update
+sudo apt install -y pandoc poppler-utils antiword
+# Optional legacy .doc fallbacks:
+sudo apt install -y catdoc libreoffice-writer-nogui
+export TINYFISH_API_KEY="..."
+```
+
+`pandoc` handles HTML, DOCX, ODT, RTF, and EPUB; `pdftotext` (`poppler-utils`) handles PDF; `antiword` handles legacy DOC. `catdoc` and LibreOffice are optional fallbacks. The TinyFish key is optional and is used only when direct HTTP or conversion fails, or when `--tinyfish` is passed.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `python3 scripts/url_cache.py fetch "<url>"` | Return the cached file path, or download, convert, cache, and return it. |
+| `python3 scripts/url_cache.py get "<url>"` | Cache-only lookup. Exits 0 on a hit and 1 on a miss. |
+| `python3 scripts/url_cache.py put "<url>"` | Save Markdown/text from stdin (or `--file`) as the cache entry. |
+| `python3 scripts/url_cache.py list` | List cached URLs. |
+| `python3 scripts/url_cache.py rm "<url>"` | Remove one entry. |
+
+Useful flags: `--content` prints the cached text, `--json` prints the manifest entry, `--max-age HOURS` rejects stale entries, `--refresh` re-fetches, and `--tinyfish` uses the TinyFish Fetch API directly. Set `URL_CACHE_DIR` to put the cache somewhere other than `var/cache/urls/`.
+
+URLs are normalized by lowercasing the scheme and host, adding a trailing slash when the path is empty, and dropping the fragment. Query strings are kept, so `?page=1` and `?page=2` are separate entries. Only `http` and `https` are accepted.
+
+### Web URL caching policy
+
+Before calling TinyFish `fetch_content` or browser tools on a specific URL:
+
+1. Run `python3 scripts/url_cache.py fetch "<url>"` through the shell.
+   - If it succeeds, read the returned file under `var/cache/urls/pages/` with the `read` tool instead of calling TinyFish.
+2. Use TinyFish only if the script fails (for example, a JavaScript-heavy SPA, a login wall, or an anti-bot block), or when you are doing discovery with TinyFish Search.
+3. Whenever you retrieve page content through TinyFish MCP, save the extracted content immediately:
+
+   ```bash
+   python3 scripts/url_cache.py put "<url>" --source tinyfish-mcp <<'EOF'
+   <markdown content>
+   EOF
+   ```
+
+   Save the full extracted body, not a summary. If the MCP result is a JSON envelope, save its extracted `text` field rather than the envelope. If the content contains a line equal to `EOF`, write it to a file and use `--file` instead.
+
+If `TINYFISH_API_KEY` is set, `fetch` falls back to the TinyFish Fetch API automatically when direct HTTP or conversion fails. Do not commit the key, the cached pages, or restricted/paywalled text; `var/cache/` is local and gitignored. The cache does not bypass logins or access controls; use pages you may lawfully read and cite.
