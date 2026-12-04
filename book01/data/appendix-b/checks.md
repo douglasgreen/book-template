@@ -21,7 +21,7 @@
 | Textual reference present | Check that the chapter cites Table 1 in the text. | Pass. |
 | Table width | Count columns. | 4, within the house standard. |
 | Table row count | Count body rows. | 5, within the house standard. |
-| Automated parity | Run `make check-data`. | Pass. |
+| Automated parity | Run `make check-data BOOK=book01`. | Pass. |
 
 ## Not run
 

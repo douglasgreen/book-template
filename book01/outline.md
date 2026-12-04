@@ -1,8 +1,8 @@
 # The Template Book — Book Outline
 
-**Status:** Demonstration plan. The repository ships with one part and one chapter so the build, checker, and document system can be exercised. Replace this outline with the real book's plan.
+**Status:** Demonstration plan. This book directory ships with one part and one chapter so the build, checker, and document system can be exercised. Replace this outline with the real book's plan.
 
-**Authority.** This file is the book plan. [`status.md`](status.md) is the current state. [`visuals.md`](visuals.md) is the visual register. The invariant process is [`docs/writing-process.md`](docs/writing-process.md).
+**Authority.** This file is the book plan. [`status.md`](status.md) is the current state. [`visuals.md`](visuals.md) is the visual register. The invariant process is [`docs/writing-process.md`](../docs/writing-process.md).
 
 **Contents.** [Overview](#1-book-overview) · [Structure](#2-structure-at-a-glance) · [Front matter](#3-front-matter) · [Parts and chapters](#4-parts-and-chapters) · [Back matter](#5-back-matter) · [Tables and data](#6-tables-and-data) · [Visuals](#7-visuals) · [Budget](#8-length-and-budget) · [Conventions](#9-conventions-and-terminology) · [Manifest](#10-manuscript-manifest)
 
@@ -26,7 +26,7 @@ Authors, editors, and writing agents who want a reusable system for a Kindle-fir
 
 - **Scope:** the writing and production system, not a subject-matter history.
 - **Cutoff:** the demonstration is current as of November 2026. A real book must record its own research cutoff and treat later events accordingly.
-- **Exclusions:** print-on-demand setup, marketing, and retailer-specific distribution beyond the KDP requirements in [`docs/kindle.md`](docs/kindle.md).
+- **Exclusions:** print-on-demand setup, marketing, and retailer-specific distribution beyond the KDP requirements in [`docs/kindle.md`](../docs/kindle.md).
 
 ### 1.5 Through-lines
 
@@ -39,7 +39,7 @@ Authors, editors, and writing agents who want a reusable system for a Kindle-fir
 
 ### 1.6 Genre
 
-General non-fiction demonstration. This sample uses the full generic module set to exercise the architecture. The demonstration intentionally links only the genre index, not a subject genre document, so `metadata.yaml` keeps the demonstration label. A real book chooses a genre document from [`docs/genres/`](docs/genres/README.md), names it here, and updates `metadata.yaml genre:` to match; the genre sets the required modules and the evidence and narrative rules.
+General non-fiction demonstration. This sample uses the full generic module set to exercise the architecture. The demonstration intentionally links only the genre index, not a subject genre document, so `metadata.yaml` keeps the demonstration label. A real book chooses a genre document from [`docs/genres/`](../docs/genres/README.md), names it here, and updates `metadata.yaml genre:` to match; the genre sets the required modules and the evidence and narrative rules.
 
 ---
 
@@ -47,7 +47,7 @@ General non-fiction demonstration. This sample uses the full generic module set 
 
 | Unit | File | Words | Text pages | Purpose |
 |---|---|---:|---:|---|
-| **Introduction** | [`front/00-introduction.md`](front/00-introduction.md) | 546 | 2 | State the template's problem, method, and route. |
+| **Introduction** | [`front/00-introduction.md`](front/00-introduction.md) | 550 | 2 | State the template's problem, method, and route. |
 | **Part 1 Introduction** | [`body/01-part/00-part-introduction.md`](body/01-part/00-part-introduction.md) | 297 | 1 | Frame the part and hand the reader to Chapter 1. |
 | **Chapter 1** | [`body/01-part/01-chapter-1.md`](body/01-part/01-chapter-1.md) | 2,270 | 5 | Demonstrate the chapter architecture and the linked records. |
 | **Part 1 Conclusion** | [`body/01-part/02-part-conclusion.md`](body/01-part/02-part-conclusion.md) | 219 | 1 | Harvest the part's insight and hand the reader to the back matter. |
@@ -55,7 +55,7 @@ General non-fiction demonstration. This sample uses the full generic module set 
 | **Appendix B** | [`back/01-appendix-b.md`](back/01-appendix-b.md) | 289 | 1 | Show a data table backed by a `data/` record. |
 | **Glossary** | [`back/02-glossary.md`](back/02-glossary.md) | 290 | 1 | Define the system's terms as named back matter. |
 | **Front/back matter** | Generated | — | 2 | Title page, rights, contents. |
-| **Total** | — | 4,375 | 14 | Demonstration only, not a publication target. |
+| **Total** | — | 4,379 | 14 | Demonstration only, not a publication target. |
 
 The demonstration has one part and one chapter. A real book has one to twelve parts and one to fifty chapters. Part divisions are mandatory: every chapter lives in `body/NN-part/`, even when the book has only one part. A part holds at least one chapter. A part introduction and a part conclusion are optional, but a part with neither is a silent grouping that does not appear in the book's table of contents.
 
@@ -335,7 +335,7 @@ At least one appendix is required. Choose at most one works list.
 
 **Word target:** 290.
 
-A real book chooses its own appendices. Common appendix types are documents, data tables, maps and gazetteer, chronology, historiography, methodology, and exercises. A glossary, works list, further-reading guide, and HTML index are named back matter. Every appendix must contain the material it promises. Use the [sizing type menu](docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
+A real book chooses its own appendices. Common appendix types are documents, data tables, maps and gazetteer, chronology, historiography, methodology, and exercises. A glossary, works list, further-reading guide, and HTML index are named back matter. Every appendix must contain the material it promises. Use the [sizing type menu](../docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](../docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
 
 ---
 
@@ -347,7 +347,7 @@ A real book chooses its own appendices. Common appendix types are documents, dat
 | **App. B, Table 1** | Appendix B | File names and note-key prefixes follow a stable convention. | [`data/appendix-b/`](data/appendix-b/README.md) | Demonstration |
 | **Glossary, Table 1** | Glossary | The system's terms have precise meanings. | `docs/` glossary (no external dataset) | Planned |
 
-Every display table has an owner, a claim, a caption, a source line, and a textual reference. A table backed by external data has a `data/<owner>/` record following [`docs/data.md`](docs/data.md). A table that summarizes the book's own rules does not need an external dataset, but it still needs a source line.
+Every display table has an owner, a claim, a caption, a source line, and a textual reference. A table backed by external data has a `data/<owner>/` record following [`docs/data.md`](../docs/data.md). A table that summarizes the book's own rules does not need an external dataset, but it still needs a source line.
 
 ---
 
@@ -355,19 +355,19 @@ Every display table has an owner, a claim, a caption, a source line, and a textu
 
 The demonstration registers no maps, figures, or images. [`visuals.md`](visuals.md) contains the register and the template row. The marketing cover is recorded separately in [`images/cover.md`](images/cover.md) and is not an interior visual.
 
-A real book records every visual in `visuals.md` before it is promised in a part, chapter, appendix, or named back-matter file. The six-question test in [`docs/visuals.md`](docs/visuals.md#2-does-the-visual-earn-its-place) decides whether an argument needs a visual or a table.
+A real book records every visual in `visuals.md` before it is promised in a part, chapter, appendix, or named back-matter file. The six-question test in [`docs/visuals.md`](../docs/visuals.md#2-does-the-visual-earn-its-place) decides whether an argument needs a visual or a table.
 
 ---
 
 ## 8. Length and budget
 
-**Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages are a planning allowance, not a PDF page count: each line is `ceil(body words ÷ 500)`, and the total is the sum of the rounded lines plus the fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Run `make budget` to compare the checker count with this table; `make budget-check` fails on drift.
+**Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages are a planning allowance, not a PDF page count: each line is `ceil(body words ÷ 500)`, and the total is the sum of the rounded lines plus the fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Run `make budget BOOK=book01` to compare the checker count with this table; `make budget-check BOOK=book01` fails on drift.
 
-For a real book, start from [`docs/sizing.md`](docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count, part count, appendix types, and named back matter; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. The estimator models part framing at 2 pages (1,000 words) per part introduction and 1 page (500 words) per part conclusion by default, and it derives about one part per four chapters unless `--parts` is given. Add a `Preface` row and pass `--preface-pages` if the book uses one. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
+For a real book, start from [`docs/sizing.md`](../docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count, part count, appendix types, and named back matter; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. The estimator models part framing at 2 pages (1,000 words) per part introduction and 1 page (500 words) per part conclusion by default, and it derives about one part per four chapters unless `--parts` is given. Add a `Preface` row and pass `--preface-pages` if the book uses one. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
 
 | Component | Words | Text pages | Notes |
 |---|---:|---:|---|
-| Introduction | 546 | 2 | 546 ÷ 500 = 1.09, rounded up to 2. |
+| Introduction | 550 | 2 | 550 ÷ 500 = 1.10, rounded up to 2. |
 | Part 1 Introduction | 297 | 1 | — |
 | Chapter 1 | 2,270 | 5 | 2,270 ÷ 500 = 4.54, rounded up to 5. |
 | Part 1 Conclusion | 219 | 1 | — |
@@ -375,7 +375,7 @@ For a real book, start from [`docs/sizing.md`](docs/sizing.md) and `python3 tool
 | Appendix B | 289 | 1 | — |
 | Glossary | 290 | 1 | Named back matter, not an appendix. |
 | Front/back matter | — | 2 | Generated title page, rights, contents. |
-| **Total** | **4,375** | **14** | Demonstration only. |
+| **Total** | **4,379** | **14** | Demonstration only. |
 
 The demonstration scales the estimator's 10-page front/back allowance down to 2 pages for its seven files; a real book should use the 10-page default, or pass `--front-matter-pages` to record a different decision.
 
@@ -413,7 +413,7 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 
 ### 9.3 Genre document
 
-Choose the genre document from [`docs/genres/`](docs/genres/README.md) and name it here, with the modules it requires. For a new genre, copy the closest existing document and replace the genre-specific sections. Do not edit an existing genre document to serve a different genre.
+Choose the genre document from [`docs/genres/`](../docs/genres/README.md) and name it here, with the modules it requires. For a new genre, copy the closest existing document and replace the genre-specific sections. Do not edit an existing genre document to serve a different genre.
 
 ### 9.4 Book-wide decisions
 

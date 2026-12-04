@@ -1,6 +1,6 @@
 # Images
 
-This directory holds the cover and the book's visual assets. The visual system is in [`docs/visuals.md`](../docs/visuals.md); this file is the directory guide.
+This directory holds the cover and the book's visual assets. The visual system is in [`docs/visuals.md`](../../docs/visuals.md); this file is the directory guide.
 
 ## Layout
 
@@ -28,13 +28,13 @@ Create `source/`, `maps/`, `figures/`, and `photos/` when the first asset needs 
 - The marketing cover master is `images/cover.jpg`; the production record is `images/cover.md`.
 - The cover is not an interior visual and is not counted in `visuals.md`.
 - The KDP EPUB omits the cover; KDP adds the marketing cover during title setup.
-- `make epub-with-cover` embeds the cover for wide distribution.
-- `make html` and `make pdf` include a cover page when `images/cover.jpg` exists. The alt text comes from `metadata.yaml` (`cover-image-alt`).
+- `make epub-with-cover BOOK=book01` embeds the cover for wide distribution.
+- `make html BOOK=book01` and `make pdf BOOK=book01` include a cover page when `images/cover.jpg` exists. The alt text comes from `metadata.yaml` (`cover-image-alt`).
 - The template ships without a cover so the EPUB and proofs build on a clean checkout.
 
 ## Adding a visual
 
-1. Apply the six-question test in [`docs/visuals.md`](../docs/visuals.md#2-does-the-visual-earn-its-place).
+1. Apply the six-question test in [`docs/visuals.md`](../../docs/visuals.md#2-does-the-visual-earn-its-place).
 2. Add a row to [`visuals.md`](../visuals.md) with the ID, display number, owner, claim, source, rights, asset path, caption, alt text, and status.
 3. Put the editable master in `source/` and the publication asset in `maps/`, `figures/`, or `photos/`.
 4. Add the HTML figure block to the part, chapter, appendix, or back-matter file with the caption, source line, credit, and alt text.

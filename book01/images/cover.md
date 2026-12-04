@@ -36,17 +36,17 @@ Add `cover.jpg` to this directory and fill in this record before release.
 
 ## Build derivative
 
-`make cover` writes an 80% JPEG derivative to `build/images/cover.jpg`. It is used for the PDF and HTML proofs, the with-cover EPUB, and a strict 5 MB fallback. The 100% master is the KDP marketing-cover upload.
+`make cover BOOK=book01` writes an 80% JPEG derivative to `build/book01/images/cover.jpg`. It is used for the PDF and HTML proofs, the with-cover EPUB, and a strict 5 MB fallback. The 100% master is the KDP marketing-cover upload.
 
-- **Quality:** 80 (override with `make COVER_QUALITY=85 cover`)
+- **Quality:** 80 (override with `make COVER_QUALITY=85 cover BOOK=book01`)
 - **Dimensions and density:** 1,600 × 2,560 pixels at 300 PPI
 - **Metadata:** stripped
 - **Not committed:** `build/` is disposable
 
 ## EPUB policy
 
-- `make epub` produces the KDP EPUB **without** a cover. KDP adds the marketing cover during title setup.
-- `make epub-with-cover` produces a separate wide-distribution EPUB with the cover.
+- `make epub BOOK=book01` produces the KDP EPUB **without** a cover. KDP adds the marketing cover during title setup.
+- `make epub-with-cover BOOK=book01` produces a separate wide-distribution EPUB with the cover.
 - The cover alt text comes from `metadata.yaml` (`cover-image-alt`) for the HTML and PDF proofs. Verify the with-cover EPUB's cover document has usable alt text or a following title page.
 
 ## Rights and disclosure

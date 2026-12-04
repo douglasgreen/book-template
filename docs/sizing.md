@@ -8,6 +8,8 @@
 
 **Related documents.** [Book design](book-design.md#7-length-and-budget) · [Writing process](writing-process.md#4-stage-1--plan-the-book) · [Genre conventions](genres/README.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md#23-package-limits)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [What the estimate is](#1-what-the-estimate-is) · [Calibration](#2-calibration) · [The estimator](#3-the-estimator) · [Appendix type menu](#4-appendix-type-menu) · [Types by genre](#5-appendix-types-by-genre) · [Working backward](#6-working-backward-from-a-page-goal) · [Using the estimate](#7-using-the-estimate-in-this-repository) · [Limits](#8-limits-and-caveats) · [Checklist](#9-checklist)
 
 ---
@@ -20,7 +22,7 @@ It uses the same three measures as the rest of the system:
 
 | Measure | What it counts | How this document uses it |
 |---|---|---|
-| **Body words** | Prose, headings, table cells, table captions, and table source/notes lines. Excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code. | The word estimate. The same count is produced by `tools/check_book.py` and read by `make budget`. |
+| **Body words** | Prose, headings, table cells, table captions, and table source/notes lines. Excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code. | The word estimate. The same count is produced by `tools/check_book.py` and read by `make budget BOOK=bookNN`. |
 | **Text pages** | A planning allowance: `ceil(body words ÷ words per page)` per unit, plus a fixed front/back-matter allowance. Notes, images, image captions, and code are outside it. | The page estimate. |
 | **Total pages** | The finished volume: text pages plus the space taken by notes, images, captions, and tables in the actual layout. | A PDF proof, measured after layout. Not estimated here. |
 
@@ -156,7 +158,7 @@ python3 tools/estimate_book.py --markdown
 python3 tools/estimate_book.py --types
 ```
 
-`make sizing` runs the default estimate; `SIZING_ARGS` passes options through Make. The tool is standalone: it needs only Python 3.9+ and reads no repository file, so the same script can be copied into a new book repository. It uses the configured words-per-page measure and the `ceil` rule described above.
+`make sizing` runs the default estimate; `SIZING_ARGS` passes options through Make. The tool is standalone: it needs only Python 3.9+ and reads no repository file, so the same script can scaffold or size any book directory in the series. It uses the configured words-per-page measure and the `ceil` rule described above.
 
 ### 3.4 Options
 
@@ -348,15 +350,15 @@ The page totals include part framing, three appendices, and 10 front/back pages.
 
 ---
 
-## 7. Using the estimate in this repository
+## 7. Using the estimate in a book directory
 
 1. **Fix the part count, chapter count, appendix types, and back-matter set first.** The estimate is only as good as the plan. A chapter that will be split into two is two chapters.
 2. **Run the estimator.** Use `--chapters`, `--parts`, `--appendices`, `--back-matter`, `--introduction-pages`, and, if the book uses one, `--preface-pages` to match the plan. Use `--target-pages` if the page goal comes first.
-3. **Paste the markdown table into `outline.md` §8.** `--markdown` writes aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows, which `tools/check_budget.py` accepts when no individual rows for those groups are present. Keep the measure line: “500 words per text page,” or the measure you passed to `--words-per-page`. If the book uses the optional preface, keep its row; the budget checker maps `Preface` to `front/*-preface.md`.
-4. **Keep the outline authoritative.** The generated table is a starting plan. Replace aggregate rows with individual rows when the draft makes that useful, but do not keep both: the checker warns about a duplicate aggregate.
-5. **Run `make budget`.** It compares the checker's body-word count with the outline table and computes text pages line by line. `make budget-check` fails on drift at release. Before the units are seeded, the aggregate rows have no files to compare and the checker reports `budget-aggregate-empty`; that is a planning-stage warning, not a sizing failure. After the units exist, every manuscript file must be mapped or the checker reports `budget-file-unmapped`.
-6. **Reconcile with the proof.** Text pages exclude notes, images, captions, and code; the PDF sets them, and its length can differ in either direction. Run `make pdf`, measure the text length, and record the difference. Do not report the estimate as the measured length.
-7. **Update coupled records.** When the part count, chapter count, appendix set, back-matter set, or measure changes, update `outline.md`, `status.md`, and the affected unit entries in the same change.
+3. **Paste the markdown table into the book's `outline.md` §8.** `--markdown` writes aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows, which `tools/check_budget.py` accepts when no individual rows for those groups are present. Keep the measure line: “500 words per text page,” or the measure you passed to `--words-per-page`. If the book uses the optional preface, keep its row; the budget checker maps `Preface` to `front/*-preface.md`.
+4. **Keep the book's outline authoritative.** The generated table is a starting plan. Replace aggregate rows with individual rows when the draft makes that useful, but do not keep both: the checker warns about a duplicate aggregate.
+5. **Run `make budget BOOK=bookNN`.** It compares the checker's body-word count with the outline table and computes text pages line by line. `make budget-check BOOK=bookNN` fails on drift at release. Before the units are seeded, the aggregate rows have no files to compare and the checker reports `budget-aggregate-empty`; that is a planning-stage warning, not a sizing failure. After the units exist, every manuscript file must be mapped or the checker reports `budget-file-unmapped`.
+6. **Reconcile with the proof.** Text pages exclude notes, images, captions, and code; the PDF sets them, and its length can differ in either direction. Run `make pdf BOOK=bookNN`, measure the text length, and record the difference. Do not report the estimate as the measured length.
+7. **Update coupled records.** When the part count, chapter count, appendix set, back-matter set, or measure changes, update the book's `outline.md`, `status.md`, and the affected unit entries in the same change.
 
 The estimator does not read `outline.md`, and `check_budget.py` does not run the estimator. That separation is deliberate: the plan is a human decision, the checker compares the draft with the plan, and the PDF measures the result.
 
@@ -372,7 +374,7 @@ The estimator does not read `outline.md`, and `check_budget.py` does not run the
 - **Notes and images stay outside the count.** Notes scale with claims, not pages. Images and captions take space in the proof. Budget them separately.
 - **The 500-word page is a convention.** The source measured about 496 words per page in the footnote-free PDF. That is close enough for planning, not for a page guarantee.
 - **Chapter targets drive the spread.** Pick a target deliberately. Do not treat the 18-page default as a quota or the 7,100–10,800 interval as a license to write a 22-page chapter without a reason.
-- **The estimate is not the acceptance check.** `make budget` and the measured PDF are. An estimate that reconciles with nothing is a guess with a table around it.
+- **The estimate is not the acceptance check.** `make budget BOOK=bookNN` and the measured PDF are. An estimate that reconciles with nothing is a guess with a table around it.
 - **Front/back matter is a fixed allowance.** The 10 pages cover generated title, rights, and contents pages. A book with acknowledgments or other generated back matter may need more; pass `--front-matter-pages` and record the decision. An optional preface is a manuscript unit, not generated front matter: add it with `--preface-pages` and keep its own budget row. A glossary or HTML index is named back matter, not an appendix.
 - **The hard caps are structural.** The checker and estimator allow at most 12 parts and 50 chapters. Do not raise the caps without changing the build, the checker, and the documentation together.
 
@@ -386,9 +388,9 @@ The estimator does not read `outline.md`, and `check_budget.py` does not run the
 - [ ] The estimator has been run with the planned values, and the output is in `outline.md` §8.
 - [ ] The measure line states 500 body words per text page, or the calibrated replacement.
 - [ ] The budget table uses one form: aggregate rows or individual rows, not both, for each group.
-- [ ] Every manuscript file is mapped to a budget row; `make budget-check` reports no `budget-file-unmapped`.
+- [ ] Every manuscript file is mapped to a budget row; `make budget-check BOOK=bookNN` reports no `budget-file-unmapped`.
 - [ ] Appendix and back-matter types match the genre and the outline; no unit is added to fill a quota.
 - [ ] Notes, images, captions, tables, and code are budgeted separately from text pages.
-- [ ] `make budget` passes or every drift is explained; `make budget-check` passes at release.
+- [ ] `make budget BOOK=bookNN` passes or every drift is explained; `make budget-check BOOK=bookNN` passes at release.
 - [ ] The PDF proof has been measured, and the difference from the text-page allowance is recorded.
 - [ ] The estimate and its caveats are not presented as a guarantee.

@@ -8,6 +8,8 @@
 
 **Related documents.** [Book design](book-design.md) · [Data](data.md) · [Evidence](evidence.md) · [Kindle requirements](kindle.md) · [Writing process](writing-process.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [Principles](#1-principles) · [Decision test](#2-does-the-visual-earn-its-place) · [Register](#3-the-visual-register) · [Numbering and files](#4-numbering-and-file-layout) · [Design standards](#5-visual-design-standards) · [Production](#6-production-pipeline) · [Captions and alt](#7-captions-source-lines-and-alt-text) · [Rights](#8-rights-and-provenance) · [QA](#9-quality-assurance) · [Checklist](#10-visual-checklist)
 
 ---
@@ -53,7 +55,7 @@ A conversion is successful only if the chapter's argument survives. If you canno
 
 ## 3. The visual register
 
-The book-specific register is [`visuals.md`](../visuals.md) in the repository root. The outline records which chapter needs which visual; the register records the production and rights state. The marketing cover is not an interior visual: it is recorded in [`images/cover.md`](../images/cover.md) and is excluded from the register and its counts.
+The book-specific register is each book's `bookNN/visuals.md`; the demonstration is [`book01/visuals.md`](../book01/visuals.md). The outline records which chapter needs which visual; the register records the production and rights state. The marketing cover is not an interior visual: it is recorded in the book's `images/cover.md` (for example, [`book01/images/cover.md`](../book01/images/cover.md)) and is excluded from the register and its counts.
 
 ### Required fields
 
@@ -341,7 +343,7 @@ View the publication asset at 3.5 inches wide, in grayscale, at the reader's def
 - **Alt test:** the alt text describes the subject and scope in 140 characters or fewer.
 - **File test:** PNG or JPEG; sRGB; 8-bit; no alpha; 300 PPI metadata; 1,600 px wide or 2,400 px for dense labels; within the file-size target.
 - **Render test:** the asset resolves in EPUB, HTML, and PDF; the image is not cropped; the caption and source line stay attached.
-- **Integration test:** the chapter cites the visual by number; the number exists in `visuals.md`; the caption and alt text match the register. `make check` verifies the asset path, alt presence and length, register presence, alt-text parity, and outline/register ID parity; the display number and caption remain a manual review.
+- **Integration test:** the chapter cites the visual by number; the number exists in `visuals.md`; the caption and alt text match the register. `make check BOOK=bookNN` verifies the asset path, alt presence and length, register presence, alt-text parity, and outline/register ID parity; the display number and caption remain a manual review.
 
 ### Output commands
 
@@ -358,7 +360,7 @@ xmllint --noout images/source/map-05.svg
 grep -E '<image|sodipodi:|inkscape:|<script|xlink:href' images/source/map-05.svg || true
 ```
 
-`make imagecheck` runs the ImageMagick probe over the publication folders, reports the file size and the effective PPI at 3.5 inches, and uses `pngcheck` on PNGs when it is installed. It is a convenience check; it does not replace the 3.5-inch and grayscale visual review.
+`make imagecheck BOOK=bookNN` runs the ImageMagick probe over the publication folders, reports the file size and the effective PPI at 3.5 inches, and uses `pngcheck` on PNGs when it is installed. It is a convenience check; it does not replace the 3.5-inch and grayscale visual review.
 
 ---
 

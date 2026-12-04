@@ -28,7 +28,7 @@ The demonstration includes the contract and exceptions record so the full workfl
 
 ## Schema
 
-The ledger uses the fields in [`docs/data.md`](../../docs/data.md#4-ledger-schema). The cell file uses the fields in [`docs/data.md`](../../docs/data.md#5-cell-schema). The key fields for this dataset are:
+The ledger uses the fields in [`docs/data.md`](../../../docs/data.md#4-ledger-schema). The cell file uses the fields in [`docs/data.md`](../../../docs/data.md#5-cell-schema). The key fields for this dataset are:
 
 - `row_id`: `t01-01` through `t01-05`.
 - `column_id`: `unit`, `file_pattern`, `note_prefix`, `example`.
@@ -43,7 +43,7 @@ The ledger uses the fields in [`docs/data.md`](../../docs/data.md#4-ledger-schem
 3. Check that every cell has a non-empty `value`.
 4. Check that every `source_key` resolves to `app-b-conventions`.
 5. Confirm that the manuscript table has the same five rows and four columns.
-6. Run the checks in `checks.md` and `make check-data`.
+6. Run the checks in `checks.md` and `make check-data BOOK=book01`.
 
 ## What this dataset demonstrates
 

@@ -8,6 +8,8 @@
 
 **Related documents.** [Book design](book-design.md) · [Sizing](sizing.md) · [Evidence](evidence.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [Principles](#1-principles) · [Stage map](#2-stage-map) · [Setup](#3-stage-0--set-up-the-book) · [Plan](#4-stage-1--plan-the-book) · [Seed](#5-stage-2--seed-every-manuscript-file) · [Research](#6-stage-3--research-each-unit) · [Draft](#7-stage-4--draft-the-prose) · [Data](#8-stage-5--build-the-data-tables) · [Visuals](#9-stage-6--produce-the-visuals) · [Check](#10-stage-7--check-each-unit) · [Integrate](#11-stage-8--integrate-the-book) · [Release](#12-stage-9--build-and-release) · [Status](#13-status-vocabulary) · [Scope](#14-scope-discipline-and-reporting) · [Acceptance](#15-whole-book-acceptance-checklist)
 
 ---
@@ -29,7 +31,7 @@
 
 | Stage | Name | Primary output | Can run alongside | Gate to leave the stage |
 |---:|---|---|---|---|
-| **0** | Set up the book | Configured repository: `metadata.yaml`, `README.md`, `outline.md`, `status.md`, `visuals.md` | — | The project has a title, author, genre, and an empty but valid plan. |
+| **0** | Set up the book | Configured book directory: `metadata.yaml`, `README.md`, `outline.md`, `status.md`, `visuals.md` | — | The book has a title, author, genre, and an empty but valid plan. |
 | **1** | Plan the book | Complete `outline.md`, skeleton `status.md`, initial `visuals.md` | — | Every manuscript file has an outline entry; the part count, chapter count, appendices, named back matter, visual program, data program, and budget reconcile. |
 | **2** | Seed every manuscript file | Optional `front/00-preface.md`, `front/00-introduction.md` (or `01-introduction.md`), every `body/NN-part/` directory with its chapters and optional framing, appendices, and named back matter in `back/` | — | Every file exists, contains its own outline entry, and passes structural checks. |
 | **3** | Research each unit | Researched outline with an evidence trail in each manuscript file | 5, 6 | Every substantive claim has a named citation note; quotations have editions and locators; gaps are marked. |
@@ -46,25 +48,27 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 
 ## 3. Stage 0 — Set up the book
 
-**Purpose.** Turn a copy of the template into a specific book project without touching the invariant documents in `docs/`.
+**Purpose.** Create one book directory inside the series without touching the
+invariant documents in `docs/`.
 
 **Do:**
 
-1. Copy the template repository to a new directory named for the book.
-2. Update `metadata.yaml`: title, subtitle, author, rights, language, genre, and `cover-image-alt`.
-3. Replace the demonstration text in `README.md` with a short overview of the book and links to its book-specific documents.
-4. Choose a genre document from the [genre index](genres/README.md) or write a new `docs/genres/<genre>.md` from the closest model. Record the choice in `outline.md`.
-5. Fill the book-specific header of `outline.md`: guiding question, thesis, audience, scope, research cutoff, and through-lines.
-6. Create the initial `status.md` and `visuals.md` from their templates.
+1. From the repository root, create the book directory with `make new-book BOOK=bookNN`, or copy `book01/` to the next free `bookNN/` name and reset its records.
+2. Update `bookNN/metadata.yaml`: title, subtitle, author, rights, language, genre, and `cover-image-alt`.
+3. Replace the demonstration text in `bookNN/README.md` with a short overview of the book and links to its book-specific documents.
+4. Choose a genre document from the [genre index](genres/README.md) or write a new `docs/genres/<genre>.md` from the closest model. Record the choice in the book's `outline.md`.
+5. Fill the book-specific header of `bookNN/outline.md`: guiding question, thesis, audience, scope, research cutoff, and through-lines.
+6. Create the initial `bookNN/status.md` and `bookNN/visuals.md` from their templates.
 7. Replace the demonstration manuscript when the real outline is ready. Do not edit `docs/`, `AGENTS.md`, `styles/`, or `tools/` to fit one book unless the system itself needs to change.
+8. Add the book to the series table in [`README.md`](../README.md).
 
-**Exit check.** The repository has a title, author, genre, and a plan that is ready to be filled. The invariant documents are unchanged.
+**Exit check.** The book directory has a title, author, genre, and a plan that is ready to be filled. The invariant documents are unchanged.
 
 ---
 
 ## 4. Stage 1 — Plan the book
 
-**Purpose.** Write the complete book plan in [`outline.md`](../outline.md) before creating manuscript files.
+**Purpose.** Write the complete book plan in the book's `outline.md` (for example, [`book01/outline.md`](../book01/outline.md)) before creating manuscript files.
 
 **Do:** Fill every required section of the outline.
 
@@ -75,7 +79,7 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 5. **Introduction entry.** Purpose, contents, method, sources and silences, language and periodization, reader's route, and page target.
 6. **Appendix entries.** Purpose, contents, data or visual dependencies, and page target. Name every promised document, dataset, map, or table; do not promise a category. Name the [sizing key](sizing.md#4-appendix-type-menu) so the appendix program can be estimated. A glossary, works list, further-reading guide, or index is a named back-matter entry, not an appendix.
 7. **Back-matter entries.** Purpose, contents, and page target for the glossary, bibliography, references, further reading, afterword, or index, if used. Name the [sizing key](sizing.md#4-appendix-type-menu) and choose at most one works-list form.
-8. **Visual register.** Create the initial rows in [`visuals.md`](../visuals.md) for every planned map, figure, and image.
+8. **Visual register.** Create the initial rows in the book's [`visuals.md`](../book01/visuals.md) for every planned map, figure, and image.
 9. **Data register.** List every display table and the `data/<owner>/` directory that will support it.
 10. **Budget.** Allocate words and text pages; state the words-per-page measure and how it was calibrated. Start from [sizing](sizing.md) and `python3 tools/estimate_book.py` with the planned part count, chapter count, appendix types, and back-matter set, or use `--target-pages` to solve for the chapter count. Include an optional preface with `--preface-pages`; it is a manuscript unit, not part of the 10-page front/back allowance. Paste the `--markdown` table into `outline.md` §8, then adjust it to the plan. Text pages are `ceil(body words ÷ measure)` per line, summed, plus fixed front/back matter. Exclude images, captions, and notes from the text-page count.
 11. **Conventions.** Book-specific names, terms, date systems, units, translation and calendar policies, index policy, answer-key policy, and any genre choices that differ from the default.
@@ -94,13 +98,13 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 
 1. Create the optional preface and Introduction in `front/`, every `body/NN-part/` directory with its chapters and optional part framing, every appendix and named back-matter file in `back/`, using the stable names in [book design](book-design.md#8-files-and-naming). A preface is `front/00-preface.md`; when it is present, the Introduction is `front/01-introduction.md`.
 2. Copy each unit's own outline entry into its file. Include the title, scope, provisional claim, planned sections, opening, feature, debate, visuals, data, and hand-off.
-3. Add the chapter architecture headings selected in the outline. Leave the prose as notes or placeholders; do not replace the plan with a generic template. For a practical genre, use the practical chapter template in [outline §4.3](../outline.md#45-template-for-a-practical-chapter), not the academic debate and study-question modules.
+3. Add the chapter architecture headings selected in the outline. Leave the prose as notes or placeholders; do not replace the plan with a generic template. For a practical genre, use the practical chapter template in [outline §4.5](../book01/outline.md#45-template-for-a-practical-chapter), not the academic debate and study-question modules.
 4. Add one row per file to `status.md` with status `seeded`.
-5. Run `make check` and resolve structural errors and warnings.
+5. Run `make check BOOK=bookNN` and resolve structural errors and warnings.
 
 **Do not:** Expand one chapter into prose while the others are still missing. Do not rename files to repair a citation; repair the citation.
 
-**Exit check.** Every file exists, contains its own outline entry, is non-empty, and passes `make check --strict`. The outline, status record, and file manifest agree.
+**Exit check.** Every file exists, contains its own outline entry, is non-empty, and passes `make check BOOK=bookNN`. The outline, status record, and file manifest agree.
 
 ---
 
@@ -155,9 +159,9 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 4. Run the arithmetic and cross-table checks. Record results in `checks.md`.
 5. Draft the manuscript table from the verified data. Do not retype values by hand.
 6. Add the caption, source line, and notes. Test the table at the Kindle font size described in [Kindle requirements](kindle.md#8-tables).
-7. Run `make check-data`; update `status.md` and the outline's table register.
+7. Run `make check-data BOOK=bookNN`; update `status.md` and the outline's table register.
 
-**Exit check.** Every printed cell, including every row label, is `verified` or explicitly `n.a.` or `not_applicable`; no blank cells; every source key resolves; `make check-data` passes; the table fits the display constraints or is split into panels.
+**Exit check.** Every printed cell, including every row label, is `verified` or explicitly `n.a.` or `not_applicable`; no blank cells; every source key resolves; `make check-data BOOK=bookNN` passes; the table fits the display constraints or is split into panels.
 
 ---
 
@@ -168,7 +172,7 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 **Do:**
 
 1. Read [visuals](visuals.md) and apply the six-question test before drawing anything.
-2. Add or update the register row in [`visuals.md`](../visuals.md): ID, display number, owner, claim, coverage, source, rights, caption, alt text, status.
+2. Add or update the register row in the book's [`visuals.md`](../book01/visuals.md): ID, display number, owner, claim, coverage, source, rights, caption, alt text, status.
 3. Acquire and record the source. Do not put restricted data in the repository.
 4. Produce an editable master and a publication asset. Use deterministic cartography or charting, not a generative image model, for historical maps and data charts.
 5. Put the caption, source line, credit, and alt text in HTML, not inside the image.
@@ -209,7 +213,7 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 3. Check the part introductions and conclusions against the chapters they frame; Appendix A's excerpts against the cited editions; Appendix B's tables against the data records and every textual reference; a maps or gazetteer appendix against the visual register and actual assets; a chronology against the chapter dates; a further-reading back-matter file against the works the book discusses; and the glossary against the terms actually used.
 4. Read the openings, roadmaps, summaries, closing notes, and bridges in sequence. Match each bridge to the next opening.
 5. Confirm that the Introduction's stated method and language conventions match the manuscript.
-6. Rerun `make check --strict`, `make check-data`, the unit checks affected by integration edits, and the build.
+6. Rerun `make check BOOK=bookNN`, `make check-data BOOK=bookNN`, the unit checks affected by integration edits, and the build.
 
 **Exit check.** Boundaries and appendices agree; the registers and status records are current; all affected checks have been rerun after integration edits.
 
@@ -221,14 +225,14 @@ Stages 5 and 6 can run in parallel with research and drafting, but their outputs
 
 **Do:**
 
-1. Run `make check`, `make check-data`, `make budget-check`, and `make test`.
-2. Build the EPUB with `make epub`. Build the with-cover edition with `make epub-with-cover` only when a cover exists.
-3. Validate both editions with `make epubcheck` and `make epubcheck-with-cover`. Run `make ace` when ACE is installed and reconcile the report with `tools/epub-metadata.xml` and the KDP accessibility answers.
-4. Build the PDF and HTML proofs with `make pdf` and `make html`; inspect representative pages and known difficult passages. Verify that table captions render as `<caption>` and leading cells as row headers.
-5. Run the Kindle-specific checks in [Kindle requirements](kindle.md#11-quality-assurance-and-the-release-gate) on a supported machine or in KDP Online Previewer. EPUBCheck is necessary but not sufficient. Run `make linkcheck` when the link-checking tool is installed.
+1. Run `make check BOOK=bookNN`, `make check-data BOOK=bookNN`, `make budget-check BOOK=bookNN`, and `make test`.
+2. Build the EPUB with `make epub BOOK=bookNN`. Build the with-cover edition with `make epub-with-cover BOOK=bookNN` only when a cover exists.
+3. Validate both editions with `make epubcheck BOOK=bookNN` and `make epubcheck-with-cover BOOK=bookNN`. Run `make ace BOOK=bookNN` when ACE is installed and reconcile the report with `tools/epub-metadata.xml` and the KDP accessibility answers.
+4. Build the PDF and HTML proofs with `make pdf BOOK=bookNN` and `make html BOOK=bookNN`; inspect representative pages and known difficult passages. Verify that table captions render as `<caption>` and leading cells as row headers.
+5. Run the Kindle-specific checks in [Kindle requirements](kindle.md#11-quality-assurance-and-the-release-gate) on a supported machine or in KDP Online Previewer. EPUBCheck is necessary but not sufficient. Run `make linkcheck BOOK=bookNN` when the link-checking tool is installed.
 6. Prepare the KDP metadata: title, subtitle, description, keywords, categories, language, AI disclosure, and publishing-rights selection. Follow [Kindle requirements](kindle.md#5-metadata-and-title-setup).
 7. Recheck the KDP source pages and record the date in `status.md` and `docs/kindle.md` if it changes.
-8. Reconcile the measured text length, excluding images and notes, with the budget and the [sizing](sizing.md) estimate. Run `make budget` and recheck the words-per-page measure after layout changes. A difference between the estimate and the PDF is expected; record it rather than treating either figure as a failure.
+8. Reconcile the measured text length, excluding images and notes, with the budget and the [sizing](sizing.md) estimate. Run `make budget BOOK=bookNN` and recheck the words-per-page measure after layout changes. A difference between the estimate and the PDF is expected; record it rather than treating either figure as a failure.
 9. Remove planning debris, resolve editorial blockers, and retain permanent citations and scholarly caveats.
 10. Archive the release: build date, tool versions, source commit, cover master, and final assets.
 
@@ -308,7 +312,7 @@ Do not describe a unit as `checked` because it reads well. Do not describe a bui
 - [ ] Every visual is produced or removed from the promise; register rows are complete.
 - [ ] Every note has one definition and at least one reference; the combined list is at the end of each unit.
 - [ ] Bridges and openings match in both directions.
-- [ ] `make check --strict`, `make check-data`, `make budget-check`, and `make test` pass, or every remaining finding is declared as a blocker.
+- [ ] `make check`, `make check-data`, `make budget-check`, and `make test` pass, or every remaining finding is declared as a blocker.
 - [ ] EPUB, EPUBcheck, PDF, HTML, and Kindle Previewer checks are complete, with unavailable checks reported.
 - [ ] The measured text length reconciles with the budget and the sizing estimate; images and notes are accounted for separately.
 - [ ] Remaining limitations and deliberate departures from the plan are reported.

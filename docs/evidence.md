@@ -8,6 +8,8 @@
 
 **Related documents.** [Writing process](writing-process.md) · [Book design](book-design.md) · [House style](style.md) · [Data](data.md) · [Visuals](visuals.md) · [Genre conventions](genres/README.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [Principles](#1-principles) · [Source hierarchy](#2-source-hierarchy) · [Reading and verification](#3-reading-and-verification) · [Citation notes](#4-citation-notes) · [Quotations](#5-quotations) · [Numbers](#6-numbers) · [Editorial notes](#7-editorial-notes) · [Search and AI tools](#8-search-and-ai-tools) · [Access failures](#9-access-failures) · [Ethics and legal risk](#10-ethics-consent-and-legal-risk) · [Checklist](#11-evidence-checklist)
 
 ---

@@ -8,6 +8,8 @@
 
 **Related documents.** [Book design](book-design.md) · [Sizing](sizing.md) · [Visuals](visuals.md) · [Data](data.md) · [Writing process](writing-process.md) · [House style](style.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Source versions.** The comprehensive source is Amazon's *Amazon Kindle Publishing Guidelines*, version 2026.3 (cited as **KPG 2026.3**). The KDP Help pages in [§13](#13-sources-and-recheck-policy) were compiled for this template from the project's November 2026 KDP reference. **Source snapshot:** 2026-11; this template has not rechecked the live pages since compilation. Recheck the sources before upload and record the date in `status.md` and [§13](#13-sources-and-recheck-policy). When the comprehensive PDF and a current KDP Help page differ, the more specific or more recent Help page usually describes what the upload system does; the difference is noted where it matters.
 
 **Not legal advice.** Rights, public-domain, and royalty classifications need the author's own review. Confirm with KDP and, where the stakes warrant, counsel.
@@ -443,7 +445,7 @@ Two choices:
 
 - The book uses cross-references such as “Ch. 11, §2.2” and “App. B, Table 2”. In the EPUB, link the most important ones to the relevant location.
 - A Lua filter can map a chapter number to the split XHTML file and a section number to the heading ID. It needs a stable map of chapter files and section anchors. The template does not ship an auto-link filter: Pandoc's split filenames and heading IDs are derived from the manuscript, and a naive matcher can link “Ch. 1” in a sentence to the wrong chapter or section. Add explicit anchors and a tested filter if the book needs automatic links; otherwise link the important references by hand and keep the textual form as the print fallback.
-- Before release, run a link checker over the note URLs; `make linkcheck` runs the configured checker over `front/`, `body/`, and `back/`. Save the report. For each failure, open the cited passage in an archived copy before replacing the URL; do not bulk-rewrite to an archive that may not contain the passage.
+- Before release, run a link checker over the note URLs; `make linkcheck BOOK=bookNN` runs the configured checker over `front/`, `body/`, and `back/`. Save the report. For each failure, open the cited passage in an archived copy before replacing the URL; do not bulk-rewrite to an archive that may not contain the passage.
 - Replace dead links with archived copies, or mark them “(URL inactive)” as KDP recommends. Record the archive URL and the access date in the note.
 - Make link text more specific than a repeated “Consulted text” label where possible.
 - Remove or replace links to prohibited categories.
@@ -476,7 +478,7 @@ A useful EPUB 3 accessibility metadata block includes, at minimum:
 <meta property="schema:accessibilitySummary">A reflowable book with a linked table of contents, structured headings, HTML tables, and alt text for maps and figures.</meta>
 ```
 
-Do not copy that block blindly. If a map's argument is not fully available in the alt text and surrounding prose, `accessModeSufficient` should not claim that text alone is sufficient. The template keeps the block in [`tools/epub-metadata.xml`](../tools/epub-metadata.xml) and injects it into the package document with [`tools/epub_metadata.py`](../tools/epub_metadata.py); Pandoc 3.1.11 does not emit arbitrary accessibility `meta` elements itself. The script also adds the package `xml:lang` and the DPUB ARIA roles that Pandoc omits for the TOC, note references, and notes. Update the file before release. Run the DAISY Consortium's ACE accessibility checker on the EPUB (`make ace` when it is installed), as KDP recommends, and reconcile its findings with the metadata.
+Do not copy that block blindly. If a map's argument is not fully available in the alt text and surrounding prose, `accessModeSufficient` should not claim that text alone is sufficient. The template keeps the block in [`tools/epub-metadata.xml`](../tools/epub-metadata.xml) and injects it into the package document with [`tools/epub_metadata.py`](../tools/epub_metadata.py); Pandoc 3.1.11 does not emit arbitrary accessibility `meta` elements itself. The script also adds the package `xml:lang` and the DPUB ARIA roles that Pandoc omits for the TOC, note references, and notes. Update the file before release. Run the DAISY Consortium's ACE accessibility checker on the EPUB (`make ace BOOK=bookNN` when it is installed), as KDP recommends, and reconcile its findings with the metadata.
 
 KDP asks about accessibility features during title setup. Choose the answers after the accessibility pass, not before, and make sure they match the EPUB metadata.
 
@@ -509,12 +511,12 @@ The release gate is not the place to discover that a promised visual was never p
 
 | Check | Tool or evidence | Pass condition |
 |---|---|---|
-| **Structural checker** | `make check` | Passes, or every remaining finding is a declared blocker. |
-| **Data parity** | `make check-data` | Passes, or every remaining finding is a declared blocker. |
+| **Structural checker** | `make check BOOK=bookNN` | Passes, or every remaining finding is a declared blocker. |
+| **Data parity** | `make check-data BOOK=bookNN` | Passes, or every remaining finding is a declared blocker. |
 | **Unit tests** | `make test` | Passes. |
-| **EPUB build** | `make epub` | Produces the KDP EPUB without a cover. |
-| **With-cover EPUB** | `make epub-with-cover` | Produces the wide-distribution edition when a cover exists. |
-| **EPUBCheck** | `make epubcheck` / `make epubcheck-with-cover` | 0 fatals, 0 errors, 0 warnings, or every remaining finding is declared. |
+| **EPUB build** | `make epub BOOK=bookNN` | Produces the KDP EPUB without a cover. |
+| **With-cover EPUB** | `make epub-with-cover BOOK=bookNN` | Produces the wide-distribution edition when a cover exists. |
+| **EPUBCheck** | `make epubcheck BOOK=bookNN` / `make epubcheck-with-cover BOOK=bookNN` | 0 fatals, 0 errors, 0 warnings, or every remaining finding is declared. |
 | **Accessibility metadata** | `tools/epub-metadata.xml` and the package document | `schema:accessMode`, `accessModeSufficient`, `accessibilityFeature`, `accessibilityHazard`, and the summary match the book and the ACE report. |
 | **Kindle conversion** | Kindle Previewer 4 or KDP Online Previewer | Converts without errors; Enhanced Typesetting status checked. |
 | **Cover** | KDP cover criteria and Previewer | Dimensions, ratio, resolution, color, file size, content, and one-cover behavior. |
@@ -526,10 +528,10 @@ The release gate is not the place to discover that a promised visual was never p
 | **Background themes** | White, black, mint, sepia | Text, borders, and links remain readable. |
 | **Font settings** | Change size and typeface | Body reflows; no forced font, size, or line height. |
 | **External links** | Link checker and archive | No broken or prohibited links. |
-| **Budget** | `make budget-check` and the measured PDF | Body words and text pages reconcile with the outline; images and notes are accounted for separately. |
+| **Budget** | `make budget-check BOOK=bookNN` and the measured PDF | Body words and text pages reconcile with the outline; images and notes are accounted for separately. |
 | **Accessibility** | ACE checker | Findings reconciled with the EPUB metadata and KDP answers. |
 | **Metadata** | KDP title setup | Title, subtitle, author, language, description, keywords, categories, and rights match the file. |
-| **KDP sources** | `status.md` and this document | The source snapshot is recorded and still labeled un-rechecked; recheck the KDP Help pages and guidelines before upload. |
+| **KDP sources** | The book's `status.md` and this document | The source snapshot is recorded and still labeled un-rechecked; recheck the KDP Help pages and guidelines before upload. |
 | **AI disclosure** | KDP title setup | Every AI-generated asset and text is disclosed; AI-assisted work is classified. |
 | **Rights** | KDP publishing rights | The selection matches the license and the author's actual rights. |
 | **Missing content** | Outline, `visuals.md`, `data/`, manuscript | No promised visual, table, appendix, or section is absent. |
@@ -596,7 +598,7 @@ Do not optimize the book to a byte count before the visuals exist. Produce the v
 
 ## 13. Sources and Recheck Policy
 
-All web sources in this table were compiled for the template from the project's November 2026 KDP reference. The Kindle Publishing Guidelines PDF is version 2026.3. **Source snapshot:** 2026-11; live pages have not been rechecked since compilation. KDP changes its rules; recheck the sources before upload and update this line and the matching entry in [`status.md`](../status.md).
+All web sources in this table were compiled for the template from the project's November 2026 KDP reference. The Kindle Publishing Guidelines PDF is version 2026.3. **Source snapshot:** 2026-11; live pages have not been rechecked since compilation. KDP changes its rules; recheck the sources before upload and update this line and the matching entry in the book's [`status.md`](../book01/status.md).
 
 | Key | Source | Used for |
 |---|---|---|

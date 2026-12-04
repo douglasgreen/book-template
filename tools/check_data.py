@@ -2,13 +2,17 @@
 """Check data records and their printed manuscript tables.
 
 The structural checker (``check_book.py``) checks Markdown. This checker
-checks the CSV records in ``data/``, compares each ledger table with the
-manuscript table that prints it, and checks that ``status.md`` links every
-data record. It is a Stage 5/8 gate, not a substitute for opening the source
-and verifying a value.
+checks the CSV records in one book's ``data/`` directory, compares each ledger
+table with the manuscript table that prints it, and checks that the book's
+``status.md`` links every data record. It is a Stage 5/8 gate, not a substitute
+for opening the source and verifying a value.
+
+The root is one book directory (bookNN/) or a series root with exactly one
+bookNN/ directory. Use ``--root bookNN`` when the series has more than one.
 
 Usage:
     python3 tools/check_data.py
+    python3 tools/check_data.py --root book02
     python3 tools/check_data.py --strict
     python3 tools/check_data.py --root .
 """
@@ -502,7 +506,10 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=Path(__file__).resolve().parent.parent,
-        help="repository root (default: parent of this script)",
+        help=(
+            "book directory or series root (default: parent of this script; "
+            "a series root with one bookNN/ selects that book)"
+        ),
     )
     parser.add_argument(
         "--strict",
@@ -516,6 +523,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    try:
+        root = check_book.resolve_book_root(root)
+    except ValueError as error:
+        parser.error(str(error))
     checker = run(root)
     errors = [issue for issue in checker.issues if issue.level == "error"]
     warnings = [issue for issue in checker.issues if issue.level == "warning"]

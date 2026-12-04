@@ -8,6 +8,8 @@
 
 **Related documents.** [Writing process](writing-process.md) · [Sizing](sizing.md) · [House style](style.md) · [Evidence](evidence.md) · [Data](data.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [Principles](#1-design-principles) · [Structure](#2-book-structure) · [Chapter modules](#3-chapter-architecture) · [Introduction](#4-the-introduction) · [Appendices](#5-appendices) · [Parts and framing](#6-parts-and-part-framing) · [Length and budget](#7-length-and-budget) · [Files and naming](#8-files-and-naming) · [Kindle-first constraints](#9-kindle-first-constraints-by-design) · [Genre conventions](#10-genre-conventions) · [Checklist](#11-design-checklist)
 
 ---
@@ -214,8 +216,8 @@ Three different measures are in play. Do not use one as a substitute for another
 
 | Measure | What it counts | Where it is checked |
 |---|---|---|
-| **Body words** | Prose, headings, table cells, table captions, and table source/notes lines. Excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code. | `tools/check_book.py`; `make budget` reads the same count. |
-| **Text pages** | A planning allowance, not a PDF page number. A line's allowance is `ceil(body words / words per page)`. The total is the sum of the rounded lines plus any fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. | `make budget` (`tools/check_budget.py`). |
+| **Body words** | Prose, headings, table cells, table captions, and table source/notes lines. Excludes image captions, image alt text, footnote definitions, link destinations, and fenced or inline code. | `tools/check_book.py`; `make budget BOOK=bookNN` reads the same count. |
+| **Text pages** | A planning allowance, not a PDF page number. A line's allowance is `ceil(body words / words per page)`. The total is the sum of the rounded lines plus any fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. | `make budget BOOK=bookNN` (`tools/check_budget.py`). |
 | **Total pages** | The finished volume: text pages plus the space taken by images, captions, and notes in the actual layout. | A PDF proof, measured after layout. |
 
 **Definitions for the budget table.**
@@ -248,7 +250,7 @@ python3 tools/estimate_book.py --target-pages 600 --appendices documents,chronol
 python3 tools/estimate_book.py --markdown
 ```
 
-The estimator uses the same body-word definition and, by default, the same 500-word measure as `make budget`; pass `--words-per-page` when the layout is calibrated differently. `--markdown` writes an outline-ready budget table with aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows. `--json` is for other tools. The estimate is a planning allowance, not a promise: reconcile it with `make budget` and the PDF proof.
+The estimator uses the same body-word definition and, by default, the same 500-word measure as `make budget BOOK=bookNN`; pass `--words-per-page` when the layout is calibrated differently. `--markdown` writes an outline-ready budget table with aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows. `--json` is for other tools. The estimate is a planning allowance, not a promise: reconcile it with `make budget BOOK=bookNN` and the PDF proof.
 
 ### Allocating the budget
 
@@ -267,7 +269,7 @@ Use this table in `outline.md` and fill it for the book:
 | Glossary (optional) | 1 | — | — | Named back matter, not an appendix. |
 | **Total** | — | — | — | Must reconcile with the target. |
 
-Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. Aggregate rows are allowed for `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` when the table does not also list the individual units; do not count both. Every manuscript file must be mapped by an individual row or an aggregate group, or `make budget-check` reports `budget-file-unmapped`. Reconcile the arithmetic whenever an allowance changes. Start from the estimator's `--markdown` table when the plan is new; it produces the aggregate form the checker expects. Run `make budget` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget` reports drift; `make budget-check` fails on it. Neither tool replaces the measured PDF at release.
+Charge each item once. The words column is the checker's count for a drafted unit or the target for a planned unit; say which in the notes. Aggregate rows are allowed for `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` when the table does not also list the individual units; do not count both. Every manuscript file must be mapped by an individual row or an aggregate group, or `make budget-check BOOK=bookNN` reports `budget-file-unmapped`. Reconcile the arithmetic whenever an allowance changes. Start from the estimator's `--markdown` table when the plan is new; it produces the aggregate form the checker expects. Run `make budget BOOK=bookNN` to see the checker count, the outline figure, the computed text pages, and the difference. `make budget BOOK=bookNN` reports drift; `make budget-check BOOK=bookNN` fails on it. Neither tool replaces the measured PDF at release.
 
 ### Length targets
 
@@ -391,7 +393,7 @@ The generic modules above are a menu. A genre document selects the required modu
 
 - **Academic and humanities genres:** [history](genres/history.md), [philosophy](genres/philosophy.md), [religion](genres/religion.md), [language](genres/language.md), [science](genres/science.md), [mathematics](genres/math.md), [technology](genres/technology.md), [computing](genres/computing.md), [politics](genres/politics.md), [economics](genres/economics.md), [law](genres/law.md), [psychology](genres/psychology.md), [medicine](genres/medicine.md), [art](genres/art.md), [music](genres/music.md), [architecture](genres/architecture.md), and [literature](genres/literature.md).
 - **Trade and practical genres:** [biography and memoir](genres/biography.md), [business and management](genres/business.md), [self-help and how-to](genres/self-help.md), [personal finance](genres/personal-finance.md), [sociology and anthropology](genres/sociology.md), [nature and environment](genres/nature.md), [education and textbooks](genres/education.md), [journalism and true crime](genres/journalism.md), [health and wellness](genres/health.md), [travel and guidebooks](genres/travel.md), [cooking and food](genres/cooking.md), and [spirituality and mindfulness](genres/spirituality.md). The [genre index](genres/README.md) summarizes the required modules and when to use each document.
-- **History** is the worked example for the academic documents. The trade documents follow the same nine-section structure but replace the debate, study questions, and legacies with the decision, action, safety, and update modules their readers need. Use the practical chapter template in [outline §4.3](../outline.md#45-template-for-a-practical-chapter) for those books.
+- **History** is the worked example for the academic documents. The trade documents follow the same nine-section structure but replace the debate, study questions, and legacies with the decision, action, safety, and update modules their readers need. Use the practical chapter template in [outline §4.5](../book01/outline.md#45-template-for-a-practical-chapter) for those books.
 - **Mixed books:** choose the dominant genre for the chapter architecture and record the exceptions in `outline.md`. A business history may use history's scene-and-debate modules and a how-to book's checklists. A book on the philosophy of science uses philosophy's argument architecture and science's evidence rules for its empirical premises.
 - **Adding a genre:** choose the closest existing document as the model, keep the nine-section structure, and follow [AGENTS §13](../AGENTS.md#13-adding-a-genre-document). Do not edit an existing genre document to serve a different genre.
 

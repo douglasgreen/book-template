@@ -2,13 +2,13 @@
 
 A book looks like a single object. It is not. It is a plan, a set of promises, a body of evidence, a stack of files, a build, and a reader’s experience. When those parts are kept in one undifferentiated document, the writer has to hold all of them at once. When they are separated into linked records, each part can be checked on its own.
 
-This book is a demonstration of that separation. It is not a history, a memoir, or a how-to guide to a particular subject. It is a short working model of the system in this repository: a plan in `outline.md`, a state record in `status.md`, a visual register in `visuals.md`, a manuscript in `front/`, `body/`, and `back/`, data records in `data/`, and a build in `Makefile` and `tools/`.
+This book is a demonstration of that separation. It is not a history, a memoir, or a how-to guide to a particular subject. It is a short working model of the system in this series: a plan in `outline.md`, a state record in `status.md`, a visual register in `visuals.md`, a manuscript in `front/`, `body/`, and `back/`, data records in `data/`, and a build in `Makefile` and `tools/`.
 
 ## The problem
 
 A book project accumulates two kinds of content. Some of it changes with the book: the argument, the chapter titles, the evidence, the data, the images, the cover, the status. Some of it does not: the stages of writing, the citation format, the house style, the Kindle requirements, the build commands. Mixing the two creates a document that is neither a plan nor a manual. Every new book starts by editing instructions that should have been reusable.
 
-The template separates the two. The invariant documents live in `docs/` and `AGENTS.md`. The book-specific documents live in the repository root, `front/`, `body/`, `back/`, `data/`, and `images/`. A new book replaces the second set and leaves the first alone.
+The template separates the two. The invariant documents live in `docs/` and `AGENTS.md`. The book-specific documents live in one book directory, `book01/`: `outline.md`, `status.md`, `visuals.md`, `metadata.yaml`, and the `front/`, `body/`, `back/`, `data/`, and `images/` folders. A new book gets a new directory and leaves the invariant system alone.
 
 ## The method
 

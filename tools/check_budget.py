@@ -23,12 +23,16 @@ as ``Glossary``. ``Front/back matter`` and ``Total`` are handled separately.
 Aggregate rows are accepted for chapters, appendices, part introductions,
 part conclusions, and named back matter.
 
+The root is one book directory (bookNN/) or a series root with exactly one
+bookNN/ directory. Use ``--root bookNN`` when the series has more than one.
+
 The initial planning allowance is produced by ``tools/estimate_book.py``; its
 ``--markdown`` table uses the aggregate rows this checker accepts. This tool
 compares that plan with the draft; it does not re-estimate the book.
 
 Usage:
     python3 tools/check_budget.py
+    python3 tools/check_budget.py --root book02
     python3 tools/check_budget.py --strict
     python3 tools/check_budget.py --json
 
@@ -495,7 +499,10 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=Path(__file__).resolve().parent.parent,
-        help="repository root (default: parent of this script)",
+        help=(
+            "book directory or series root (default: parent of this script; "
+            "a series root with one bookNN/ selects that book)"
+        ),
     )
     parser.add_argument(
         "--strict",
@@ -509,6 +516,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    try:
+        root = check_book.resolve_book_root(root)
+    except ValueError as error:
+        parser.error(str(error))
     checker = run(root)
     errors = [issue for issue in checker.issues if issue.level == "error"]
     warnings = [issue for issue in checker.issues if issue.level == "warning"]

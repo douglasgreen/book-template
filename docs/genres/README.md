@@ -125,7 +125,7 @@ For a mixed book, state the dominant genre in `outline.md`, name the chapters th
 Follow [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document). In brief:
 
 1. Copy the closest existing genre document, not necessarily `history.md`. For a practical book, start from the closest trade document; for an academic book, start from the closest humanities or social-science document. Keep the nine-section structure and replace the genre-specific content.
-2. For a practical genre, use the practical chapter template in [outline §4.3](../../outline.md#45-template-for-a-practical-chapter). Do not copy the academic debate and study-question modules into a how-to chapter; the genre document names the replacements.
+2. For a practical genre, use the practical chapter template in [outline §4.5](../../book01/outline.md#45-template-for-a-practical-chapter). Do not copy the academic debate and study-question modules into a how-to chapter; the genre document names the replacements.
 3. Answer the questions every genre document must answer:
    - Which modules are required, and what does each contribute?
    - What counts as evidence, and what does each kind of source establish?
@@ -138,4 +138,4 @@ Follow [AGENTS §13](../../AGENTS.md#13-adding-a-genre-document). In brief:
 4. Add the document to the correct table in this file, to the genre list in the document map row in [AGENTS.md](../../AGENTS.md), and to the documentation table in [README.md](../../README.md).
 5. Link it from [book design §10](../book-design.md#10-genre-conventions) if it expands the available list.
 6. Do not edit an existing genre document to serve a different genre.
-7. Run `make check` after the change; the checker covers the manuscript, not the documentation, so verify the links in the new document by hand.
+7. Run `make check BOOK=bookNN` after the change; the checker covers the manuscript, not the documentation, so verify the links in the new document by hand.

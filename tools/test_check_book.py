@@ -786,5 +786,26 @@ Table 1 is cited.
             )
 
 
+    def test_resolve_single_book_root(self) -> None:
+        (self.root / "book02" / "front").mkdir(parents=True)
+        self.assertEqual(
+            (self.root / "book02").resolve(),
+            check_book.resolve_book_root(self.root),
+        )
+
+    def test_resolve_multiple_book_roots_requires_a_choice(self) -> None:
+        (self.root / "book02" / "front").mkdir(parents=True)
+        (self.root / "book03" / "front").mkdir(parents=True)
+        with self.assertRaises(ValueError):
+            check_book.resolve_book_root(self.root)
+
+    def test_resolve_explicit_book_root(self) -> None:
+        (self.root / "book02" / "front").mkdir(parents=True)
+        self.assertEqual(
+            (self.root / "book02").resolve(),
+            check_book.resolve_book_root(self.root / "book02"),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

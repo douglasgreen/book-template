@@ -8,6 +8,8 @@
 
 **Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [Kindle requirements](kindle.md) · [Genre conventions](genres/README.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [Principles](#1-principles) · [Prose](#2-prose-and-reasoning) · [Tense](#3-tense-and-voice) · [Openings and closings](#4-openings-transitions-and-closings) · [Terms and names](#5-terms-and-names) · [Numbers and dates](#6-numbers-dates-and-units) · [Typography](#7-typography) · [Titles and emphasis](#8-titles-italics-and-bold) · [Cross-references](#9-cross-references) · [Inclusive language](#10-inclusive-and-precise-language) · [Checklist](#11-style-checklist)
 
 ---

@@ -4,5 +4,5 @@ tools/__pycache__/
 __pycache__/
 *.pyc
 .DS_Store
-data/*/raw/
-images/rights/
+book[0-9][0-9]/data/*/raw/
+book[0-9][0-9]/images/rights/

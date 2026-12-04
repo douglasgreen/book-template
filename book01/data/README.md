@@ -2,7 +2,7 @@
 
 This directory holds the records behind the book's tables. A table in `front/`, `body/`, or `back/` is a view of a verified record here, not a hand-typed list.
 
-**Authority.** The data system is [`docs/data.md`](../docs/data.md). The book plan is [`outline.md`](../outline.md). The status of each dataset is in [`status.md`](../status.md) and in the dataset's own README.
+**Authority.** The data system is [`docs/data.md`](../../docs/data.md). The book plan is [`outline.md`](../outline.md). The status of each dataset is in [`status.md`](../status.md) and in the dataset's own README.
 
 ## Layout
 
@@ -28,12 +28,12 @@ An owner is a part, a chapter, an appendix, or a named back-matter file. Use low
 
 ## Adding a dataset
 
-1. Read [`docs/data.md`](../docs/data.md).
+1. Read [`docs/data.md`](../../docs/data.md).
 2. Create `data/<owner>/` with a README and a contract.
 3. Add the ledger, the cell file, and the checks file.
 4. Verify every printed cell against its exact locator.
 5. Draft the manuscript table from the verified values.
-6. Update `outline.md`, `status.md`, and the table's caption and source line.
+6. Update `outline.md`, `status.md`, and the table's caption and source line, then run `make check-data BOOK=book01`.
 
 ## What not to do
 

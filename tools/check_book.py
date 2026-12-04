@@ -13,7 +13,8 @@ source/notes lines. Image captions, image alt text, footnote definitions,
 link destinations, and fenced or inline code are excluded. Data-record
 consistency is checked separately by tools/check_data.py.
 
-The manifest is discovered from front/, body/, and back/:
+The manifest is discovered from front/, body/, and back/ inside one book
+directory (bookNN/):
 
     front/00-preface.md                  (optional; Introduction moves to 01)
     front/00-introduction.md
@@ -27,8 +28,13 @@ The manifest is discovered from front/, body/, and back/:
 Prefixes are sequential within each directory. A chapter number is global and
 need not match its local file prefix: body/02-part/01-chapter-3.md is valid.
 
+The root may be a book directory or a series root containing bookNN/
+directories. When the series root contains exactly one book, that book is
+selected automatically; when it contains several, pass --root bookNN.
+
 Usage:
     python3 tools/check_book.py
+    python3 tools/check_book.py --root book02
     python3 tools/check_book.py body/01-part/01-chapter-1.md
     python3 tools/check_book.py --strict
     python3 tools/check_book.py --json
@@ -55,6 +61,7 @@ BODY = "body"
 BACK = "back"
 MAX_PARTS = 12
 MAX_CHAPTERS = 50
+BOOK_DIR_RE = re.compile(r"^book\d{2}$")
 PART_DIR_RE = re.compile(r"^(\d{2})-part$")
 FRONT_RE = re.compile(r"^(\d{2})-(preface|introduction)\.md$")
 PART_INTRO_RE = re.compile(r"^(\d{2})-part-introduction\.md$")
@@ -82,6 +89,38 @@ HTML_TAG_RE = re.compile(
     r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>",
     re.DOTALL,
 )
+
+
+def book_directories(root: Path) -> list[Path]:
+    """Return the bookNN/ directories under a series root."""
+    if not root.is_dir():
+        return []
+    return sorted(
+        path
+        for path in root.iterdir()
+        if path.is_dir() and BOOK_DIR_RE.match(path.name)
+    )
+
+
+def resolve_book_root(root: Path) -> Path:
+    """Resolve a series root to its only book, or keep an explicit book root.
+
+    A root that already contains a manuscript directory is treated as a book
+    directory. A series root with exactly one bookNN/ directory resolves to
+    that book. With several books the caller must choose one with --root.
+    """
+    if any((root / name).is_dir() for name in (FRONT, BODY, BACK)):
+        return root
+    books = book_directories(root)
+    if len(books) == 1:
+        return books[0]
+    if len(books) > 1:
+        names = ", ".join(path.name for path in books)
+        raise ValueError(
+            f"multiple book directories found ({names}); "
+            "choose one with --root bookNN"
+        )
+    return root
 
 
 # ---------------------------------------------------------------------------
@@ -1800,7 +1839,10 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=ROOT,
-        help="repository root (default: parent of this script)",
+        help=(
+            "book directory or series root (default: parent of this script; "
+            "a series root with one bookNN/ selects that book)"
+        ),
     )
     parser.add_argument(
         "--strict",
@@ -1820,6 +1862,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
+    try:
+        root = resolve_book_root(root)
+    except ValueError as error:
+        parser.error(str(error))
     if args.paths:
         paths = [
             Path(p) if Path(p).is_absolute() else (root / p) for p in args.paths

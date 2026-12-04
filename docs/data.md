@@ -8,6 +8,8 @@
 
 **Related documents.** [Book design](book-design.md) · [Evidence](evidence.md) · [Visuals](visuals.md) · [Kindle requirements](kindle.md) · [Writing process](writing-process.md)
 
+**Book scope.** Book paths in this document are relative to one book directory, `bookNN/` (for example, `book01/`). Shared system paths are relative to the repository root.
+
 **Contents.** [Principles](#1-principles) · [Directory](#2-directory-layout) · [Contract](#3-the-table-contract) · [Ledger](#4-ledger-schema) · [Cells](#5-cell-schema) · [Status](#6-status-vocabulary) · [Source keys](#7-source-keys) · [Workflow](#8-workflow) · [CSV conventions](#9-csv-conventions) · [Table design](#10-table-design-for-kindle) · [Cross-table rules](#11-cross-table-rules) · [Checks](#12-checks) · [Checklist](#13-data-checklist)
 
 ---
@@ -267,7 +269,7 @@ Record the checks and their results in `checks.md`.
 - The table is cited by number in the surrounding text.
 - The table passes the font-size-3 and narrow-screen tests.
 - The table appears in `outline.md`, `status.md`, and the data README.
-- `make check-data` passes: ledger rows, cell columns, and row labels agree with the manuscript table.
+- `make check-data BOOK=bookNN` passes: ledger rows, cell columns, and row labels agree with the manuscript table.
 
 ### Cross-table checks
 
@@ -288,7 +290,7 @@ Record the checks and their results in `checks.md`.
 - [ ] No printed cell is `unverified`, `pending_image`, `pending_paywall`, or `pending_print`.
 - [ ] Every source key resolves to a manuscript note.
 - [ ] Arithmetic, uniqueness, range, and cross-table checks pass.
-- [ ] The printed table matches the verified data, and `make check-data` passes.
+- [ ] The printed table matches the verified data, and `make check-data BOOK=bookNN` passes.
 - [ ] The caption, source line, and notes are complete.
 - [ ] The table is cited by number in the text.
 - [ ] The table passes the font-size-3 and narrow-screen tests, or is split.
