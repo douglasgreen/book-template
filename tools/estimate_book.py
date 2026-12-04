@@ -15,10 +15,11 @@ the structural and budget checkers:
 The default plan is a mid-size book: 20 chapters at 18 pages (9,000 words)
 each in five parts, a 1,000-word part introduction and a 500-word part
 conclusion for each part, a 20-page (10,000-word) Introduction, three
-15-page (7,500-word) appendices, and 10 front/back pages. An optional preface
-is outside the default plan; add it with ``--preface-pages`` or
-``--preface-words``. Named back matter such as a glossary or bibliography is
-added with ``--back-matter``.
+15-page (7,500-word) appendices, and 10 front/back pages. A preface is outside
+the default plan; add it only when specifically requested, with
+``--preface-pages`` or ``--preface-words``. Named back matter such as a glossary
+or bibliography is added with ``--back-matter``; an index is added only when
+specifically requested.
 
 Usage:
     python3 tools/estimate_book.py
@@ -902,7 +903,7 @@ def format_markdown(estimate: Estimate) -> str:
     if estimate.preface_pages or estimate.preface_words:
         lines.append(
             f"| Preface | {estimate.preface_words:,} | "
-            f"{estimate.preface_pages} | Optional preface. |"
+            f"{estimate.preface_pages} | Only if specifically requested. |"
         )
     lines.extend(
         [
@@ -1098,7 +1099,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=nonnegative_float,
         default=None,
         help=(
-            "optional preface text-page allowance; use 0 or omit for none "
+            "requested preface text-page allowance; use 0 or omit for none "
             f"(default: {DEFAULT_PREFACE_PAGES:g})"
         ),
     )
@@ -1106,7 +1107,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--preface-words",
         type=nonnegative_int,
         default=None,
-        help="optional preface body words; pages are derived from the measure",
+        help="requested preface body words; pages are derived from the measure",
     )
     part_introduction_group = parser.add_mutually_exclusive_group()
     part_introduction_group.add_argument(

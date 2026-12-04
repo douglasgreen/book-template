@@ -32,7 +32,7 @@ The default measure is **500 body words per text page**, calibrated for a 10.5�
 
 | Unit | Plan on | 95% limits | Basis |
 |---|---|---|---|
-| **Preface (optional)** | 0 pages / 0 words by default | — | A manuscript unit; add it with `--preface-pages` or `--preface-words`. It is not part of the 10-page front/back allowance. |
+| **Preface (only if requested)** | 0 pages / 0 words by default | — | Not part of the default plan. Add it only when specifically requested, with `--preface-pages` or `--preface-words`. It is not part of the 10-page front/back allowance. |
 | **Introduction** | 10,000 words / 20 pages | 7,900–11,800 words / 16–24 pages | One finished Introduction; the limits are modeled from chapter variability, not an empirical interval. |
 | **Part introduction** | 1,000 words / 2 pages | 500–1,500 words | Planning default from the part-framing research; not calibrated from the source book. |
 | **Part conclusion** | 500 words / 1 page | 300–800 words | Planning default; normally shorter than the part introduction. |
@@ -41,6 +41,8 @@ The default measure is **500 body words per text page**, calibrated for a 10.5�
 | **Appendix** | 7,500 words / 15 pages | Type-dependent | Use the [appendix menu](#41-appendix-types); no pooled interval is estimable. |
 | **Named back matter** | 2,000 words / 4 pages | Type-dependent | Use the [back-matter menu](#42-named-back-matter-types). |
 | **Front/back matter** | 10 pages | — | Planning allowance for generated pages. |
+
+The table assumes no preface and no index. Neither is included unless the author specifically requests it; an index is added through `--back-matter index` only when requested.
 
 The 95% **confidence** interval for the average chapter is narrower, 8,700–9,200 words. It says where the mean lies, not where the next chapter will land. Use the 7,100–10,800 prediction interval for budgeting.
 
@@ -123,7 +125,7 @@ Text pages  ≈ 30 + 3p + 18k + 15m + b
 Body words  ≈ 10,000 + 1,500p + 9,000k + 7,500m + back-matter words
 ```
 
-The 30 fixed pages are **10 pages of front/back matter plus a 20-page Introduction**. The 3 pages per part are a 2-page part introduction and a 1-page part conclusion. The 18 pages per chapter are 9,000 words at 500 words per page, which rounds the observed 8,952-word mean. The 15 pages per appendix are 7,500 words. An optional preface adds its own words and pages; the formula above assumes none.
+The 30 fixed pages are **10 pages of front/back matter plus a 20-page Introduction**. The 3 pages per part are a 2-page part introduction and a 1-page part conclusion. The 18 pages per chapter are 9,000 words at 500 words per page, which rounds the observed 8,952-word mean. The 15 pages per appendix are 7,500 words. No preface or index is assumed. A specifically requested preface adds its own words and pages.
 
 The source project's word formula is `15,000 + 9,000k + 7,500m`. The extra 5,000 words are a word-equivalent for the 10 front/back pages. This repository's body-word count excludes generated front/back matter, so the tool reports **10,000** as the fixed word term and charges the 10 front/back pages separately. The page total is the same; the word total is the count the checker will produce. Do not mix the two formulas in one budget table.
 
@@ -133,7 +135,7 @@ The source project's word formula is `15,000 + 9,000k + 7,500m`. The extra 5,000
 |---|---:|---|
 | **Words per text page** | 500 | The project measure. Change only after calibrating a new layout. |
 | **Front/back matter** | 10 pages | Generated title, rights, and contents pages; no body words. |
-| **Preface** | 0 pages / 0 words | Optional manuscript unit; add it explicitly rather than folding it into front/back matter. |
+| **Preface** | 0 pages / 0 words | Not included unless specifically requested; add it explicitly rather than folding it into front/back matter. |
 | **Introduction** | 20 pages / 10,000 words | Full-length default. Scale down for a short book. |
 | **Part introduction** | 2 pages / 1,000 words | Planning default per part; set 0 to omit. |
 | **Part conclusion** | 1 page / 500 words | Planning default per part; set 0 to omit. |
@@ -172,8 +174,8 @@ python3 tools/estimate_book.py --types
 | `--part-introduction-words` | — | Body words per part introduction; pages are derived. |
 | `--part-conclusion-pages` | 1 | Text-page allowance per part conclusion; 0 omits it. |
 | `--part-conclusion-words` | — | Body words per part conclusion; pages are derived. |
-| `--preface-pages` | 0 | Optional preface text-page allowance. |
-| `--preface-words` | — | Optional preface body words; pages are derived. |
+| `--preface-pages` | 0 | Requested preface text-page allowance. |
+| `--preface-words` | — | Requested preface body words; pages are derived. |
 | `--introduction-pages` | 20 | Text-page allowance for the Introduction. |
 | `--introduction-words` | — | Introduction body words; pages are derived. |
 | `--appendices` | `3` | Comma-separated appendix types, a count, or `none`. |
@@ -263,10 +265,10 @@ The five calibrated types average about 16 pages, not 15. The formula's 15-page 
 | `bibliography` | Bibliography | 4 pages / 2,000 words | A works list; choose one works-list form. |
 | `references` | References | 4 pages / 2,000 words | A works list; choose one works-list form. |
 | `further-reading` | Further reading | 6 pages / 3,000 words | Annotated reader's guide; choose one works-list form. |
-| `index` | HTML index | 6 pages / 3,000 words | Curated entries and links; no page numbers. |
+| `index` | HTML index (only if requested) | 6 pages / 3,000 words | Curated entries and links; no page numbers. |
 | `generic` | Generic back matter | 4 pages / 2,000 words | The default when the type is unknown. |
 
-At most one of `bibliography`, `references`, and `further-reading` is allowed. A glossary is not an appendix; neither is a works list or an index.
+At most one of `bibliography`, `references`, and `further-reading` is allowed. A glossary is not an appendix; neither is a works list or an index. An index is not part of the default plan; add it only when specifically requested.
 
 ### 4.3 Rules that affect size
 
@@ -316,7 +318,7 @@ The genre document governs the chapter modules; it does not require a fixed appe
 | **Cooking and food** | `tables`, `generic` | `glossary` | 1–2 |
 | **Spirituality and mindfulness** | `documents`, `guide` | `glossary`, `further-reading` | 1–2 |
 
-Use `generic` for worksheets, forms, templates, and other practical appendix material that does not match a calibrated type. The 15-page generic allowance is a starting point; a short worksheet appendix can use `generic:6`, and a long workbook can use `generic:30`. An HTML index is a book-level decision, not a genre default; add `index` to `--back-matter` when the outline chooses one.
+Use `generic` for worksheets, forms, templates, and other practical appendix material that does not match a calibrated type. The 15-page generic allowance is a starting point; a short worksheet appendix can use `generic:6`, and a long workbook can use `generic:30`. An HTML index is a book-level decision, not a genre default; add `index` to `--back-matter` only when the outline records a specific request.
 
 These are planning defaults, not genre requirements. A history book with no chronology is not incomplete; a philosophy book with no glossary may be right if the terms are defined at first use. Do not add an appendix or a back-matter file to fill a quota. The genre index in [genres](genres/README.md) is the authority for required chapter modules.
 
@@ -353,8 +355,8 @@ The page totals include part framing, three appendices, and 10 front/back pages.
 ## 7. Using the estimate in a book directory
 
 1. **Fix the part count, chapter count, appendix types, and back-matter set first.** The estimate is only as good as the plan. A chapter that will be split into two is two chapters.
-2. **Run the estimator.** Use `--chapters`, `--parts`, `--appendices`, `--back-matter`, `--introduction-pages`, and, if the book uses one, `--preface-pages` to match the plan. Use `--target-pages` if the page goal comes first.
-3. **Paste the markdown table into the book's `outline.md` §8.** `--markdown` writes aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows, which `tools/check_budget.py` accepts when no individual rows for those groups are present. Keep the measure line: “500 words per text page,” or the measure you passed to `--words-per-page`. If the book uses the optional preface, keep its row; the budget checker maps `Preface` to `front/*-preface.md`.
+2. **Run the estimator.** Use `--chapters`, `--parts`, `--appendices`, `--back-matter`, `--introduction-pages`, and, only when the plan records a specific request, `--preface-pages` to match the plan. Use `--target-pages` if the page goal comes first.
+3. **Paste the markdown table into the book's `outline.md` §8.** `--markdown` writes aggregate `Part introductions`, `Part conclusions`, `Chapters`, `Appendices`, and `Back matter` rows, which `tools/check_budget.py` accepts when no individual rows for those groups are present. Keep the measure line: “500 words per text page,” or the measure you passed to `--words-per-page`. If the book has a specifically requested preface, keep its row; the budget checker maps `Preface` to `front/*-preface.md`. A requested index appears in the back-matter row.
 4. **Keep the book's outline authoritative.** The generated table is a starting plan. Replace aggregate rows with individual rows when the draft makes that useful, but do not keep both: the checker warns about a duplicate aggregate.
 5. **Run `make budget BOOK=bookNN`.** It compares the checker's body-word count with the outline table and computes text pages line by line. `make budget-check BOOK=bookNN` fails on drift at release. Before the units are seeded, the aggregate rows have no files to compare and the checker reports `budget-aggregate-empty`; that is a planning-stage warning, not a sizing failure. After the units exist, every manuscript file must be mapped or the checker reports `budget-file-unmapped`.
 6. **Reconcile with the proof.** Text pages exclude notes, images, captions, and code; the PDF sets them, and its length can differ in either direction. Run `make pdf BOOK=bookNN`, measure the text length, and record the difference. Do not report the estimate as the measured length.
@@ -375,7 +377,7 @@ The estimator does not read `outline.md`, and `check_budget.py` does not run the
 - **The 500-word page is a convention.** The source measured about 496 words per page in the footnote-free PDF. That is close enough for planning, not for a page guarantee.
 - **Chapter targets drive the spread.** Pick a target deliberately. Do not treat the 18-page default as a quota or the 7,100–10,800 interval as a license to write a 22-page chapter without a reason.
 - **The estimate is not the acceptance check.** `make budget BOOK=bookNN` and the measured PDF are. An estimate that reconciles with nothing is a guess with a table around it.
-- **Front/back matter is a fixed allowance.** The 10 pages cover generated title, rights, and contents pages. A book with acknowledgments or other generated back matter may need more; pass `--front-matter-pages` and record the decision. An optional preface is a manuscript unit, not generated front matter: add it with `--preface-pages` and keep its own budget row. A glossary or HTML index is named back matter, not an appendix.
+- **Front/back matter is a fixed allowance.** The 10 pages cover generated title, rights, and contents pages. A book with acknowledgments or other generated back matter may need more; pass `--front-matter-pages` and record the decision. A preface is a manuscript unit, not generated front matter: add it with `--preface-pages` only when specifically requested and keep its own budget row. A glossary or HTML index is named back matter, not an appendix; an HTML index is added only when specifically requested.
 - **The hard caps are structural.** The checker and estimator allow at most 12 parts and 50 chapters. Do not raise the caps without changing the build, the checker, and the documentation together.
 
 ---
@@ -384,7 +386,9 @@ The estimator does not read `outline.md`, and `check_budget.py` does not run the
 
 - [ ] The part count and chapter count are recorded in `outline.md`; every chapter belongs to a part.
 - [ ] The appendix types and named back-matter set are recorded in `outline.md`; no glossary or works list is mislabeled as an appendix.
-- [ ] The optional preface, if used, has its own allowance and budget row; the Introduction is then `front/01-introduction.md`.
+- [ ] The outline records “No preface” and “No index” unless the author specifically requested either; a requested unit has its own allowance and budget row.
+- [ ] A requested preface is `front/00-preface.md`, and the Introduction is then `front/01-introduction.md`.
+- [ ] A requested HTML index is `back/NN-index.md` and is budgeted as named back matter, not as an appendix.
 - [ ] The estimator has been run with the planned values, and the output is in `outline.md` §8.
 - [ ] The measure line states 500 body words per text page, or the calibrated replacement.
 - [ ] The budget table uses one form: aggregate rows or individual rows, not both, for each group.

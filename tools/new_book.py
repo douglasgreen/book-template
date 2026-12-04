@@ -68,7 +68,7 @@ def readme_text(title: str, directory: str) -> str:
 - **Book plan:** [`outline.md`](outline.md) — argument, structure, budget, and conventions.
 - **Current state:** [`status.md`](status.md) — stage, file status, and blockers.
 - **Visual register:** [`visuals.md`](visuals.md) — maps, figures, images, captions, alt text, rights.
-- **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/).
+- **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/) — the Introduction (a preface only if specifically requested), mandatory part divisions, appendices, and named back matter (an index only if requested).
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and publication images.
 
@@ -137,7 +137,11 @@ optional; a part with neither is a silent grouping.
 
 ## 3. Front matter
 
-### 3.1 Introduction
+### 3.1 Preface
+
+**Decision:** No preface. A preface is included only when the author specifically requests one. A requested preface is `front/00-preface.md`, the Introduction becomes `front/01-introduction.md`, and the preface gets its own budget row.
+
+### 3.2 Introduction
 
 **File:** [`front/00-introduction.md`](front/00-introduction.md)
 
@@ -199,7 +203,9 @@ the reader’s route, and define the vocabulary the chapters use.
 **Word target:** [target].
 
 At least one appendix is required. A glossary, works list, further-reading
-guide, afterword, or index is named back matter, not an appendix.
+guide, or afterword is named back matter, not an appendix. An index is not
+included unless the author specifically requests one; a requested HTML index is
+`back/NN-index.md` and gets its own budget row.
 
 ---
 
@@ -230,7 +236,9 @@ generate a calibrated planning table, paste it here, and reconcile it with
 | [`back/00-appendix-a.md`](back/00-appendix-a.md) | Appendix A | Replace the scaffold. |
 
 The authoritative status record is [`status.md`](status.md). This table is a
-manifest only; it does not carry file status.
+manifest only; it does not carry file status. The book has no preface and no
+index unless the author specifically requests one; record either request, or
+the default decisions, in this plan before seeding the files.
 """
 
 
@@ -275,9 +283,10 @@ and stage gates are in [`docs/writing-process.md`](../docs/writing-process.md#13
 | [`body/01-part/00-chapter-1.md`](body/01-part/00-chapter-1.md) | Chapter 1 | `seeded` | — | Scaffold only. | Replace with the real chapter. |
 | [`back/00-appendix-a.md`](back/00-appendix-a.md) | Appendix A | `seeded` | — | Scaffold only. | Replace with the real appendix. |
 
-The optional Preface is not present. When used, it is `front/00-preface.md` and
-the Introduction moves to `front/01-introduction.md`; both files need status
-rows.
+The book has no preface and no index. Each is added only when specifically
+requested. A requested preface is `front/00-preface.md`, and the Introduction
+moves to `front/01-introduction.md`; both files need status rows. A requested
+HTML index is `back/NN-index.md`.
 
 The status vocabulary is `planned`, `seeded`, `researched`, `drafted`,
 `checked`, `integrated`, `released`. A substantive later change reopens the
@@ -310,7 +319,7 @@ The marketing cover is not an interior visual. It is recorded in
 |---|---|---|---|
 | **Subject and genre** | The scaffold has a placeholder subject. | Author | Fill the overview and name the genre document. |
 | **Chapter and part count** | The scaffold has one part and one chapter. | Author | Estimate the real plan with `make sizing`. |
-| **Named back matter** | The scaffold has no glossary, works list, or index. | Author | Record the real back-matter set in `outline.md`. |
+| **Named back matter** | The scaffold has no glossary, works list, or index. | Author | Record the real back-matter set in `outline.md`. An index is added only when specifically requested. |
 | **Cover** | No cover asset exists. | Author | Add `images/cover.jpg` before release. |
 | **Rights** | The scaffold uses a placeholder rights line. | Author | Record the real rights basis in `metadata.yaml`. |
 

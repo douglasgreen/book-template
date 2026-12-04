@@ -24,7 +24,7 @@ The demonstration is intentionally small. A real book may have up to 50 chapters
 
 ## A note on terms
 
-This book uses **unit** for one manuscript file: the Preface, the Introduction, a part introduction or conclusion, a chapter, an appendix, or a named back-matter file. It uses **stage** for a step in the writing process, **gate** for the condition that must be met before the next stage, and **register** for the book-specific record of visuals or data.
+This book uses **unit** for one manuscript file: a requested preface, the Introduction, a part introduction or conclusion, a chapter, an appendix, or a named back-matter file. It uses **stage** for a step in the writing process, **gate** for the condition that must be met before the next stage, and **register** for the book-specific record of visuals or data.
 
 The demonstration is current as of November 2026. A real book must record its own research cutoff and treat later events accordingly.[^intro-scope]
 

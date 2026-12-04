@@ -156,20 +156,20 @@ If the TOC includes a list of maps or illustrations, each entry should link to t
 ### 4.2 Design response
 
 - A flat TOC with one entry per manuscript unit is valid and usable.
-- An optional preface (`front/00-preface.md`) is a level-one entry at the front of the TOC and does not renumber the chapters. When it is present, the Introduction is `front/01-introduction.md`.
+- A preface is not included unless specifically requested. When one is requested (`front/00-preface.md`), it is a level-one entry at the front of the TOC and does not renumber the chapters; the Introduction is then `front/01-introduction.md`.
 - Mandatory part introductions are level-one entries. A flat TOC with a part introduction followed by its chapters is valid and ordered. A two-level Part/Chapter TOC would require a different heading hierarchy; do not simply raise `--toc-depth`, because that adds every level-two section and floods the TOC. The default `--toc-depth=1` is correct for the current structure.
 - Test every TOC link in Kindle Previewer. A TOC that resolves in the browser may fail in the converted book.
 - Do not put page numbers in the TOC or the body. Inline page numbers are a critical KDP quality issue.
 
 ### 4.3 Index
 
-A back-of-book index with page numbers is not a Kindle artifact. Reflowable text has no fixed pages, and the reader cannot use a printed page number. The book has three choices:
+A back-of-book index with page numbers is not a Kindle artifact. Reflowable text has no fixed pages, and the reader cannot use a printed page number. A book has no index unless the author specifically requests one. When an index is requested, the book has three choices:
 
-1. **No index.** Rely on search, the linked TOC, and X-Ray. This is the default for narrative non-fiction.
-2. **HTML index.** A curated back-matter page of entries linked to headings or anchors. Use it for reference works, textbooks, and guides. It is named back matter (`back/NN-index.md`), not an appendix, so it is in the manuscript manifest, linked from the TOC, and tested like any other internal link.
-3. **Print index.** Build it from print page proofs for a separate print edition. Do not insert page numbers into the EPUB.
+1. **No index.** Rely on search, the linked TOC, and X-Ray. This is the default and the assumed choice when the outline says nothing.
+2. **HTML index.** A curated back-matter page of entries linked to headings or anchors. Add one only when specifically requested, for reference works, textbooks, and guides. It is named back matter (`back/NN-index.md`), not an appendix, so it is in the manuscript manifest, linked from the TOC, and tested like any other internal link.
+3. **Print index.** Build it from print page proofs only when a separate print edition specifically needs one. Do not insert page numbers into the EPUB.
 
-Record the choice in `outline.md`. Do not generate an index mechanically from every word; a concordance is not an index. Do not promise an index in the description or the front matter unless it exists.
+Record the decision in `outline.md`; “No index” is the default. Do not generate an index mechanically from every word; a concordance is not an index. Do not promise an index in the description or the front matter unless it exists.
 
 ---
 
@@ -652,7 +652,7 @@ In each case, follow the stricter or more current operational rule and verify in
 | **Images** | JPEG/PNG; RGB/sRGB; 300 PPI; 1,200 × 1,800 full page; 80% width for text-bearing images; alt text. |
 | **Tables** | HTML, not images; under 100 rows and 11 columns; captions and headers; test at font size 3. |
 | **Code, recipes, checklists** | Text, not screenshots; `pre-wrap`; no horizontal scrolling; one action or step per line. |
-| **Index** | No page-number index in a reflowable book; use search/X-Ray, a linked HTML index, or a print-only index. |
+| **Index** | No index by default; add a linked HTML index only when specifically requested. No page-number index in a reflowable book; a print-only index belongs to a separate edition. |
 | **Notes** | `aside` plus `epub:type="footnote"`; bidirectional links; one note per reference by default; end of chapter or book. |
 | **Accessibility** | Language, headings, lists, table headers, alt text, contrast, ACE check, and EPUB accessibility metadata. |
 | **Validation** | Kindle Previewer 4; EPUBCheck is necessary but not sufficient. |

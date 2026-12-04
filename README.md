@@ -59,9 +59,9 @@ bookNN/
   outline.md        # argument, structure, chapter entries, budget, conventions
   status.md         # stage, file status, production status, blockers
   visuals.md        # map, figure, and image register
-  front/            # optional Preface and required Introduction
+  front/            # Introduction (a preface only if specifically requested)
   body/NN-part/     # mandatory part directories and chapters
-  back/             # appendices first, then named back matter
+  back/             # appendices first, then named back matter (index only if requested)
   data/             # the records behind the tables
   images/           # cover master and publication visual assets
 ```

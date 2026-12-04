@@ -13,7 +13,7 @@ directory as a model for `book02/`.
 - **Book plan:** [`outline.md`](outline.md) — the argument, structure, chapter entries, appendices, budget, and conventions.
 - **Current state:** [`status.md`](status.md) — stage, file status, production status, blockers.
 - **Visual register:** [`visuals.md`](visuals.md) — maps, figures, images, captions, alt text, rights.
-- **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/) — the optional preface and Introduction; mandatory part divisions; appendices and named back matter.
+- **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/) — the Introduction (a preface only if specifically requested); mandatory part divisions; appendices and named back matter (an index only if requested).
 - **Data:** [`data/`](data/) — the records behind the tables.
 - **Visual assets:** [`images/`](images/) — the cover and the publication images.
 

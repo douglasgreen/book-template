@@ -38,7 +38,7 @@
 | [`back/01-appendix-b.md`](back/01-appendix-b.md) | Appendix B. Data Tables | `seeded` | November 29, 2026 | Demonstration table backed by `data/appendix-b/`. | Replace with the real data appendix; verify every cell. |
 | [`back/02-glossary.md`](back/02-glossary.md) | Glossary | `seeded` | November 29, 2026 | Template scaffold; structural check only. | Replace with the real glossary; keep it in named back matter, not in an appendix. |
 
-The optional Preface is not present. When used, it is `front/00-preface.md` and the Introduction moves to `front/01-introduction.md`; both files need status rows.
+The book has no preface and no index. Each is added only when specifically requested. A requested preface is `front/00-preface.md`, and the Introduction moves to `front/01-introduction.md`; both files need status rows. A requested HTML index is `back/NN-index.md`.
 
 The authoritative stage vocabulary is `planned`, `seeded`, `researched`, `drafted`, `checked`, `integrated`, `released`. A substantive later change reopens the affected status.
 
@@ -73,7 +73,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 | **Book subject and genre** | The demonstration is meta; a real book must choose a subject and a genre document. | Author | Fill the overview and name the genre document in `outline.md`. |
 | **Chapter and part count** | The demonstration has one part and one chapter. | Author | Estimate the real plan with `make sizing` or `python3 tools/estimate_book.py`, then record the counts in `outline.md` before seeding. |
 | **Part framing** | The demonstration uses both a part introduction and a part conclusion. | Author | Decide which parts need framing; add or remove the files and update the outline, status, and budget together. |
-| **Named back matter** | The demonstration has a glossary but no afterword, works list, or index. | Author | Record the real back-matter set in `outline.md`; choose at most one of bibliography, references, or further reading. |
+| **Named back matter** | The demonstration has a glossary but no afterword, works list, or index. | Author | Record the real back-matter set in `outline.md`; choose at most one of bibliography, references, or further reading. An index is added only when specifically requested. |
 | **Cover** | No cover asset exists. The EPUB builds without one; KDP adds a marketing cover. | Author | Add `images/cover.jpg` and update `metadata.yaml` before release. |
 | **Data program** | Only the demonstration table exists. | Author | Plan the real tables in `outline.md` and `data/`. |
 | **Visual program** | No interior visuals are registered. | Author | Register the real maps, figures, and images in `visuals.md`. |
@@ -87,6 +87,7 @@ Visual status vocabulary: `planned`, `sourced`, `produced`, `verified`. See [`do
 
 | Date | Change | Stage affected |
 |---|---|---|
+| December 4, 2026 | Recorded that the book has no preface and no index by default; either is added only when specifically requested. | 1 |
 | December 4, 2026 | Moved the book's files into `book01/` for the multi-book series layout; updated links to the shared `docs/` system. | 0–2, 8–9 |
 | November 30, 2026 | Review fixes: dedupe-note numbering scoped to each EPUB chapter, EPUB metadata replacement for self-closing schema elements and single-quoted roles, publication example extensions, HTML proof table wrapping, demo budget note, data status vocabulary and status/data cross-check, caption lookup tolerance, and placeholder access-date and example-URL detection. | 0–2, 5–9 |
 | November 29, 2026 | Restructured the manuscript into `front/`, mandatory `body/NN-part/` divisions with optional part introductions and conclusions, and `back/` with appendices plus named back matter. Updated the build, checker, budget checker, estimator, demonstration, and documentation. | 0–2, 8–9 |

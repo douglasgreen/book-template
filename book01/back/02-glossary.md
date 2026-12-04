@@ -8,7 +8,7 @@ Table 1 defines the system’s core terms. The definitions are working definitio
 
 | Term | Meaning |
 |---|---|
-| **Unit** | One manuscript file: the Preface, the Introduction, a part framing file, a chapter, an appendix, or a named back-matter file. |
+| **Unit** | One manuscript file: a requested preface, the Introduction, a part framing file, a chapter, an appendix, or a named back-matter file. |
 | **Stage** | A step in the writing process with a saved output and a gate. |
 | **Gate** | The condition that must be met before the next stage begins. |
 | **Outline** | The book plan: argument, structure, entries, budgets, and conventions. |

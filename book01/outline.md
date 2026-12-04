@@ -47,15 +47,15 @@ General non-fiction demonstration. This sample uses the full generic module set 
 
 | Unit | File | Words | Text pages | Purpose |
 |---|---|---:|---:|---|
-| **Introduction** | [`front/00-introduction.md`](front/00-introduction.md) | 550 | 2 | State the template's problem, method, and route. |
+| **Introduction** | [`front/00-introduction.md`](front/00-introduction.md) | 551 | 2 | State the template's problem, method, and route. |
 | **Part 1 Introduction** | [`body/01-part/00-part-introduction.md`](body/01-part/00-part-introduction.md) | 297 | 1 | Frame the part and hand the reader to Chapter 1. |
 | **Chapter 1** | [`body/01-part/01-chapter-1.md`](body/01-part/01-chapter-1.md) | 2,270 | 5 | Demonstrate the chapter architecture and the linked records. |
 | **Part 1 Conclusion** | [`body/01-part/02-part-conclusion.md`](body/01-part/02-part-conclusion.md) | 219 | 1 | Harvest the part's insight and hand the reader to the back matter. |
 | **Appendix A** | [`back/00-appendix-a.md`](back/00-appendix-a.md) | 464 | 1 | Show a document appendix and a model chapter brief. |
 | **Appendix B** | [`back/01-appendix-b.md`](back/01-appendix-b.md) | 289 | 1 | Show a data table backed by a `data/` record. |
-| **Glossary** | [`back/02-glossary.md`](back/02-glossary.md) | 290 | 1 | Define the system's terms as named back matter. |
+| **Glossary** | [`back/02-glossary.md`](back/02-glossary.md) | 291 | 1 | Define the system's terms as named back matter. |
 | **Front/back matter** | Generated | — | 2 | Title page, rights, contents. |
-| **Total** | — | 4,379 | 14 | Demonstration only, not a publication target. |
+| **Total** | — | 4,381 | 14 | Demonstration only, not a publication target. |
 
 The demonstration has one part and one chapter. A real book has one to twelve parts and one to fifty chapters. Part divisions are mandatory: every chapter lives in `body/NN-part/`, even when the book has only one part. A part holds at least one chapter. A part introduction and a part conclusion are optional, but a part with neither is a silent grouping that does not appear in the book's table of contents.
 
@@ -67,16 +67,18 @@ A real book chooses a length band before fixing the count: **Short** is 8–15 c
 
 ## 3. Front matter
 
-### 3.1 Preface (optional)
+### 3.1 Preface (only if specifically requested)
 
-**File:** `front/00-preface.md` when used; the Introduction then becomes `front/01-introduction.md`.
+**Decision:** This book has no preface. A preface is not part of the default plan; add one only when the author specifically requests it. Without that request, the Introduction is `front/00-introduction.md` and no preface file exists.
+
+**File:** `front/00-preface.md` when specifically requested; the Introduction then becomes `front/01-introduction.md`.
 
 **Purpose.** A short note on the book's origin, scope, or limits that would interrupt the Introduction if it were placed there.
 
 **Rules:**
 
-- The Preface is optional. When absent, the Introduction is `front/00-introduction.md` and no renumbering is needed.
-- When present, it is the first manuscript file and the Introduction follows it.
+- A preface is included only when specifically requested. Without a request, the Introduction is `front/00-introduction.md` and no renumbering is needed.
+- When requested and present, it is the first manuscript file and the Introduction follows it.
 - It has one H1 and no chapter number. Use the `preface-` note prefix.
 - Budget its words and pages separately from the generated front/back allowance.
 - Do not use it for acknowledgments, a second introduction, or a summary of the whole book.
@@ -276,7 +278,7 @@ A practical chapter still makes an argument: the method has a reason, the reason
 
 ## 5. Back matter
 
-Back matter contains the appendices and any named reference files the book needs. Appendices are lettered and use `NN-appendix-X.md`. A glossary, bibliography, references list, further-reading guide, afterword, or index is **not** an appendix: it uses its own name (`NN-glossary.md`, `NN-bibliography.md`, and so on) and follows the appendix files in the back-matter sequence.
+Back matter contains the appendices and any named reference files the book needs. Appendices are lettered and use `NN-appendix-X.md`. A glossary, bibliography, references list, further-reading guide, afterword, or index is **not** an appendix: it uses its own name (`NN-glossary.md`, `NN-bibliography.md`, and so on) and follows the appendix files in the back-matter sequence. An index is not part of the default plan; add one only when specifically requested.
 
 Order in `back/`:
 
@@ -284,7 +286,7 @@ Order in `back/`:
 2. `NN-appendix-a.md`, `NN-appendix-b.md`, … in contiguous letters.
 3. `NN-glossary.md` (optional).
 4. One works list: `NN-bibliography.md`, `NN-references.md`, or `NN-further-reading.md` (optional).
-5. `NN-index.md` (optional).
+5. `NN-index.md` (only if specifically requested).
 
 At least one appendix is required. Choose at most one works list.
 
@@ -335,7 +337,7 @@ At least one appendix is required. Choose at most one works list.
 
 **Word target:** 290.
 
-A real book chooses its own appendices. Common appendix types are documents, data tables, maps and gazetteer, chronology, historiography, methodology, and exercises. A glossary, works list, further-reading guide, and HTML index are named back matter. Every appendix must contain the material it promises. Use the [sizing type menu](../docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](../docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
+A real book chooses its own appendices. Common appendix types are documents, data tables, maps and gazetteer, chronology, historiography, methodology, and exercises. A glossary, works list, further-reading guide, and HTML index are named back matter; an index is added only when specifically requested. Every appendix must contain the material it promises. Use the [sizing type menu](../docs/sizing.md#4-appendix-type-menu) and the [genre planning defaults](../docs/sizing.md#5-appendix-types-by-genre) to choose and size the appendix program before fixing the count.
 
 ---
 
@@ -363,19 +365,19 @@ A real book records every visual in `visuals.md` before it is promised in a part
 
 **Measure:** 500 words per text page, calibrated for a 10.5–11 pt serif on US Letter with the project's PDF stylesheet. Recheck after a layout change. Text pages are a planning allowance, not a PDF page count: each line is `ceil(body words ÷ 500)`, and the total is the sum of the rounded lines plus the fixed front/back-matter allowance. Images, image captions, and combined note lists are outside the measure. The checker's body-word count includes prose, headings, table cells, table captions, and table source/notes lines; it excludes image captions, image alt text, footnote definitions, and fenced or inline code. Run `make budget BOOK=book01` to compare the checker count with this table; `make budget-check BOOK=book01` fails on drift.
 
-For a real book, start from [`docs/sizing.md`](../docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count, part count, appendix types, and named back matter; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. The estimator models part framing at 2 pages (1,000 words) per part introduction and 1 page (500 words) per part conclusion by default, and it derives about one part per four chapters unless `--parts` is given. Add a `Preface` row and pass `--preface-pages` if the book uses one. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
+For a real book, start from [`docs/sizing.md`](../docs/sizing.md) and `python3 tools/estimate_book.py` with the planned chapter count, part count, appendix types, and named back matter; `--markdown` writes the aggregate table below, and `--target-pages` solves for a chapter count. The estimator models part framing at 2 pages (1,000 words) per part introduction and 1 page (500 words) per part conclusion by default, and it derives about one part per four chapters unless `--parts` is given. Add a `Preface` row and pass `--preface-pages` only if a preface is specifically requested; add `--back-matter index` only if an index is specifically requested. The demonstration's small table is a scaffold, not a sizing estimate. The estimator is a planning allowance; the measured PDF is the final check.
 
 | Component | Words | Text pages | Notes |
 |---|---:|---:|---|
-| Introduction | 550 | 2 | 550 ÷ 500 = 1.10, rounded up to 2. |
+| Introduction | 551 | 2 | 551 ÷ 500 = 1.10, rounded up to 2. |
 | Part 1 Introduction | 297 | 1 | — |
 | Chapter 1 | 2,270 | 5 | 2,270 ÷ 500 = 4.54, rounded up to 5. |
 | Part 1 Conclusion | 219 | 1 | — |
 | Appendix A | 464 | 1 | — |
 | Appendix B | 289 | 1 | — |
-| Glossary | 290 | 1 | Named back matter, not an appendix. |
+| Glossary | 291 | 1 | Named back matter, not an appendix. |
 | Front/back matter | — | 2 | Generated title page, rights, contents. |
-| **Total** | **4,379** | **14** | Demonstration only. |
+| **Total** | **4,381** | **14** | Demonstration only. |
 
 The demonstration scales the estimator's 10-page front/back allowance down to 2 pages for its seven files; a real book should use the 10-page default, or pass `--front-matter-pages` to record a different decision.
 
@@ -393,7 +395,7 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 - **Quotation style:** curly quotation marks and apostrophes; spaced em dashes; en dashes for ranges; ellipsis character.
 - **Note keys:** `preface-`, `intro-`, `partNN-`, `chNN-`, `app-a-`, `glossary-`, `bibliography-`, and so on, followed by a descriptive phrase.
 - **Cross-references:** “Part 1”; “Ch. 1, §2.1”; “App. B, Table 1”; no space after §.
-- **Index:** no index, HTML index, or print-only index. State which. An HTML index is `back/NN-index.md`, not an appendix.
+- **Index:** No index (default). Add an HTML index only when specifically requested; an HTML index is `back/NN-index.md`, not an appendix. A print-only index belongs to a separate print edition.
 - **Answer key:** location, access, and rights, if the book has exercises.
 - **Translation:** policy for translated quotations, titles, and terms.
 - **Calendars:** policy for dates from more than one system.
@@ -403,7 +405,7 @@ The budget is a planning allowance, not a claim about the rendered PDF. The PDF 
 
 | Term | Meaning |
 |---|---|
-| **Unit** | One manuscript file: the Preface, the Introduction, a part framing file, a chapter, an appendix, or a named back-matter file. |
+| **Unit** | One manuscript file: a requested preface, the Introduction, a part framing file, a chapter, an appendix, or a named back-matter file. |
 | **Stage** | A step in the writing process with a saved output and a gate. |
 | **Gate** | The condition that must be met before the next stage. |
 | **Register** | The book-specific record of visuals (`visuals.md`) or data (`data/`). |
@@ -422,7 +424,8 @@ Fill this checklist before drafting. A new genre inherits these decisions rather
 | Decision | This book | Notes |
 |---|---|---|
 | **Genre document** | — | Name the `docs/genres/<genre>.md` file and the modules it requires. |
-| **Index** | No index | Choose no index, HTML index (`back/NN-index.md`), or print-only index. |
+| **Preface** | None | A preface is included only when specifically requested. |
+| **Index** | No index (not requested) | Add an index only when specifically requested; choose HTML (`back/NN-index.md`) or print-only. |
 | **Exercises and answer key** | None | Location, access, and rights if the book has exercises. |
 | **Translation policy** | None | How translated quotations, titles, and terms are marked. |
 | **Calendar policy** | Gregorian | How dates from other systems are shown and converted. |
@@ -449,6 +452,6 @@ The genre documents say which of these decisions are mandatory for that genre. A
 | [`back/01-appendix-b.md`](back/01-appendix-b.md) | Appendix B | Data tables. |
 | [`back/02-glossary.md`](back/02-glossary.md) | Glossary | Named back matter, not an appendix. |
 
-The preface is optional and is not present in this demonstration. When used, it is `front/00-preface.md` and the Introduction moves to `front/01-introduction.md`.
+The book has no preface and no index. A preface or an index is added only when specifically requested. A requested preface is `front/00-preface.md`, and the Introduction moves to `front/01-introduction.md`; a requested HTML index is `back/NN-index.md`.
 
 The authoritative status record is [`status.md`](status.md). This table is a manifest only; it does not carry file status.

@@ -31,27 +31,29 @@
 
 | Part | Required? | Job | Where it lives |
 |---|---|---|---|
-| **Front matter** | Yes | Title page, rights, contents. An optional preface sits before the Introduction. Acknowledgments, if any, are generated or added outside the supported manuscript manifest. | Generated from `metadata.yaml` and the build; the preface and Introduction are manuscript files in `front/`. |
-| **Introduction** | Yes | States the book's question, thesis, method, sources and silences, language, periodization, and reader's route. It is not Chapter 1. | `front/00-introduction.md`, or `front/01-introduction.md` when a preface is present. |
+| **Front matter** | Yes | Title page, rights, contents. A preface sits before the Introduction only when specifically requested. Acknowledgments, if any, are generated or added outside the supported manuscript manifest. | Generated from `metadata.yaml` and the build; a requested preface and the Introduction are manuscript files in `front/`. |
+| **Introduction** | Yes | States the book's question, thesis, method, sources and silences, language, periodization, and reader's route. It is not Chapter 1. | `front/00-introduction.md`, or `front/01-introduction.md` when a requested preface is present. |
 | **Parts** | Yes, at least one | Interpretive groupings of chapters. A part is not a date bin or a second table of contents. | `body/01-part/`, `body/02-part/`, … |
 | **Part framing** | Optional | A part introduction orients the reader; a part conclusion harvests the part and bridges to the next unit. | `body/NN-part/00-part-introduction.md` and `body/NN-part/NN-part-conclusion.md`. |
 | **Chapters** | Yes, at least one | Each chapter makes a bounded argument, supports it, and hands off to the next unit. | `body/NN-part/NN-chapter-N.md`. |
 | **Appendices** | Yes, at least one | Reference material that would interrupt the narrative: documents, data tables, maps, chronology, historiography, methodology, or exercises. | `back/NN-appendix-a.md`, `NN-appendix-b.md`, … |
-| **Named back matter** | Optional | A glossary, bibliography, references list, further-reading guide, afterword, or HTML index. These are not appendices. | `back/NN-glossary.md`, `NN-bibliography.md`, `NN-references.md`, `NN-further-reading.md`, `NN-afterword.md`, or `NN-index.md`. |
+| **Named back matter** | Optional | A glossary, bibliography, references list, further-reading guide, afterword, or HTML index. These are not appendices. An index is added only when specifically requested. | `back/NN-glossary.md`, `NN-bibliography.md`, `NN-references.md`, `NN-further-reading.md`, `NN-afterword.md`, or `NN-index.md`. |
 
-The preface (when used), Introduction, part framing, chapters, appendices, and named back matter are the manuscript. Generated front and back matter is added only when the book needs it. Every chapter lives inside a part; part divisions are mandatory, not an optional outline grouping.
+**Default exclusions.** A book has no preface and no index unless the author specifically requests one. The Introduction is the first manuscript unit by default, at `front/00-introduction.md`. Absence is a decision, not an omission: record “No preface” and “No index” in `outline.md`. Do not add either unit to fill a front- or back-matter slot.
+
+A requested preface, the Introduction, part framing, chapters, appendices, and named back matter are the manuscript. Generated front and back matter is added only when the book needs it. Every chapter lives inside a part; part divisions are mandatory, not an optional outline grouping.
 
 ### Index
 
-A reflowable Kindle book has no fixed pages, so a conventional back-of-book index with page numbers is not a Kindle artifact. Choose one policy and record it in `outline.md`:
+A back-of-book index is not part of the default plan. A reflowable Kindle book also has no fixed pages, so a conventional page-number index is not a Kindle artifact. Add an index only when the author specifically requests one, and record the decision in `outline.md`:
 
 | Policy | Use when | What to build |
 |---|---|---|
-| **No index (default)** | The book is narrative, argument-led, or short enough that search, the TOC, and X-Ray are sufficient. | Nothing. Say “No index” in the outline so the decision is explicit. |
-| **HTML index** | The book is a reference work, a textbook, or a guide whose readers will look up terms repeatedly. | A back-matter page of linked entries. Link each entry to a heading or anchor, never to a page number. Keep the entries curated, test every link, and do not auto-generate a concordance. |
-| **Print index** | A separate print edition needs one. | A print-only index generated from the print page proofs. Do not put page numbers into the EPUB. |
+| **No index (default)** | Every book, unless the author specifically requests an index. The book is narrative, argument-led, or short enough that search, the TOC, and X-Ray are sufficient. | Nothing. Record “No index” in the outline; this is the assumed choice when the outline says nothing. |
+| **HTML index (only if requested)** | The author specifically requests an index for a reference work, textbook, or guide whose readers will look up terms repeatedly. | A back-matter page of linked entries. Link each entry to a heading or anchor, never to a page number. Keep the entries curated, test every link, and do not auto-generate a concordance. |
+| **Print index (only if requested)** | A separate print edition specifically needs one. | A print-only index generated from the print page proofs. Do not put page numbers into the EPUB. |
 
-An HTML index is named back matter (`back/NN-index.md`), not an appendix. It is in the manifest, gets an outline entry, a status row, and a link check, and it uses the `index` key in the [back-matter menu](sizing.md#42-named-back-matter-types). A generated index that links to the wrong section is worse than no index.
+A requested HTML index is named back matter (`back/NN-index.md`), not an appendix. It is in the manifest, gets an outline entry, a status row, and a link check, and it uses the `index` key in the [back-matter menu](sizing.md#42-named-back-matter-types). A print index belongs to the print edition, not the EPUB manuscript. A generated index that links to the wrong section is worse than no index.
 
 ---
 
@@ -150,7 +152,7 @@ The `Sizing key` column is the argument to `tools/estimate_book.py --appendices`
 
 ### Named back matter
 
-A glossary, works list, further-reading guide, afterword, or HTML index is back matter, not an appendix. Name the file after its job and place it in the back-matter sequence:
+A glossary, works list, further-reading guide, afterword, or HTML index is back matter, not an appendix. An HTML index is added only when specifically requested. Name the file after its job and place it in the back-matter sequence:
 
 | Type | File | Job | Sizing key |
 |---|---|---|---|
@@ -159,9 +161,9 @@ A glossary, works list, further-reading guide, afterword, or HTML index is back 
 | **Bibliography** | `back/NN-bibliography.md` | A works list; choose one works-list form. | `bibliography` |
 | **References** | `back/NN-references.md` | A works list; choose one works-list form. | `references` |
 | **Further reading** | `back/NN-further-reading.md` | An annotated reader's guide; choose one works-list form. | `further-reading` |
-| **HTML index** | `back/NN-index.md` | Linked entries to headings or anchors, curated and checked. | `index` |
+| **HTML index (only if requested)** | `back/NN-index.md` | Linked entries to headings or anchors, curated and checked. | `index` |
 
-The back-matter keys are the argument to `tools/estimate_book.py --back-matter`. At most one of bibliography, references, and further-reading is allowed. A glossary is not an appendix merely because it is alphabetical. The named vocabulary is deliberately small; if a book needs another named back-matter type, add it to the checker, the build, and this document in the same change rather than disguising it as an appendix.
+The back-matter keys are the argument to `tools/estimate_book.py --back-matter`. At most one of bibliography, references, and further-reading is allowed. A glossary is not an appendix merely because it is alphabetical. An HTML index is not part of the default plan. The named vocabulary is deliberately small; if a book needs another named back-matter type, add it to the checker, the build, and this document in the same change rather than disguising it as an appendix.
 
 ### Appendix rules
 
@@ -204,7 +206,7 @@ Parts are mandatory. Every chapter lives in `body/NN-part/`, even when the book 
 - **Part conclusion.** 300–800 words, normally shorter than the introduction. Harvest the part's claims and build the bridge to the next unit; introduce no new evidence.
 - **TOC depth.** Keep `--toc-depth=1`. A part introduction is a level-one entry; the chapters are level-one entries too, so the TOC is flat but ordered. Do not raise the depth to manufacture nesting: that adds every level-two section and floods the TOC.
 - **Silent parts.** A part with neither a part introduction nor a part conclusion is a structural grouping only; it does not appear as a named part in the book. Use framing files when the part name should reach the reader.
-- **Preface.** An optional preface uses `front/00-preface.md` and moves the Introduction to `front/01-introduction.md`. It is built before the Introduction and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters. Budget its words and pages separately from the 10-page front/back allowance.
+- **Preface.** A preface is not included by default. Add one only when the author specifically requests it; without that request, the Introduction is `front/00-introduction.md`. When requested, it uses `front/00-preface.md` and moves the Introduction to `front/01-introduction.md`. It is built before the Introduction and appears at TOC depth 1. Do not add it to the chapter count or renumber the chapters. Budget its words and pages separately from the 10-page front/back allowance.
 
 ---
 
@@ -240,7 +242,7 @@ A common calibration for a 10.5–11 pt serif on US Letter with generous margins
 
 ### Estimating before drafting
 
-Use [sizing](sizing.md) and `tools/estimate_book.py` to turn the planned part count, chapter count, appendix program, and named back matter into a body-word and text-page allowance before filling the outline budget. The calibrated defaults for a full-length book are 18 pages (9,000 words) per chapter, a 2-page (1,000-word) part introduction and a 1-page (500-word) part conclusion per part, a 20-page (10,000-word) Introduction, 15 pages (7,500 words) per generic appendix, and 10 front/back pages. An optional preface is a manuscript unit; add it with `--preface-pages` rather than folding it into the 10-page front/back allowance.
+Use [sizing](sizing.md) and `tools/estimate_book.py` to turn the planned part count, chapter count, appendix program, and named back matter into a body-word and text-page allowance before filling the outline budget. The calibrated defaults for a full-length book are 18 pages (9,000 words) per chapter, a 2-page (1,000-word) part introduction and a 1-page (500-word) part conclusion per part, a 20-page (10,000-word) Introduction, 15 pages (7,500 words) per generic appendix, and 10 front/back pages. A preface is a manuscript unit; add it with `--preface-pages` only when specifically requested, rather than folding it into the 10-page front/back allowance. An HTML index is a requested back-matter unit, added with `--back-matter index` only when the author specifically requests it.
 
 ```bash
 make sizing
@@ -259,7 +261,7 @@ Use this table in `outline.md` and fill it for the book:
 | Component | Units | Words | Text pages | Notes |
 |---|---|---:|---:|---|
 | Front and back matter outside the manuscript | — | — | — | Generated or added separately. |
-| Preface (optional) | 1 | — | — | A manuscript unit; do not fold into front/back matter. |
+| Preface (only if requested) | 1 | — | — | A manuscript unit; do not fold into front/back matter. |
 | Introduction | 1 | — | — | — |
 | Part introductions | P | — | — | Sum of part introduction allowances, or list each part. |
 | Part conclusions | P | — | — | Sum of part conclusion allowances, or list each part. |
@@ -273,13 +275,13 @@ Charge each item once. The words column is the checker's count for a drafted uni
 
 ### Length targets
 
-- **Preface:** optional. Set a target in the outline and budget it separately from the Introduction and front/back matter. The estimator defaults to no preface; pass `--preface-pages` or `--preface-words` when the book uses one.
+- **Preface:** not included unless the author specifically requests one. When requested, set a target in the outline and budget it separately from the Introduction and front/back matter. The estimator defaults to no preface; pass `--preface-pages` or `--preface-words` only for a requested preface.
 - **Part introduction:** 500–1,500 words, with 1,000 words as the estimator default. A short part can use 300–600 words; a part that marks a large shift can use 800–1,500. Do not exceed about 2,000 words; at that point it wants to be a chapter.
 - **Part conclusion:** 300–800 words, with 500 words as the estimator default. Keep it shorter than the part introduction and do not introduce new evidence.
 - **Chapter:** the outline sets a word target, usually 3,000–10,000 words for a general non-fiction chapter. For a full-length book, the calibrated 95% prediction interval is 7,100–10,800 words, with a mean of 9,000 words (18 pages); a chapter that needs 15,000 words may be two chapters. If you write to a fixed target, expect actual output at about 0.971 of it, within about 4%.
 - **Introduction:** long enough to state the problem, thesis, method, scope, and route. A short book usually needs 2,000–6,000 words; a full-length book of 25–50 chapters can justify 8,000–11,000. The estimator defaults to 10,000 words for a full-length book; pass `--introduction-pages` for a shorter one.
 - **Appendix:** set by its type and contents, not by a symmetrical count. The calibrated menu runs from a 6-page gazetteer to a 31-page document anthology; a generic appendix is 15 pages. A data appendix may be longer than a chronology, but dense tables must be budgeted by rows and a layout proof, not words.
-- **Named back matter:** set by its job. A glossary or index is usually 3,000–6,000 words; a works list is 2,000–4,000; an afterword is 1,000–3,000. Choose one works-list form, not three.
+- **Named back matter:** set by its job. A glossary or requested index is usually 3,000–6,000 words; a works list is 2,000–4,000; an afterword is 1,000–3,000. Choose one works-list form, not three. The default is no index; add one only when specifically requested.
 - **Section:** a numbered section should be readable in one sitting. If it has more than four or five subsections, consider splitting it.
 
 Do not pad or omit evidence to hit a page count. Reallocate space or compress repetition instead.
@@ -292,7 +294,7 @@ Do not pad or omit evidence to hit a page count. Reallocate space or compress re
 
 ```text
 front/
-  00-preface.md               # optional; Introduction then becomes 01
+  00-preface.md               # only when specifically requested; Introduction then becomes 01
   00-introduction.md
 body/
   01-part/
@@ -312,14 +314,14 @@ back/
 ```
 
 - **Prefixes:** every file in `front/`, each part directory, and `back/` has a sequential two-digit prefix starting at `00`. The prefix controls reading order inside its directory. It is not a global number.
-- **Preface:** optional, `front/00-preface.md`. When used, the Introduction moves to `front/01-introduction.md`. It uses the `preface-` note prefix, has one H1, and has no chapter number. Do not use it for acknowledgments or a second introduction.
-- **Introduction:** `front/00-introduction.md`, or `front/01-introduction.md` after a preface.
+- **Preface:** not included by default. When specifically requested, it is `front/00-preface.md`; the Introduction moves to `front/01-introduction.md`. It uses the `preface-` note prefix, has one H1, and has no chapter number. Do not use it for acknowledgments or a second introduction.
+- **Introduction:** `front/00-introduction.md`, or `front/01-introduction.md` after a requested preface.
 - **Parts:** `body/NN-part/` with a two-digit part number. Parts are mandatory. A part introduction, if present, is `00-part-introduction.md`; a part conclusion, if present, is the last file and takes the next sequential prefix.
 - **Chapters:** `NN-chapter-N.md`, where `NN` is the local file prefix and `N` is the global chapter number. They need not match. In `body/02-part/`, `01-chapter-3.md` is the first file and Chapter 3.
 - **Appendices:** `NN-appendix-a.md`, `NN-appendix-b.md`, and so on. Letters are contiguous from `a`; the two-digit prefix is the back-matter position.
-- **Named back matter:** `NN-glossary.md`, `NN-bibliography.md`, `NN-references.md`, `NN-further-reading.md`, `NN-afterword.md`, or `NN-index.md`. An afterword precedes the appendices; the other named files follow them. Choose at most one of bibliography, references, and further-reading.
+- **Named back matter:** `NN-glossary.md`, `NN-bibliography.md`, `NN-references.md`, `NN-further-reading.md`, `NN-afterword.md`, or `NN-index.md`. An afterword precedes the appendices; the other named files follow them. An index is included only when specifically requested. Choose at most one of bibliography, references, and further-reading.
 - **Stable names.** Do not rename or renumber a file to repair a mistaken citation. Repair the citation and the affected planning records.
-- **One level-one heading per file.** The H1 carries the part, chapter, or appendix number and title; the preface and named back matter carry their title only.
+- **One level-one heading per file.** The H1 carries the part, chapter, or appendix number and title; a requested preface and named back matter carry their title only.
 - **Titles live inside the file and in `outline.md`, not in the file name.** Changing a title does not change a path.
 
 ### Note-key prefixes
@@ -405,7 +407,7 @@ The outline must name the genre document and the modules it requires. A chapter 
 
 - [ ] The book has an Introduction, at least one body part, at least one chapter, and at least one appendix.
 - [ ] Every chapter lives in a `body/NN-part/` directory; the part count is at most 12 and the chapter count is at most 50.
-- [ ] An optional preface, if used, has an outline entry, a status row, and its own budget row; the Introduction is then `front/01-introduction.md`.
+- [ ] The outline records “No preface” and “No index” unless the author specifically requested either. A requested preface has an outline entry, a status row, and its own budget row; the Introduction is then `front/01-introduction.md`.
 - [ ] Each part has at least one chapter. Part introductions and conclusions, if used, are in the first and last position and have word targets.
 - [ ] Every chapter has a title, an opening, framing, a roadmap, and numbered sections.
 - [ ] Every chapter has the modules its genre requires; every optional module earns its place.
@@ -416,7 +418,7 @@ The outline must name the genre document and the modules it requires. A chapter 
 - [ ] Every visual has a register row, a source, a rights basis, a caption, and alt text.
 - [ ] The text-page budget reconciles and excludes images, captions, and notes; every manuscript file is mapped to a budget row.
 - [ ] The part count, chapter count, appendix types, back-matter set, and Introduction allowance were checked with the [sizing estimator](sizing.md), and the assumptions are recorded in the outline.
-- [ ] The book records an index policy, an answer-key policy (if it has exercises), and its translation, calendar, and unit conventions.
+- [ ] The book records an explicit index decision (“No index” unless specifically requested), an answer-key policy (if it has exercises), and its translation, calendar, and unit conventions.
 - [ ] Consent, anonymization, right of reply, and legal review are recorded where the book uses human subjects or makes allegations.
 - [ ] Code, recipes, and checklists reflow at the smallest supported font size and do not require horizontal scrolling.
 - [ ] File names, directory numbers, and note-key prefixes follow the conventions.

@@ -32,8 +32,8 @@
 | Stage | Name | Primary output | Can run alongside | Gate to leave the stage |
 |---:|---|---|---|---|
 | **0** | Set up the book | Configured book directory: `metadata.yaml`, `README.md`, `outline.md`, `status.md`, `visuals.md` | — | The book has a title, author, genre, and an empty but valid plan. |
-| **1** | Plan the book | Complete `outline.md`, skeleton `status.md`, initial `visuals.md` | — | Every manuscript file has an outline entry; the part count, chapter count, appendices, named back matter, visual program, data program, and budget reconcile. |
-| **2** | Seed every manuscript file | Optional `front/00-preface.md`, `front/00-introduction.md` (or `01-introduction.md`), every `body/NN-part/` directory with its chapters and optional framing, appendices, and named back matter in `back/` | — | Every file exists, contains its own outline entry, and passes structural checks. |
+| **1** | Plan the book | Complete `outline.md`, skeleton `status.md`, initial `visuals.md` | — | Every manuscript file has an outline entry; the part count, chapter count, appendices, named back matter, visual program, data program, and budget reconcile. The outline records “No preface” and “No index” unless either was specifically requested. |
+| **2** | Seed every manuscript file | `front/00-introduction.md` (or `01-introduction.md` after a specifically requested preface), every `body/NN-part/` directory with its chapters and optional framing, appendices, and named back matter in `back/` (an index only if specifically requested) | — | Every file exists, contains its own outline entry, and passes structural checks. |
 | **3** | Research each unit | Researched outline with an evidence trail in each manuscript file | 5, 6 | Every substantive claim has a named citation note; quotations have editions and locators; gaps are marked. |
 | **4** | Draft the prose | Full prose draft of each manuscript unit | 5, 6 | The planned architecture is present; citations remain attached; the unit is `drafted`, not `checked`. |
 | **5** | Build the data tables | `data/<owner>/` ledger and cell records; drafted part, chapter, appendix, or back-matter tables | 3, 4 | Every printed cell is verified or explicitly unavailable; arithmetic and cross-table checks pass. |
@@ -73,16 +73,16 @@ invariant documents in `docs/`.
 **Do:** Fill every required section of the outline.
 
 1. **Book overview.** Guiding question, thesis, audience, scope, research cutoff, and through-lines.
-2. **Structure.** The mandatory parts, the optional preface, the Introduction, every chapter, every appendix, and every named back-matter file, with file links and one-sentence purposes.
+2. **Structure.** The mandatory parts, the Introduction, every chapter, every appendix, and every named back-matter file, with file links and one-sentence purposes. A preface and an index are included only when the author specifically requests them; record the request, or the default “No preface” and “No index,” in the outline.
 3. **Part entries.** For each mandatory part: directory, title, purpose, chapters, part argument, part introduction and conclusion plan, and word targets. Every chapter belongs to a part.
 4. **Chapter entries.** For each chapter: title, dates or scope, guiding question, provisional claim, coverage and exclusions, planned sections, opening, feature box, debate or alternative perspectives, visuals and tables, required genre modules, backward connection, next-unit hand-off, and word target.
 5. **Introduction entry.** Purpose, contents, method, sources and silences, language and periodization, reader's route, and page target.
 6. **Appendix entries.** Purpose, contents, data or visual dependencies, and page target. Name every promised document, dataset, map, or table; do not promise a category. Name the [sizing key](sizing.md#4-appendix-type-menu) so the appendix program can be estimated. A glossary, works list, further-reading guide, or index is a named back-matter entry, not an appendix.
-7. **Back-matter entries.** Purpose, contents, and page target for the glossary, bibliography, references, further reading, afterword, or index, if used. Name the [sizing key](sizing.md#4-appendix-type-menu) and choose at most one works-list form.
+7. **Back-matter entries.** Purpose, contents, and page target for any glossary, bibliography, references, further reading, afterword, or index that the book uses. An index is added only when specifically requested. Name the [sizing key](sizing.md#4-appendix-type-menu) and choose at most one works-list form.
 8. **Visual register.** Create the initial rows in the book's [`visuals.md`](../book01/visuals.md) for every planned map, figure, and image.
 9. **Data register.** List every display table and the `data/<owner>/` directory that will support it.
-10. **Budget.** Allocate words and text pages; state the words-per-page measure and how it was calibrated. Start from [sizing](sizing.md) and `python3 tools/estimate_book.py` with the planned part count, chapter count, appendix types, and back-matter set, or use `--target-pages` to solve for the chapter count. Include an optional preface with `--preface-pages`; it is a manuscript unit, not part of the 10-page front/back allowance. Paste the `--markdown` table into `outline.md` §8, then adjust it to the plan. Text pages are `ceil(body words ÷ measure)` per line, summed, plus fixed front/back matter. Exclude images, captions, and notes from the text-page count.
-11. **Conventions.** Book-specific names, terms, date systems, units, translation and calendar policies, index policy, answer-key policy, and any genre choices that differ from the default.
+10. **Budget.** Allocate words and text pages; state the words-per-page measure and how it was calibrated. Start from [sizing](sizing.md) and `python3 tools/estimate_book.py` with the planned part count, chapter count, appendix types, and back-matter set, or use `--target-pages` to solve for the chapter count. Include a specifically requested preface with `--preface-pages`; it is a manuscript unit, not part of the 10-page front/back allowance. Do not reserve a preface or index allowance unless the plan records a request. Paste the `--markdown` table into `outline.md` §8, then adjust it to the plan. Text pages are `ceil(body words ÷ measure)` per line, summed, plus fixed front/back matter. Exclude images, captions, and notes from the text-page count.
+11. **Conventions.** Book-specific names, terms, date systems, units, translation and calendar policies, the index decision (“No index” unless specifically requested), answer-key policy, and any genre choices that differ from the default.
 
 **Do not:** Draft prose, create manuscript files, or promise visuals that have no register row.
 
@@ -96,7 +96,7 @@ invariant documents in `docs/`.
 
 **Do:**
 
-1. Create the optional preface and Introduction in `front/`, every `body/NN-part/` directory with its chapters and optional part framing, every appendix and named back-matter file in `back/`, using the stable names in [book design](book-design.md#8-files-and-naming). A preface is `front/00-preface.md`; when it is present, the Introduction is `front/01-introduction.md`.
+1. Create the Introduction in `front/`, every `body/NN-part/` directory with its chapters and optional part framing, every appendix and named back-matter file in `back/`, using the stable names in [book design](book-design.md#8-files-and-naming). Create a preface only when specifically requested; it is `front/00-preface.md`, and the Introduction is then `front/01-introduction.md`. Do not create an index unless it was specifically requested.
 2. Copy each unit's own outline entry into its file. Include the title, scope, provisional claim, planned sections, opening, feature, debate, visuals, data, and hand-off.
 3. Add the chapter architecture headings selected in the outline. Leave the prose as notes or placeholders; do not replace the plan with a generic template. For a practical genre, use the practical chapter template in [outline §4.5](../book01/outline.md#45-template-for-a-practical-chapter), not the academic debate and study-question modules.
 4. Add one row per file to `status.md` with status `seeded`.
@@ -304,6 +304,7 @@ Do not describe a unit as `checked` because it reads well. Do not describe a bui
 - [ ] `status.md` is current; every file and production item has a status and a blocker if unfinished.
 - [ ] `metadata.yaml` matches the cover, title page, and KDP setup.
 - [ ] The Introduction states the book's question, method, sources and silences, language, periodization, and reader's route.
+- [ ] The book has no preface and no index unless the author specifically requested one; any requested unit is in the manifest, budget, and status.
 - [ ] Every chapter lives in a mandatory body part; every part has at least one chapter; part framing files are first or last as required.
 - [ ] Every chapter fulfills its planned architecture and its genre requirements.
 - [ ] Every appendix contains the material it promises, not a list of intentions.

@@ -56,7 +56,7 @@
 │   ├── status.md             # current state and blockers
 │   ├── visuals.md            # visual register
 │   ├── front/
-│   │   ├── 00-preface.md             # optional
+│   │   ├── 00-preface.md             # only if specifically requested
 │   │   └── 00-introduction.md        # 01-introduction.md when a preface exists
 │   ├── body/
 │   │   └── 01-part/
@@ -189,7 +189,7 @@ or let it select the only book under a series root.
 
 ### What it checks
 
-- **Manifest:** `front/` with a required Introduction and an optional Preface; at least one `body/NN-part/` directory with at least one chapter; contiguous global chapter numbers from 1 to 50 and at most 12 parts; optional part introductions and conclusions with the required first and last position; `back/` with at least one `NN-appendix-a.md` and contiguous appendix letters; optional named back matter (`afterword`, `glossary`, `bibliography`, `references`, `further-reading`, `index`) in the required order; sequential two-digit prefixes within every front, part, and back directory.
+- **Manifest:** `front/` with a required Introduction and no Preface by default (a Preface only when specifically requested); at least one `body/NN-part/` directory with at least one chapter; contiguous global chapter numbers from 1 to 50 and at most 12 parts; optional part introductions and conclusions with the required first and last position; `back/` with at least one `NN-appendix-a.md` and contiguous appendix letters; optional named back matter (`afterword`, `glossary`, `bibliography`, `references`, `further-reading`, `index`) in the required order, with an index only when specifically requested; sequential two-digit prefixes within every front, part, and back directory.
 - **Outline correspondence:** every manuscript file is linked from the book's `outline.md`; every local outline link resolves; a specific `docs/genres/<genre>.md` link agrees with the book's `metadata.yaml genre:`. These are warnings, so `--strict` fails until the plan and files agree.
 - **Status correspondence:** every manuscript file is named exactly and every local status link resolves. This is a warning, so `--strict` fails until the status record covers the manifest.
 - **Headings:** exactly one level-one heading; no skipped heading levels; numbered `##` sections are sequential from 1; numbered `###` subsections are sequential within their immediate numbered section; a numbered subsection under an unnumbered section is an error.
@@ -300,15 +300,16 @@ measure.
 
 Defaults: 20 chapters at 18 pages (9,000 words) in five parts, a 1,000-word part
 introduction and a 500-word part conclusion per part, a 20-page (10,000-word)
-Introduction, three 15-page (7,500-word) appendices, and 10 front/back pages. An
-optional preface is excluded by default; add it with `--preface-pages` or
-`--preface-words`. Named back matter is added with `--back-matter`. The formula
+Introduction, three 15-page (7,500-word) appendices, and 10 front/back pages. A
+preface is excluded unless the author specifically requests one; add it with
+`--preface-pages` or `--preface-words`. Named back matter is added with
+`--back-matter`, and an index only when specifically requested. The formula
 is `pages ≈ 30 + 3p + 18k + 15m + b` and
 `body words ≈ 10,000 + 1,500p + 9,000k + 7,500m + back-matter words`, where `p`
 is the part count and `b` is the named back-matter allowance. The 30 pages are
 10 front/back pages plus the 20-page Introduction. The word formula excludes
-generated front/back matter and an optional preface, because the checker does
-not count generated pages.
+generated front/back matter; a specifically requested preface is also outside
+the default formula.
 
 ```bash
 make sizing
@@ -355,7 +356,7 @@ overwrite a non-empty directory.
 Every build reads one book directory. `BOOK` defaults to the first `bookNN/`
 directory. The Makefile derives:
 
-- `bookNN/front/` files, sorted by two-digit prefix (optional Preface, then Introduction)
+- `bookNN/front/` files, sorted by two-digit prefix (a specifically requested Preface, then Introduction)
 - `bookNN/body/` part directories, sorted by two-digit part number
 - within each part, files sorted by two-digit prefix (part introduction, chapters, part conclusion)
 - `bookNN/back/` files, sorted by two-digit prefix (afterword, appendices, named back matter)
@@ -435,7 +436,7 @@ survive; edit the source book directory.
 1. **Keep the invariant system generic.** Do not add a book-specific chapter title, author, visual, or dataset to `docs/`, `styles/`, `tools/`, or `Makefile`. Put it in the relevant `bookNN/` directory.
 2. **One book per directory.** Every book-specific file lives in exactly one `bookNN/` directory. Do not put `front/`, `body/`, `back/`, `data/`, `images/`, `outline.md`, `status.md`, `visuals.md`, or `metadata.yaml` at the repository root.
 3. **Stable book directory names.** Use two digits: `book01`, `book02`. Do not renumber a book after drafting; add the next number.
-4. **One H1 per manuscript file.** The H1 carries the unit number or letter and the title; the preface, glossary, and other named back matter carry their title only.
+4. **One H1 per manuscript file.** The H1 carries the unit number or letter and the title; a requested preface, a glossary, and other named back matter carry their title only.
 5. **Stable file names.** Do not rename or renumber a file to repair a citation. Repair the citation and the planning records.
 6. **Stable note keys.** Use the unit prefix (`preface-`, `intro-`, `partNN-`, `chNN-`, `app-a-`, `glossary-`) and descriptive names. Do not use numeric keys.
 7. **One combined note list per book.** No separate `## Sources`, `## References`, or bibliography heading inside a chapter or appendix. A dedicated back-matter works list (`bookNN/back/NN-bibliography.md`, `NN-references.md`, or `NN-further-reading.md`) is the one exception; it is a reader's guide, not an evidence ledger for a chapter's claims.
@@ -445,6 +446,7 @@ survive; edit the source book directory.
 11. **Keep the series runnable.** `make check`, `make check-data`, `make budget-check`, `make test`, and `make epub` should pass on a clean checkout for the demonstration book; `make sizing` should produce the default estimate. If you add a required file or tool, update the docs and the checker.
 12. **Prefer the dedicated tools.** Read and edit repository files with the file tools, not shell redirection, unless a shell command is the right tool for the job.
 13. **Treat sizing as a planning hypothesis.** The estimator and `docs/sizing.md` produce an allowance, not a measured page count. Record the assumptions in the book's `outline.md`, reconcile with `make budget BOOK=bookNN` as the draft grows, and measure the PDF at release. Do not present the estimate as a guarantee or as a Kindle Previewer result.
+14. **Include a preface or index only on request.** A book has no preface and no index unless the author specifically requests one. Record the request, or an explicit “No preface” and “No index,” in the book's `outline.md`. Do not add either unit to fill a front- or back-matter slot.
 
 ### Adding a book
 
@@ -507,14 +509,15 @@ order and at most 50 chapters.
 
 ---
 
-## 10. Adding a preface
+## 10. Adding a requested preface
 
-A preface is optional. When absent, the Introduction is
-`bookNN/front/00-introduction.md`. When present, the Preface is
-`bookNN/front/00-preface.md` and the Introduction moves to
+A preface is not part of the default plan. Add one only when the author
+specifically requests it. Without a request, the Introduction is
+`bookNN/front/00-introduction.md` and no preface file exists. When a preface is
+requested, it is `bookNN/front/00-preface.md` and the Introduction moves to
 `bookNN/front/01-introduction.md`.
 
-1. Add a preface entry to `bookNN/outline.md` with its purpose and word target.
+1. Record the specific request in the preface entry in `bookNN/outline.md`, with its purpose and word target.
 2. If the Introduction is currently `00-introduction.md`, rename it to `01-introduction.md`; update every link in the book's `outline.md`, `status.md`, and any chapter cross-reference in the same change.
 3. Create `bookNN/front/00-preface.md` with one H1 and no chapter number.
 4. Add a `Preface` row to the budget table, or run `python3 tools/estimate_book.py --preface-pages ...` and paste its row; the 10-page front/back allowance does not include the preface.
@@ -543,7 +546,9 @@ references list, further-reading guide, or index is not an appendix; see below.
 ## 12. Adding named back matter
 
 Named back matter is any reader-facing file in `bookNN/back/` that is not an
-appendix. The supported names are:
+appendix. It is added only when the book needs it. An index is added only when
+the author specifically requests one; without that request, the book has no
+index. The supported names are:
 
 | Name | File | Use |
 |---|---|---|
@@ -552,13 +557,13 @@ appendix. The supported names are:
 | Bibliography | `NN-bibliography.md` | A works list. Must follow the appendices. |
 | References | `NN-references.md` | A works list. Choose this or Bibliography or Further reading, not more than one. |
 | Further reading | `NN-further-reading.md` | An annotated reader's guide. Choose this or Bibliography or References. |
-| Index | `NN-index.md` | A curated HTML index of links to headings or anchors. |
+| Index | `NN-index.md` | A curated HTML index of links to headings or anchors. Only when specifically requested. |
 
-1. Add the entry to `bookNN/outline.md` with its file link, purpose, contents, and word target.
+1. Add the entry to `bookNN/outline.md` with its file link, purpose, contents, and word target. For an index, record the specific request.
 2. Put the file after the appendices in `bookNN/back/` (except an afterword, which goes before them) and give it the next two-digit prefix.
 3. Add a row to `bookNN/status.md`.
 4. Use the name as the note prefix: `glossary-`, `bibliography-`, `references-`, `further-reading-`, `afterword-`, or `index-`.
-5. Run `python3 tools/estimate_book.py --back-matter glossary,bibliography` (or the relevant types) and update the budget row.
+5. Run `python3 tools/estimate_book.py --back-matter glossary,bibliography` (or the relevant types) and update the budget row. Use `--back-matter index` only for a requested index.
 6. Run `make check BOOK=bookNN`. The checker enforces at most one works list, one file per named type, and the back-matter order.
 
 A glossary is not an appendix. A works list is not a second note list: keep
@@ -668,6 +673,7 @@ All paths in this section are relative to one book directory, `bookNN/`.
 - Do not use a book's `README.md` as the plan; the plan is its `outline.md`.
 - Do not put book-specific content in `docs/` or at the repository root. Use the relevant `bookNN/` directory.
 - Do not add a cover to the KDP EPUB; KDP adds the marketing cover.
+- Do not add a preface or an index unless the author specifically requests one; record the request or the default “No preface” and “No index” in `outline.md`.
 - Do not label a glossary, bibliography, references list, further-reading guide, or index as an appendix. Use named back matter.
 - Do not create a chapter outside a `body/NN-part/` directory or a prose part without a part directory.
 - Do not reuse or renumber a book directory for a different book.

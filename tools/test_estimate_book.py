@@ -178,7 +178,7 @@ class EstimateBookTest(unittest.TestCase):
             "--markdown",
         )
         self.assertEqual(0, status)
-        self.assertIn("| Preface | 2,500 | 5 | Optional preface. |", table)
+        self.assertIn("| Preface | 2,500 | 5 | Only if specifically requested. |", table)
 
     def test_introduction_words(self) -> None:
         report = self.run_json(

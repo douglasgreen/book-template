@@ -16,7 +16,7 @@ consistency is checked separately by tools/check_data.py.
 The manifest is discovered from front/, body/, and back/ inside one book
 directory (bookNN/):
 
-    front/00-preface.md                  (optional; Introduction moves to 01)
+    front/00-preface.md                  (only if specifically requested; Introduction moves to 01)
     front/00-introduction.md
     body/01-part/00-part-introduction.md (optional)
     body/01-part/01-chapter-1.md
@@ -238,7 +238,7 @@ def check_sequence(
 def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
     """Discover the stable manuscript manifest and report naming problems.
 
-    Front matter is the optional Preface and the required Introduction. Body
+    Front matter is a requested Preface followed by the required Introduction. Body
     matter is one or more part directories, each containing chapters and
     optional part framing. Back matter is at least one appendix followed by
     optional named files such as a glossary or bibliography. The function does
@@ -298,7 +298,7 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
                 "front-order",
                 front_dir,
                 1,
-                "front matter must be the optional Preface followed by the "
+                "front matter must be a requested Preface followed by the "
                 f"Introduction; found {kinds}",
             )
         paths.extend(path for _, _, path in front_entries)
