@@ -83,14 +83,7 @@ body {
     padding: 0;
 }
 
-.cover img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--rule);
-}
-
-/* ---------- Pandoc masthead, contents, and chapter titles ---------- */
+/* ---------- Pandoc masthead and chapter titles ---------- */
 
 #title-block-header {
     margin: 0 0 2.5rem;
@@ -116,69 +109,6 @@ body {
     font-family: var(--sans);
     font-size: 0.9rem;
     line-height: 1.4;
-}
-
-nav#TOC {
-    max-height: 25rem;
-    margin: 1.5rem 0 2.5rem;
-    padding: 1rem 1.25rem;
-    overflow-y: auto;
-    border: 1px solid var(--rule);
-    background: var(--soft);
-    font-family: var(--sans);
-    font-size: 0.88rem;
-    line-height: 1.45;
-    scrollbar-width: thin;
-    scrollbar-color: var(--rule) transparent;
-}
-
-nav#TOC::-webkit-scrollbar {
-    width: 8px;
-}
-
-nav#TOC::-webkit-scrollbar-thumb {
-    background: var(--rule);
-    border-radius: 4px;
-}
-
-nav#TOC::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-nav#TOC::before {
-    display: block;
-    margin-bottom: 0.75rem;
-    content: 'Contents';
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-nav#TOC > ul,
-nav#TOC ul ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-nav#TOC ul ul {
-    margin: 0.3rem 0 0.75rem 1.1rem;
-}
-
-nav#TOC li {
-    margin: 0 0 0.25rem;
-}
-
-nav#TOC a {
-    color: var(--text);
-    text-decoration: none;
-}
-
-nav#TOC a:hover {
-    color: var(--accent);
-    text-decoration: underline;
 }
 
 h1,
@@ -262,18 +192,52 @@ p {
     text-wrap: pretty;
 }
 
+/* Paragraphs inside components set their own spacing where the component
+   supplies it. Keep these selectors together in ascending specificity order. */
+blockquote p {
+    margin: 0 0 0.6em;
+    text-indent: 0;
+}
+
+li > p {
+    margin: 0;
+    text-indent: 0;
+}
+
+table p {
+    margin: 0;
+}
+
+.footnotes p {
+    margin: 0;
+    text-indent: 0;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+h1 + blockquote p:last-child,
+h1 + blockquote + blockquote p:last-child,
+h1 + blockquote + blockquote + blockquote p:last-child,
+h1 + blockquote + blockquote + blockquote + blockquote p:last-child {
+    text-align: right;
+    font-size: 0.92em;
+    font-style: normal;
+}
+
 /* Bold lead-ins such as "In Focus.", "Caption.", and "Source line."
    are apparatus, not ordinary emphasis. */
+strong {
+    font-weight: 700;
+}
+
 p > strong:first-child {
     color: var(--accent);
 }
 
 em {
     font-style: italic;
-}
-
-strong {
-    font-weight: 700;
 }
 
 /* ---------- Code, recipes, and checklists ---------- */
@@ -304,15 +268,6 @@ blockquote {
     text-align: left;
 }
 
-blockquote p {
-    margin: 0 0 0.6em;
-    text-indent: 0;
-}
-
-blockquote p:last-child {
-    margin-bottom: 0;
-}
-
 /* Chapter epigraphs sit immediately after the h1 and occur in runs of
    one to four blockquotes. Each epigraph must be a single blockquote:
    the quotation and its attribution are consecutive paragraphs inside
@@ -332,15 +287,6 @@ h1 + blockquote + blockquote + blockquote + blockquote {
     text-align: center;
 }
 
-h1 + blockquote p:last-child,
-h1 + blockquote + blockquote p:last-child,
-h1 + blockquote + blockquote + blockquote p:last-child,
-h1 + blockquote + blockquote + blockquote + blockquote p:last-child {
-    text-align: right;
-    font-size: 0.92em;
-    font-style: normal;
-}
-
 /* ---------- Lists ---------- */
 
 ul,
@@ -351,11 +297,6 @@ ol {
 
 li {
     margin: 0 0 0.45em;
-}
-
-li > p {
-    margin: 0;
-    text-indent: 0;
 }
 
 li::marker {
@@ -419,10 +360,6 @@ td > strong:first-child {
     color: var(--accent);
 }
 
-table p {
-    margin: 0;
-}
-
 /* On wide screens, let reference tables use more width than the prose
    measure without moving the reading column. */
 @media screen and (width >= 72rem) {
@@ -433,6 +370,11 @@ table p {
 }
 
 /* ---------- Figures ---------- */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
 
 figure {
     margin: 2.5rem 0;
@@ -448,6 +390,16 @@ figure img {
     border: 1px solid var(--rule);
 }
 
+/* The cover image is a figure image without a caption or surrounding
+   whitespace. Keep it after the generic and figure image rules so those
+   selectors stay in ascending specificity order. */
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+}
+
 figcaption {
     max-width: 42rem;
     margin: 0.7rem auto 0;
@@ -457,9 +409,10 @@ figcaption {
     text-align: left;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
+hr {
+    margin: 3rem 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
 }
 
 /* ---------- Notes ---------- */
@@ -492,11 +445,6 @@ img {
     background: var(--highlight);
     outline: 2px solid var(--accent);
     outline-offset: 0.15rem;
-}
-
-.footnotes p {
-    margin: 0;
-    text-indent: 0;
 }
 
 a {
@@ -545,10 +493,69 @@ sup {
     vertical-align: super;
 }
 
-hr {
-    margin: 3rem 0;
-    border: 0;
-    border-top: 1px solid var(--rule);
+/* ---------- Contents ---------- */
+
+nav#TOC {
+    max-height: 25rem;
+    margin: 1.5rem 0 2.5rem;
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    border: 1px solid var(--rule);
+    background: var(--soft);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+}
+
+nav#TOC::-webkit-scrollbar {
+    width: 8px;
+}
+
+nav#TOC::-webkit-scrollbar-thumb {
+    background: var(--rule);
+    border-radius: 4px;
+}
+
+nav#TOC::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+nav#TOC::before {
+    display: block;
+    margin-bottom: 0.75rem;
+    content: 'Contents';
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+nav#TOC > ul,
+nav#TOC ul ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav#TOC ul ul {
+    margin: 0.3rem 0 0.75rem 1.1rem;
+}
+
+nav#TOC li {
+    margin: 0 0 0.25rem;
+}
+
+nav#TOC a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav#TOC a:hover {
+    color: var(--accent);
+    text-decoration: underline;
 }
 
 /* ---------- Narrow screens ---------- */

@@ -60,9 +60,52 @@ figure + p,
 table + p,
 ul + p,
 ol + p,
-hr + p,
+hr + p {
+    text-indent: 0;
+}
+
+/* Paragraphs inside components set their own spacing and never carry the
+   narrative first-line indent. Keep these selectors together in ascending
+   specificity order. */
+blockquote p {
+    margin: 0 0 0.45em;
+    text-indent: 0;
+}
+
+li p {
+    margin: 0;
+    text-indent: 0;
+}
+
+table p {
+    margin: 0;
+    text-indent: 0;
+}
+
+.titlepage p {
+    text-indent: 0;
+}
+
+.footnotes p {
+    margin: 0;
+    text-indent: 0;
+}
+
 section > p:first-child {
     text-indent: 0;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+h1 + blockquote p:last-child,
+h1 + blockquote + blockquote p:last-child,
+h1 + blockquote + blockquote + blockquote p:last-child,
+h1 + blockquote + blockquote + blockquote + blockquote p:last-child {
+    text-align: right;
+    font-size: 0.92em;
+    font-style: normal;
 }
 
 h1,
@@ -122,10 +165,6 @@ nav#toc h1,
     text-align: center;
 }
 
-.titlepage p {
-    text-indent: 0;
-}
-
 .titlepage h1.title {
     font-size: 1.8em;
     margin: 0 0 1.4em;
@@ -151,15 +190,6 @@ blockquote {
     text-align: left;
 }
 
-blockquote p {
-    margin: 0 0 0.45em;
-    text-indent: 0;
-}
-
-blockquote p:last-child {
-    margin-bottom: 0;
-}
-
 /* Chapter epigraphs are the blockquotes immediately after the h1. They
    occur in runs of one to four, and each epigraph is a single blockquote
    holding the quotation and its attribution as consecutive paragraphs.
@@ -176,15 +206,6 @@ h1 + blockquote + blockquote + blockquote + blockquote {
     font-style: italic;
 }
 
-h1 + blockquote p:last-child,
-h1 + blockquote + blockquote p:last-child,
-h1 + blockquote + blockquote + blockquote p:last-child,
-h1 + blockquote + blockquote + blockquote + blockquote p:last-child {
-    text-align: right;
-    font-size: 0.92em;
-    font-style: normal;
-}
-
 ul,
 ol {
     margin: 0.5em 0 1em 8%;
@@ -194,11 +215,6 @@ ol {
 
 li {
     margin: 0 0 0.35em;
-}
-
-li p {
-    margin: 0;
-    text-indent: 0;
 }
 
 ul ul,
@@ -259,14 +275,14 @@ tr {
     break-inside: avoid;
 }
 
-table p {
-    margin: 0;
-    text-indent: 0;
-}
-
 td ul,
 td ol {
     margin: 0.2em 0 0.2em 1em;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 figure {
@@ -289,11 +305,6 @@ figcaption {
     text-align: left;
     text-indent: 0;
     break-inside: avoid;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
 }
 
 /* Code, recipes, and checklists must reflow, not scroll sideways. A Kindle
@@ -333,6 +344,12 @@ h4 + ol {
     margin-top: 0.35em;
 }
 
+hr {
+    margin: 1.5em 0;
+    border: 0;
+    border-top: 1px solid currentcolor;
+}
+
 /* Pandoc writes each chapter's citations as a .footnotes section of
    <aside> elements. URLs in those notes are long, so links must wrap. */
 .footnotes {
@@ -352,11 +369,6 @@ h4 + ol {
     margin: 0 0 0.8em;
 }
 
-.footnotes p {
-    margin: 0;
-    text-indent: 0;
-}
-
 a {
     color: inherit;
     text-decoration: underline;
@@ -373,12 +385,6 @@ sup {
     font-size: 0.7em;
     line-height: 0;
     vertical-align: super;
-}
-
-hr {
-    margin: 1.5em 0;
-    border: 0;
-    border-top: 1px solid currentcolor;
 }
 
 /* The book's back-matter sections begin a new movement of the chapter.

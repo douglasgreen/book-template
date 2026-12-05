@@ -51,14 +51,6 @@
     break-after: page;
 }
 
-.cover img {
-    display: block;
-    width: auto;
-    height: 11in;
-    max-width: 8.5in;
-    margin: 0 auto;
-}
-
 /* === Base Typography === */
 html {
     font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
@@ -141,6 +133,16 @@ img {
     height: auto;
     display: block;
     margin: 1em auto;
+}
+
+/* The cover is a full-bleed page, so its image fills the page height
+   instead of taking the inline figure margins. */
+.cover img {
+    display: block;
+    width: auto;
+    height: 11in;
+    max-width: 8.5in;
+    margin: 0 auto;
 }
 
 figure {
