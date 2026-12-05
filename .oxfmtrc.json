@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 4,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "htmlWhitespaceSensitivity": "css",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/*.sh",
+    "**/*.sql",
+    "**/*.twig",
+    "build/",
+    ".cache/",
+    ".next/",
+    ".claude/",
+    "composer.lock",
+    "vendor/",
+    ".grunt/",
+    ".husky/_/",
+    "*.min.*",
+    ".node_repl_history",
+    ".npm/",
+    "node_modules/",
+    "npm-debug.log*",
+    "package-lock.json",
+    ".phpunit.result.cache",
+    ".ruff_cache/",
+    ".venv/",
+    "venv/",
+    ".env.local.php",
+    "parameters.yml",
+    "var/",
+    "book[0-9][0-9]/data/*/raw/",
+    "book[0-9][0-9]/images/rights/"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.html", "**/*.htm"],
+      "options": {
+        "tabWidth": 2
+      }
+    },
+    {
+      "files": ["**/*.md"],
+      "options": {
+        "tabWidth": 2,
+        "printWidth": 100,
+        "proseWrap": "always"
+      }
+    },
+    {
+      "files": ["**/*.json"],
+      "options": {
+        "tabWidth": 2
+      }
+    },
+    {
+      "files": ["**/*.yml", "**/*.yaml"],
+      "options": {
+        "tabWidth": 2,
+        "singleQuote": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/v8r/config-schema.json",
+  "patterns": ["**/*.{json,yml,yaml}"],
+  "ignoreErrors": true,
+  "customCatalog": {
+    "schemas": [
+      {
+        "name": "markdownlint-cli2",
+        "fileMatch": [".markdownlint-cli2.yaml"],
+        "location": "./node_modules/markdownlint-cli2/schema/markdownlint-cli2-config-schema.json"
+      }
+    ]
+  }
+}

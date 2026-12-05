@@ -1,0 +1,29 @@
+{
+  "name": "book-template",
+  "version": "1.0.0",
+  "description": "A reusable, Kindle-first system for writing, researching, and producing a series of non-fiction books.",
+  "private": true,
+  "type": "module",
+  "license": "CC0-1.0",
+  "scripts": {
+    "lint": "npm run lint:css && npm run lint:md && npm run lint:py && npm run lint:schema && npm run lint:fmt",
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint:md": "markdownlint-cli2",
+    "lint:py": "uvx ruff@0.17.6 check .",
+    "lint:schema": "v8r",
+    "lint:fmt": "oxfmt --check && npm run check:py && npm run check:xml",
+    "check:py": "uvx ruff@0.17.6 format --check .",
+    "check:xml": "git ls-files -z '*.xml' '*.xml.dist' '*.xsl' '*.xslt' | xargs -0 -r -n1 sh -c 'xmlfmt -n -a -s -S -C -p xsl:text -o /dev/stdout \"$0\" | diff -u \"$0\" -'",
+    "format": "oxfmt && npm run format:py && npm run format:xml",
+    "format:py": "uvx ruff@0.17.6 format .",
+    "format:xml": "git ls-files -z '*.xml' '*.xml.dist' '*.xsl' '*.xslt' | xargs -0 -r xmlfmt -n -a -s -S -C -p xsl:text -w"
+  },
+  "devDependencies": {
+    "@tomasko/xmlfmt": "^0.1.10",
+    "markdownlint-cli2": "^0.24.2",
+    "oxfmt": "^0.79.0",
+    "stylelint": "^18.1",
+    "stylelint-config-standard": "^41.1",
+    "v8r": "^6.1"
+  }
+}

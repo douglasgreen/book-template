@@ -1,8 +1,51 @@
-build/
-var/cache/
-tools/__pycache__/
-__pycache__/
-*.pyc
+# This file ignores build directories and project tool directories.
+
+# Project-specific settings (put your files here)
 .DS_Store
 book[0-9][0-9]/data/*/raw/
 book[0-9][0-9]/images/rights/
+
+# Build directories
+build/
+.cache/
+.next/
+
+# Claude Code
+.claude/
+
+# Composer
+vendor/
+
+# Grunt
+.grunt/
+
+# Husky
+.husky/_/
+
+# Minified css/js files
+*.min.*
+
+# Node
+.node_repl_history
+.npm/
+node_modules/
+npm-debug.log*
+
+# PHPUnit
+.phpunit.result.cache
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+.ruff_cache/
+.venv/
+venv/
+
+# Symfony
+.env.local.php
+parameters.yml
+var/
+
+# Twig-CS-Fixer
+.twig-cs-fixer.cache

@@ -1,0 +1,33 @@
+# This file ignores build directories and project tool directories.
+
+# Project-specific settings (put your files here)
+
+# Build directories
+build/
+.cache/
+.next/
+
+# Composer
+vendor/
+
+# Grunt
+.grunt/
+
+# Husky
+.husky/_/
+
+# Minified css/js files
+*.min.*
+
+# Node
+.npm/
+node_modules/
+
+# Python
+__pycache__/
+.ruff_cache/
+.venv/
+venv/
+
+# Symfony
+var/

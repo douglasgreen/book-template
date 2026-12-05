@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=./node_modules/markdownlint-cli2/schema/markdownlint-cli2-config-schema.json
+
+config:
+  # Turn off the layout rules, which Oxfmt owns
+  extends: markdownlint/style/prettier
+  # markdownlint/style/prettier does not turn off these layout rules, so turn them off here
+  ul-style: false # MD004: list marker character
+  table-column-style: false # MD060: table column padding
+  table-pipe-style: false # MD055: leading and trailing pipes in tables
+  blanks-around-tables: false # MD058: blank lines around tables
+  single-trailing-newline: false # MD047: newline at the end of the file
+  # Allow the same heading in different sections, such as "Added" under each release in a changelog
+  no-duplicate-heading:
+    siblings_only: true
+
+# Lint every Markdown file that git does not ignore
+globs:
+  - "**/*.md"
+gitignore: true

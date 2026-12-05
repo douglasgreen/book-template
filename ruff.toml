@@ -1,0 +1,28 @@
+# Ruff formats and lints Python. Do not add Black, Flake8, isort, Pylint, pycodestyle, pyupgrade,
+# or another tool for Python: Ruff replaces them, and overlapping tools are treated as bugs.
+
+# Ruff's default target is Python 3.11. Set this to the project's minimum Python version.
+target-version = "py39"
+
+# The same line length as Black, the style that Ruff's formatter reproduces.
+line-length = 88
+indent-width = 4
+
+# Ruff also discovers Markdown files and formats the Python code blocks in them. Oxfmt owns
+# Markdown, so limit Ruff to Python source and stub files.
+include = ["*.py", "*.pyi"]
+
+[lint]
+# Ruff's default rule set leaves out the layout rules that ruff format owns. Do not select all of
+# E or W, or the "formatting" category: ruff format owns layout. Add extra rules with
+# extend-select only if they do not check layout.
+
+[lint.per-file-ignores]
+# __init__.py files re-export names, which F401 reports as unused imports
+"__init__.py" = ["F401"]
+
+[format]
+# These are Ruff's Black-compatible defaults, stated here so that the style is explicit
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
