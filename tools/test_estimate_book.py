@@ -33,9 +33,8 @@ class EstimateBookTest(unittest.TestCase):
         return json.loads(output)
 
     def assert_usage_error(self, *args: str) -> None:
-        with redirect_stderr(io.StringIO()):
-            with self.assertRaises(SystemExit) as raised:
-                estimate_book.main(list(args))
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
+            estimate_book.main(list(args))
         self.assertEqual(2, raised.exception.code)
 
     def test_default_estimate(self) -> None:

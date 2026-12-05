@@ -797,19 +797,27 @@ def format_text(estimate: Estimate) -> str:
         )
     lines.extend(
         [
-            f"  Introduction: {estimate.introduction_pages} pages, "
-            f"{estimate.introduction_words:,} words",
+            (
+                f"  Introduction: {estimate.introduction_pages} pages, "
+                f"{estimate.introduction_words:,} words"
+            ),
             f"  Parts: {estimate.parts}",
-            f"    introductions: {estimate.part_introduction_total_pages} "
-            f"{page_label(estimate.part_introduction_total_pages)}, "
-            f"{estimate.part_introduction_total_words:,} words",
-            f"    conclusions: {estimate.part_conclusion_total_pages} "
-            f"{page_label(estimate.part_conclusion_total_pages)}, "
-            f"{estimate.part_conclusion_total_words:,} words",
-            f"  Chapters: {estimate.chapters} × {estimate.chapter_pages} "
-            f"{page_label(estimate.chapter_pages)} = "
-            f"{estimate.chapter_total_pages:,} pages, "
-            f"{estimate.chapter_total_words:,} words",
+            (
+                f"    introductions: {estimate.part_introduction_total_pages} "
+                f"{page_label(estimate.part_introduction_total_pages)}, "
+                f"{estimate.part_introduction_total_words:,} words"
+            ),
+            (
+                f"    conclusions: {estimate.part_conclusion_total_pages} "
+                f"{page_label(estimate.part_conclusion_total_pages)}, "
+                f"{estimate.part_conclusion_total_words:,} words"
+            ),
+            (
+                f"  Chapters: {estimate.chapters} × {estimate.chapter_pages} "
+                f"{page_label(estimate.chapter_pages)} = "
+                f"{estimate.chapter_total_pages:,} pages, "
+                f"{estimate.chapter_total_words:,} words"
+            ),
         ]
     )
     if estimate.appendices:
@@ -867,8 +875,10 @@ def format_text(estimate: Estimate) -> str:
             [
                 "",
                 f"Target: {target['pages']:,} pages",
-                f"  {target['chapters']} chapters in {target['parts']} parts gives "
-                f"{target['estimate_pages']:,} pages (nearest to the target).",
+                (
+                    f"  {target['chapters']} chapters in {target['parts']} parts gives "
+                    f"{target['estimate_pages']:,} pages (nearest to the target)."
+                ),
             ]
         )
     return "\n".join(lines)
@@ -888,8 +898,10 @@ def format_markdown(estimate: Estimate) -> str:
         )
     lines.extend(
         [
-            f"| Introduction | {estimate.introduction_words:,} | "
-            f"{estimate.introduction_pages} | Sizing estimate. |",
+            (
+                f"| Introduction | {estimate.introduction_words:,} | "
+                f"{estimate.introduction_pages} | Sizing estimate. |"
+            ),
         ]
     )
     if estimate.part_introduction_pages or estimate.part_introduction_words:

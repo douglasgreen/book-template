@@ -36,7 +36,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar, TextIO
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -124,26 +124,30 @@ def url_to_filename(norm_url: str, ext: str = ".md") -> str:
     return f"{digest}-{slug}{ext}"
 
 
+def open_lock_file(lock_path: Path) -> TextIO:
+    """Open the manifest lock file, translating open errors."""
+    try:
+        return open(lock_path, "a", encoding="utf-8")
+    except OSError as exc:
+        raise RuntimeError(f"Cannot open URL cache lock: {exc}") from exc
+
+
 @contextmanager
 def manifest_lock(lock_path: Path) -> Iterator[None]:
     """Hold an exclusive advisory lock for one manifest update."""
     lock_path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        lock_file = open(lock_path, "a", encoding="utf-8")
-    except OSError as exc:
-        raise RuntimeError(f"Cannot open URL cache lock: {exc}") from exc
-    try:
+    with open_lock_file(lock_path) as lock_file:
         try:
             fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
         except OSError as exc:
             raise RuntimeError(f"Cannot lock URL cache manifest: {exc}") from exc
-        yield
-    finally:
         try:
-            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
-        except OSError:
-            pass
-        lock_file.close()
+            yield
+        finally:
+            try:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
 
 
 def load_manifest(manifest_path: Path) -> dict[str, Any]:
@@ -155,10 +159,10 @@ def load_manifest(manifest_path: Path) -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as exc:
         raise RuntimeError(f"Cannot read URL cache manifest: {exc}") from exc
     if not isinstance(manifest, dict):
-        raise RuntimeError("URL cache manifest is not a JSON object")
+        raise TypeError("URL cache manifest is not a JSON object")
     entries = manifest.setdefault("entries", {})
     if not isinstance(entries, dict):
-        raise RuntimeError("URL cache manifest entries are not a JSON object")
+        raise TypeError("URL cache manifest entries are not a JSON object")
     manifest.setdefault("version", MANIFEST_VERSION)
     return manifest
 
@@ -191,7 +195,7 @@ def save_manifest(manifest_path: Path, data: dict[str, Any]) -> None:
 class HTMLCleaner(HTMLParser):
     """Strip scripts, styles, navigation, and similar boilerplate."""
 
-    SKIP_TAGS = {
+    SKIP_TAGS: ClassVar[set[str]] = {
         "script",
         "style",
         "noscript",
@@ -268,8 +272,7 @@ def run_cmd(cmd: Sequence[str], input_bytes: bytes | None = None) -> str:
         proc = subprocess.run(
             list(cmd),
             input=input_bytes,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
             check=True,
         )
     except FileNotFoundError as exc:
@@ -513,7 +516,7 @@ def fetch_via_tinyfish(url: str, timeout: int = 120) -> tuple[str, str]:
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise RuntimeError("TinyFish Fetch returned invalid JSON") from exc
     if not isinstance(body, dict):
-        raise RuntimeError("TinyFish Fetch returned an unexpected response")
+        raise TypeError("TinyFish Fetch returned an unexpected response")
 
     results = body.get("results")
     errors = body.get("errors") or []
@@ -524,7 +527,7 @@ def fetch_via_tinyfish(url: str, timeout: int = 120) -> tuple[str, str]:
 
     first = results[0]
     if not isinstance(first, dict):
-        raise RuntimeError("TinyFish Fetch returned an unexpected result")
+        raise TypeError("TinyFish Fetch returned an unexpected result")
     text = first.get("text") or first.get("markdown") or first.get("raw_content") or ""
     title = first.get("title") or ""
     if not isinstance(text, str) or not text.strip():
@@ -669,7 +672,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     if args.tinyfish:
         try:
             text, title = fetch_via_tinyfish(norm_url)
-        except (RuntimeError, OSError) as exc:
+        except (RuntimeError, TypeError, OSError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
         entry = store_entry(norm_url, text, "text/markdown", title, "tinyfish-fetch")
@@ -702,7 +705,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         )
         try:
             text, title = fetch_via_tinyfish(norm_url)
-        except (RuntimeError, OSError) as exc:
+        except (RuntimeError, TypeError, OSError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
         converter = "tinyfish-fetch-fallback"
@@ -851,7 +854,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     except KeyboardInterrupt:
         return 130
-    except (RuntimeError, ValueError, OSError) as exc:
+    except (RuntimeError, TypeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 

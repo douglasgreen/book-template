@@ -419,27 +419,33 @@ class BudgetChecker:
                     f"budget row {row.component!r} has words but no manuscript file",
                 )
 
-            if row.words is not None and row.actual_words is not None:
-                if row.words != row.actual_words:
-                    self.add(
-                        "warning",
-                        "budget-words",
-                        outline,
-                        row.line,
-                        f"{row.component}: outline says {row.words:,} words; "
-                        f"checker counts {row.actual_words:,}",
-                    )
-            if row.pages is not None and row.actual_pages is not None:
-                if row.pages != row.actual_pages:
-                    self.add(
-                        "warning",
-                        "budget-pages",
-                        outline,
-                        row.line,
-                        f"{row.component}: outline says {row.pages} text pages; "
-                        f"{row.actual_words:,} words at {self.budget.measure} "
-                        f"words/page gives {row.actual_pages}",
-                    )
+            if (
+                row.words is not None
+                and row.actual_words is not None
+                and row.words != row.actual_words
+            ):
+                self.add(
+                    "warning",
+                    "budget-words",
+                    outline,
+                    row.line,
+                    f"{row.component}: outline says {row.words:,} words; "
+                    f"checker counts {row.actual_words:,}",
+                )
+            if (
+                row.pages is not None
+                and row.actual_pages is not None
+                and row.pages != row.actual_pages
+            ):
+                self.add(
+                    "warning",
+                    "budget-pages",
+                    outline,
+                    row.line,
+                    f"{row.component}: outline says {row.pages} text pages; "
+                    f"{row.actual_words:,} words at {self.budget.measure} "
+                    f"words/page gives {row.actual_pages}",
+                )
 
         total = next((row for row in self.budget.rows if row.is_total), None)
         if total is not None:

@@ -572,15 +572,17 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
                         1,
                         "the afterword must precede the appendices",
                     )
-                if kind in ("glossary", *WORKS_LIST_KINDS, "index"):
-                    if index < last_appendix:
-                        add(
-                            "error",
-                            "back-matter-order",
-                            path,
-                            1,
-                            f"{kind} must follow the appendices",
-                        )
+                if (
+                    kind in ("glossary", *WORKS_LIST_KINDS, "index")
+                    and index < last_appendix
+                ):
+                    add(
+                        "error",
+                        "back-matter-order",
+                        path,
+                        1,
+                        f"{kind} must follow the appendices",
+                    )
         paths.extend(path for _, _, path in back_entries)
 
     for path in manuscript_paths(root):
@@ -648,7 +650,7 @@ def mask_document(text: str) -> list[str]:
     fence = ""
     for line in lines:
         stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
+        if stripped.startswith(("```", "~~~")):
             marker = stripped[:3]
             if not in_fence:
                 in_fence, fence = True, marker
@@ -783,7 +785,7 @@ def count_words(text: str, defs: dict[str, int]) -> int:
     in_fence = False
     fence = ""
     def_lines = set()
-    for key, start in defs.items():
+    for start in defs.values():
         def_lines.add(start)
         n = start
         while n < len(lines):
@@ -795,7 +797,7 @@ def count_words(text: str, defs: dict[str, int]) -> int:
             n += 1
     for i, line in enumerate(lines, start=1):
         stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
+        if stripped.startswith(("```", "~~~")):
             marker = stripped[:3]
             if not in_fence:
                 in_fence, fence = True, marker
@@ -819,7 +821,7 @@ def strip_code_for_links(text: str) -> str:
     in_fence = False
     for line in text.splitlines():
         stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
+        if stripped.startswith(("```", "~~~")):
             in_fence = not in_fence
             lines.append("")
             continue
@@ -1531,15 +1533,18 @@ class Checker:
                 )
             else:
                 registered_alt = normalize_text(entry.get("alt", ""))
-                if registered_alt and registered_alt not in ("—", "–", "-"):
-                    if registered_alt != alt:
-                        self.add(
-                            "warning",
-                            "visual-alt-mismatch",
-                            doc.path,
-                            reference.line,
-                            "manuscript alt text differs from the visual register",
-                        )
+                if (
+                    registered_alt
+                    and registered_alt not in ("—", "–", "-")
+                    and registered_alt != alt
+                ):
+                    self.add(
+                        "warning",
+                        "visual-alt-mismatch",
+                        doc.path,
+                        reference.line,
+                        "manuscript alt text differs from the visual register",
+                    )
 
     def check_visual_register(self) -> None:
         register = self.load_visual_register()
