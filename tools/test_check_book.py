@@ -16,8 +16,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_book  # noqa: E402
-
+import check_book
 
 CLEAN = """# Introduction — Test
 

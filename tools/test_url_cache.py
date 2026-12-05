@@ -20,7 +20,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import url_cache  # noqa: E402
+import url_cache
 
 
 class NormalizeUrlTest(unittest.TestCase):

@@ -16,8 +16,8 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_budget  # noqa: E402
-import estimate_book  # noqa: E402
+import check_budget
+import estimate_book
 
 
 class EstimateBookTest(unittest.TestCase):

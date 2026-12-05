@@ -51,7 +51,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_book  # noqa: E402
+import check_book
 
 MEASURE_RE = re.compile(r"(\d[\d,]*)\s+words\s+per\s+(?:text\s+)?page", re.IGNORECASE)
 DASHES = {"", "—", "–", "-"}

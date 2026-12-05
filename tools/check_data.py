@@ -28,8 +28,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_book  # noqa: E402
-
+import check_book
 
 LEDGER_FIELDS = [
     "table_id",

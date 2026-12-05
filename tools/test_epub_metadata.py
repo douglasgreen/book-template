@@ -10,8 +10,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import epub_metadata  # noqa: E402
-
+import epub_metadata
 
 OPF = """<?xml version="1.0" encoding="UTF-8"?>
 <package version="3.0" xmlns="http://www.idpf.org/2007/opf" prefix="ibooks: http://example.org/">

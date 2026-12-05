@@ -717,10 +717,8 @@ def split_row(line: str) -> list[str]:
     value = line.strip()
     while value.startswith(">"):
         value = value[1:].lstrip()
-    if value.startswith("|"):
-        value = value[1:]
-    if value.endswith("|"):
-        value = value[:-1]
+    value = value.removeprefix("|")
+    value = value.removesuffix("|")
     return [cell.strip() for cell in re.split(r"(?<!\\)\|", value)]
 
 

@@ -13,10 +13,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_book  # noqa: E402
-import check_budget  # noqa: E402
-import check_data  # noqa: E402
-import new_book  # noqa: E402
+import check_book
+import check_budget
+import check_data
+import new_book
 
 
 class NewBookTest(unittest.TestCase):

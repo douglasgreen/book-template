@@ -16,8 +16,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_budget  # noqa: E402
-
+import check_budget
 
 INTRO = "# Introduction\n\nOne two three.\n"  # 4 body words
 PART_INTRO = "# Part 1\n\nFive six.\n"  # 4 body words

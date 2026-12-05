@@ -22,7 +22,7 @@ example, `book01/`). Shared system paths are relative to the repository root.
 [The estimator](#3-the-estimator) · [Appendix type menu](#4-appendix-type-menu) ·
 [Types by genre](#5-appendix-types-by-genre) ·
 [Working backward](#6-working-backward-from-a-page-goal) ·
-[Using the estimate](#7-using-the-estimate-in-this-repository) · [Limits](#8-limits-and-caveats) ·
+[Using the estimate](#7-using-the-estimate-in-a-book-directory) · [Limits](#8-limits-and-caveats) ·
 [Checklist](#9-checklist)
 
 ---

@@ -9,8 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_data  # noqa: E402
-
+import check_data
 
 CHAPTER = """# Appendix B — Test
 

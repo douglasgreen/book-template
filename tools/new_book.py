@@ -243,7 +243,7 @@ the default decisions, in this plan before seeding the files.
 
 
 def status_text(title: str) -> str:
-    return f"""# Book Status
+    return """# Book Status
 
 **Current stage:** 2 — Seeded (scaffold)
 
