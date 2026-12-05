@@ -29,9 +29,7 @@ class NewBookTest(unittest.TestCase):
             "# Writing Process\n\n## 13. Status Vocabulary\n",
             encoding="utf-8",
         )
-        (docs / "genres" / "README.md").write_text(
-            "# Genres\n", encoding="utf-8"
-        )
+        (docs / "genres" / "README.md").write_text("# Genres\n", encoding="utf-8")
 
     def tearDown(self) -> None:
         self.tmp.cleanup()

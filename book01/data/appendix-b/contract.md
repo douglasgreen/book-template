@@ -4,7 +4,8 @@
 
 ## Claim
 
-The template's manuscript files and note keys follow one stable naming convention, so a writer can recognize a unit's file and note prefix from its role.
+The template's manuscript files and note keys follow one stable naming convention, so a writer can
+recognize a unit's file and note prefix from its role.
 
 ## Display and owner
 
@@ -16,13 +17,13 @@ The template's manuscript files and note keys follow one stable naming conventio
 
 Five printed rows, in this order:
 
-| Row ID | Row label |
-|---|---|
-| `t01-01` | Introduction |
+| Row ID   | Row label         |
+| -------- | ----------------- |
+| `t01-01` | Introduction      |
 | `t01-02` | Part introduction |
-| `t01-03` | Chapter |
-| `t01-04` | Appendix |
-| `t01-05` | Glossary |
+| `t01-03` | Chapter           |
+| `t01-04` | Appendix          |
+| `t01-05` | Glossary          |
 
 There are no reserve rows and no panels.
 
@@ -30,12 +31,12 @@ There are no reserve rows and no panels.
 
 The leading label column is a printed cell column and has its own cell records.
 
-| Column ID | Printed label | Unit | Definition |
-|---|---|---|---|
-| `unit` | Unit | label | The manuscript unit type. |
-| `file_pattern` | File pattern | pattern | The stable file-name pattern for the unit. |
-| `note_prefix` | Note prefix | prefix | The required note-key prefix for the unit. |
-| `example` | Example | example | An illustrative note key. It is not a required key name. |
+| Column ID      | Printed label | Unit    | Definition                                               |
+| -------------- | ------------- | ------- | -------------------------------------------------------- |
+| `unit`         | Unit          | label   | The manuscript unit type.                                |
+| `file_pattern` | File pattern  | pattern | The stable file-name pattern for the unit.               |
+| `note_prefix`  | Note prefix   | prefix  | The required note-key prefix for the unit.               |
+| `example`      | Example       | example | An illustrative note key. It is not a required key name. |
 
 ## Universe and period
 
@@ -46,7 +47,9 @@ The leading label column is a printed cell column and has its own cell records.
 
 ## Verification standard
 
-Every printed cell has one cell record with a value, a source key, a locator, a transformation, and a status. Row labels are printed cells too, so they have `unit` cell records even though the ledger also carries `row_label`.
+Every printed cell has one cell record with a value, a source key, a locator, a transformation, and
+a status. Row labels are printed cells too, so they have `unit` cell records even though the ledger
+also carries `row_label`.
 
 ## Out of scope
 

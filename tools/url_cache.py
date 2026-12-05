@@ -315,10 +315,10 @@ def detect_kind(url: str, content_type: str, data: bytes) -> str:
         return "rtf"
     if content_type == "application/epub+zip" or extension == ".epub":
         return "epub"
-    if (
-        content_type in {"text/markdown", "text/x-markdown"}
-        or extension in {".md", ".markdown"}
-    ):
+    if content_type in {"text/markdown", "text/x-markdown"} or extension in {
+        ".md",
+        ".markdown",
+    }:
         return "markdown"
     if content_type in {
         "text/plain",
@@ -381,7 +381,15 @@ def convert_to_markdown(
                     "pandoc is required for document conversion: sudo apt install pandoc"
                 )
             markdown = run_cmd(
-                ["pandoc", "-f", kind, "-t", "gfm-raw_html", "--wrap=none", tmp_file.name]
+                [
+                    "pandoc",
+                    "-f",
+                    kind,
+                    "-t",
+                    "gfm-raw_html",
+                    "--wrap=none",
+                    tmp_file.name,
+                ]
             )
             return markdown, "", f"pandoc-{kind}"
 
@@ -770,7 +778,10 @@ def cmd_rm(args: argparse.Namespace) -> int:
         except FileNotFoundError:
             pass
         except OSError as exc:
-            print(f"WARNING: manifest entry removed but file was not: {exc}", file=sys.stderr)
+            print(
+                f"WARNING: manifest entry removed but file was not: {exc}",
+                file=sys.stderr,
+            )
     print(f"Removed: {norm_url}")
     return 0
 
@@ -781,7 +792,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     get_parser = subparsers.add_parser("get", help="look up a URL in the cache only")
     get_parser.add_argument("url")
-    get_parser.add_argument("--max-age", type=float, default=None, help="max age in hours")
+    get_parser.add_argument(
+        "--max-age", type=float, default=None, help="max age in hours"
+    )
     get_parser.add_argument("--content", action="store_true", help="print file content")
     get_parser.add_argument("--json", action="store_true", help="print manifest entry")
     get_parser.set_defaults(func=cmd_get)
@@ -790,11 +803,21 @@ def build_parser() -> argparse.ArgumentParser:
         "fetch", help="return a cached file or fetch, convert, and cache"
     )
     fetch_parser.add_argument("url")
-    fetch_parser.add_argument("--refresh", action="store_true", help="ignore cache and re-fetch")
-    fetch_parser.add_argument("--tinyfish", action="store_true", help="use the TinyFish Fetch API")
-    fetch_parser.add_argument("--max-age", type=float, default=None, help="max age in hours")
-    fetch_parser.add_argument("--content", action="store_true", help="print file content")
-    fetch_parser.add_argument("--json", action="store_true", help="print manifest entry")
+    fetch_parser.add_argument(
+        "--refresh", action="store_true", help="ignore cache and re-fetch"
+    )
+    fetch_parser.add_argument(
+        "--tinyfish", action="store_true", help="use the TinyFish Fetch API"
+    )
+    fetch_parser.add_argument(
+        "--max-age", type=float, default=None, help="max age in hours"
+    )
+    fetch_parser.add_argument(
+        "--content", action="store_true", help="print file content"
+    )
+    fetch_parser.add_argument(
+        "--json", action="store_true", help="print manifest entry"
+    )
     fetch_parser.set_defaults(func=cmd_fetch)
 
     put_parser = subparsers.add_parser(

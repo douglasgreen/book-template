@@ -35,9 +35,7 @@ ARIA_ROLES = {
 
 def add_language(opf: str) -> str:
     """Add the package xml:lang attribute from dc:language."""
-    language = re.search(
-        r"<dc:language[^>]*>([^<]+)</dc:language>", opf
-    )
+    language = re.search(r"<dc:language[^>]*>([^<]+)</dc:language>", opf)
     if not language:
         return opf
     package_match = re.search(r"<package\b[^>]*>", opf)
@@ -58,9 +56,7 @@ def add_aria_roles(text: str) -> str:
         if re.search(r"\brole=", tag, re.IGNORECASE):
             return tag
         name_match = re.match(r"<([A-Za-z]+)", tag)
-        type_match = re.search(
-            r"""epub:type\s*=\s*(?:"([^"]+)"|'([^']+)')""", tag
-        )
+        type_match = re.search(r"""epub:type\s*=\s*(?:"([^"]+)"|'([^']+)')""", tag)
         if not name_match or not type_match:
             return tag
         epub_type = type_match.group(1) or type_match.group(2)

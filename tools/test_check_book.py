@@ -196,9 +196,7 @@ class CheckBookTest(unittest.TestCase):
             "[^intro-one]: Author. [Consulted text](https://pandoc.org/MANUAL.html). "
             "Accessed [actual date]. Used for: the claim.\n",
         )
-        self.assertIn(
-            "note-placeholder-date", self.codes(self.check(path))
-        )
+        self.assertIn("note-placeholder-date", self.codes(self.check(path)))
 
     def test_placeholder_example_url(self) -> None:
         path = self.write(
@@ -207,9 +205,7 @@ class CheckBookTest(unittest.TestCase):
             "[^intro-one]: Author. [Consulted text](https://example.org/replace-with-source). "
             "Accessed October 29, 2026. Used for: the claim.\n",
         )
-        self.assertIn(
-            "note-placeholder-url", self.codes(self.check(path))
-        )
+        self.assertIn("note-placeholder-url", self.codes(self.check(path)))
 
     def test_ragged_table(self) -> None:
         path = self.write(
@@ -372,7 +368,7 @@ Trailing prose.
     def test_image_alt_too_long(self) -> None:
         path = self.write(
             "front/00-introduction.md",
-            '# Introduction — Test\n\n'
+            "# Introduction — Test\n\n"
             '<img src="../images/maps/map-05.png" alt="' + "x" * 141 + '">\n',
         )
         self.assertIn("image-alt-length", self.codes(self.check(path)))
@@ -392,7 +388,7 @@ Trailing prose.
         )
         path = self.write(
             "front/00-introduction.md",
-            '# Introduction — Test\n\n'
+            "# Introduction — Test\n\n"
             '<img src="../images/maps/map-05.png" alt="Map of the valley.">\n',
         )
         found = self.codes(self.check(path))
@@ -411,9 +407,7 @@ Trailing prose.
 | ch01-map-01 | images/maps/map-05.png | Map of the valley. | verified |
 """,
         )
-        self.assertIn(
-            "visual-asset-missing", self.codes(self.check_manifest())
-        )
+        self.assertIn("visual-asset-missing", self.codes(self.check_manifest()))
 
     def test_image_register_alt_mismatch(self) -> None:
         image = self.root / "images" / "maps" / "map-05.png"
@@ -430,7 +424,7 @@ Trailing prose.
         )
         path = self.write(
             "front/00-introduction.md",
-            '# Introduction — Test\n\n'
+            "# Introduction — Test\n\n"
             '<img src="../images/maps/map-05.png" alt="Map of the valley.">\n',
         )
         self.assertIn("visual-alt-mismatch", self.codes(self.check(path)))
@@ -438,9 +432,7 @@ Trailing prose.
     def test_visual_promise_must_be_registered(self) -> None:
         self.seed_manifest()
         self.write_outline(outline_text() + "\nVisual: ch01-map-01\n")
-        self.assertIn(
-            "visual-promise-missing", self.codes(self.check_manifest())
-        )
+        self.assertIn("visual-promise-missing", self.codes(self.check_manifest()))
 
     def test_register_visual_must_be_in_outline(self) -> None:
         self.seed_manifest()
@@ -453,9 +445,7 @@ Trailing prose.
 | ch01-map-01 | images/maps/map-05.png | Map of the valley. | planned |
 """,
         )
-        self.assertIn(
-            "visual-not-in-outline", self.codes(self.check_manifest())
-        )
+        self.assertIn("visual-not-in-outline", self.codes(self.check_manifest()))
 
     def test_visual_promise_and_register_can_agree(self) -> None:
         self.seed_manifest()
@@ -697,8 +687,7 @@ A question.[^intro-check]
     def test_outline_extra_entry(self) -> None:
         self.seed_manifest()
         self.write_outline(
-            outline_text()
-            + "\n[Chapter 2](body/01-part/02-chapter-2.md)\n"
+            outline_text() + "\n[Chapter 2](body/01-part/02-chapter-2.md)\n"
         )
         self.assertIn("outline-extra-entry", self.codes(self.check_manifest()))
 
@@ -725,9 +714,7 @@ A question.[^intro-check]
         self.write_outline(
             outline_text() + "\n[Missing data](data/missing/README.md)\n"
         )
-        self.assertIn(
-            "outline-link-missing", self.codes(self.check_manifest())
-        )
+        self.assertIn("outline-link-missing", self.codes(self.check_manifest()))
 
     def test_metadata_genre_must_match_outline_genre_document(self) -> None:
         self.seed_manifest()
@@ -756,9 +743,7 @@ A question.[^intro-check]
         path = self.write("front/00-introduction.md", CLEAN)
         output = io.StringIO()
         with redirect_stdout(output):
-            status = check_book.main(
-                [str(path), "--root", str(self.root), "--json"]
-            )
+            status = check_book.main([str(path), "--root", str(self.root), "--json"])
         report = json.loads(output.getvalue())
         self.assertEqual(0, status)
         self.assertTrue(report["ok"])
@@ -780,11 +765,8 @@ Table 1 is cited.
             self.assertEqual(0, check_book.main([str(path), "--root", str(self.root)]))
             self.assertEqual(
                 1,
-                check_book.main(
-                    [str(path), "--root", str(self.root), "--strict"]
-                ),
+                check_book.main([str(path), "--root", str(self.root), "--strict"]),
             )
-
 
     def test_resolve_single_book_root(self) -> None:
         (self.root / "book02" / "front").mkdir(parents=True)

@@ -51,8 +51,10 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_typed_appendices(self) -> None:
         report = self.run_json(
-            "--chapters", "30",
-            "--appendices", "documents,chronology,guide",
+            "--chapters",
+            "30",
+            "--appendices",
+            "documents,chronology,guide",
         )
         self.assertEqual(646, report["estimate"]["text_pages"])
         self.assertEqual(317450, report["estimate"]["body_words"])
@@ -74,26 +76,34 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_target_pages_with_preface(self) -> None:
         report = self.run_json(
-            "--target-pages", "500",
-            "--appendices", "3",
-            "--preface-pages", "10",
+            "--target-pages",
+            "500",
+            "--appendices",
+            "3",
+            "--preface-pages",
+            "10",
         )
         self.assertEqual(22, report["target"]["chapters"])
         self.assertEqual(499, report["estimate"]["text_pages"])
 
     def test_target_pages_typed_appendices(self) -> None:
         report = self.run_json(
-            "--target-pages", "600",
-            "--appendices", "documents,chronology,guide",
+            "--target-pages",
+            "600",
+            "--appendices",
+            "documents,chronology,guide",
         )
         self.assertEqual(28, report["target"]["chapters"])
         self.assertEqual(607, report["estimate"]["text_pages"])
 
     def test_target_pages_with_explicit_parts(self) -> None:
         report = self.run_json(
-            "--target-pages", "500",
-            "--parts", "4",
-            "--appendices", "3",
+            "--target-pages",
+            "500",
+            "--parts",
+            "4",
+            "--appendices",
+            "3",
         )
         self.assertEqual(23, report["target"]["chapters"])
         self.assertEqual(4, report["target"]["parts"])
@@ -101,9 +111,12 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_custom_chapter_pages(self) -> None:
         report = self.run_json(
-            "--chapters", "10",
-            "--chapter-pages", "20",
-            "--appendices", "none",
+            "--chapters",
+            "10",
+            "--chapter-pages",
+            "20",
+            "--appendices",
+            "none",
         )
         self.assertEqual(239, report["estimate"]["text_pages"])
         self.assertEqual(114500, report["estimate"]["body_words"])
@@ -112,9 +125,12 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_chapter_words(self) -> None:
         report = self.run_json(
-            "--chapters", "30",
-            "--chapter-words", "9000",
-            "--appendices", "none",
+            "--chapters",
+            "30",
+            "--chapter-words",
+            "9000",
+            "--appendices",
+            "none",
         )
         self.assertEqual(594, report["estimate"]["text_pages"])
         self.assertEqual(292000, report["estimate"]["body_words"])
@@ -122,8 +138,10 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_appendix_page_override(self) -> None:
         report = self.run_json(
-            "--appendices", "2",
-            "--appendix-pages", "10",
+            "--appendices",
+            "2",
+            "--appendix-pages",
+            "10",
         )
         self.assertEqual(425, report["estimate"]["text_pages"])
         self.assertEqual(207500, report["estimate"]["body_words"])
@@ -134,8 +152,10 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_explicit_appendix_pages(self) -> None:
         report = self.run_json(
-            "--appendices", "documents:25,chronology",
-            "--appendix-pages", "10",
+            "--appendices",
+            "documents:25,chronology",
+            "--appendix-pages",
+            "10",
         )
         documents, chronology = report["assumptions"]["appendices"]
         self.assertEqual(25, documents["pages"])
@@ -150,9 +170,12 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_preface_pages(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--appendices", "none",
-            "--preface-pages", "5",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
+            "--preface-pages",
+            "5",
         )
         self.assertEqual(5, report["assumptions"]["preface"]["pages"])
         self.assertEqual(2500, report["assumptions"]["preface"]["words"])
@@ -161,9 +184,12 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_preface_words(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--appendices", "none",
-            "--preface-words", "3000",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
+            "--preface-words",
+            "3000",
         )
         self.assertEqual(6, report["assumptions"]["preface"]["pages"])
         self.assertEqual(3000, report["assumptions"]["preface"]["words"])
@@ -172,19 +198,27 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_preface_markdown_row(self) -> None:
         status, table = self.run_main(
-            "--chapters", "1",
-            "--appendices", "none",
-            "--preface-pages", "5",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
+            "--preface-pages",
+            "5",
             "--markdown",
         )
         self.assertEqual(0, status)
-        self.assertIn("| Preface | 2,500 | 5 | Only if specifically requested. |", table)
+        self.assertIn(
+            "| Preface | 2,500 | 5 | Only if specifically requested. |", table
+        )
 
     def test_introduction_words(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--introduction-words", "5000",
-            "--appendices", "none",
+            "--chapters",
+            "1",
+            "--introduction-words",
+            "5000",
+            "--appendices",
+            "none",
         )
         self.assertEqual(5000, report["assumptions"]["introduction"]["words"])
         self.assertEqual(10, report["assumptions"]["introduction"]["pages"])
@@ -192,9 +226,12 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_measure_change(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--appendices", "none",
-            "--words-per-page", "400",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
+            "--words-per-page",
+            "400",
         )
         self.assertEqual(8000, report["assumptions"]["introduction"]["words"])
         self.assertEqual(7200, report["assumptions"]["chapter"]["words"])
@@ -208,11 +245,16 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_part_introduction_and_conclusion(self) -> None:
         report = self.run_json(
-            "--chapters", "8",
-            "--parts", "2",
-            "--part-introduction-pages", "3",
-            "--part-conclusion-pages", "2",
-            "--appendices", "none",
+            "--chapters",
+            "8",
+            "--parts",
+            "2",
+            "--part-introduction-pages",
+            "3",
+            "--part-conclusion-pages",
+            "2",
+            "--appendices",
+            "none",
         )
         self.assertEqual(3, report["assumptions"]["parts"]["introduction"]["pages"])
         self.assertEqual(2, report["assumptions"]["parts"]["conclusion"]["pages"])
@@ -221,10 +263,14 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_no_part_framing(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--appendices", "none",
-            "--part-introduction-pages", "0",
-            "--part-conclusion-pages", "0",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
+            "--part-introduction-pages",
+            "0",
+            "--part-conclusion-pages",
+            "0",
         )
         self.assertEqual(0, report["estimate"]["part_introduction_pages"])
         self.assertEqual(0, report["estimate"]["part_conclusion_pages"])
@@ -233,10 +279,14 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_back_matter(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--parts", "1",
-            "--appendices", "none",
-            "--back-matter", "glossary,bibliography",
+            "--chapters",
+            "1",
+            "--parts",
+            "1",
+            "--appendices",
+            "none",
+            "--back-matter",
+            "glossary,bibliography",
         )
         self.assertEqual(10, report["assumptions"]["back_matter_total"]["pages"])
         self.assertEqual(5000, report["assumptions"]["back_matter_total"]["words"])
@@ -245,9 +295,12 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_back_matter_page_override(self) -> None:
         report = self.run_json(
-            "--chapters", "1",
-            "--appendices", "none",
-            "--back-matter", "glossary:8",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
+            "--back-matter",
+            "glossary:8",
         )
         glossary = report["assumptions"]["back_matter"][0]
         self.assertEqual(8, glossary["pages"])
@@ -255,22 +308,20 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_markdown_is_budget_table(self) -> None:
         status, table = self.run_main(
-            "--chapters", "30",
-            "--appendices", "documents,chronology,guide",
+            "--chapters",
+            "30",
+            "--appendices",
+            "documents,chronology,guide",
             "--markdown",
         )
         self.assertEqual(0, status)
         with tempfile.TemporaryDirectory() as tmp:
             outline = Path(tmp) / "outline.md"
             outline.write_text(
-                "# Outline\n\n"
-                "**Measure:** 500 words per text page.\n\n"
-                f"{table}\n",
+                f"# Outline\n\n**Measure:** 500 words per text page.\n\n{table}\n",
                 encoding="utf-8",
             )
-            budget = check_budget.find_budget(
-                outline.read_text(encoding="utf-8")
-            )
+            budget = check_budget.find_budget(outline.read_text(encoding="utf-8"))
         self.assertEqual(500, budget.measure)
         self.assertEqual(
             [
@@ -289,8 +340,10 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_markdown_without_appendices(self) -> None:
         status, table = self.run_main(
-            "--chapters", "1",
-            "--appendices", "none",
+            "--chapters",
+            "1",
+            "--appendices",
+            "none",
             "--markdown",
         )
         self.assertEqual(0, status)
@@ -318,9 +371,7 @@ class EstimateBookTest(unittest.TestCase):
         self.assertEqual(540, report["estimate"]["chapter_total_pages"])
         self.assertEqual(16, report["estimate"]["part_introduction_pages"])
         self.assertEqual(8, report["estimate"]["part_conclusion_pages"])
-        self.assertEqual(
-            0.971, report["ranges"]["chapter_target_ratio"]["mean"]
-        )
+        self.assertEqual(0.971, report["ranges"]["chapter_target_ratio"]["mean"])
 
     def test_types_menu(self) -> None:
         status, output = self.run_main("--types")
@@ -341,23 +392,25 @@ class EstimateBookTest(unittest.TestCase):
         self.assert_usage_error("--back-matter", "nope")
 
     def test_two_works_lists_rejected(self) -> None:
-        self.assert_usage_error(
-            "--back-matter", "bibliography,references"
-        )
+        self.assert_usage_error("--back-matter", "bibliography,references")
 
     def test_invalid_appendix_pages(self) -> None:
         self.assert_usage_error("--appendices", "documents:many")
 
     def test_conflicting_chapters_and_target(self) -> None:
         self.assert_usage_error(
-            "--chapters", "20",
-            "--target-pages", "500",
+            "--chapters",
+            "20",
+            "--target-pages",
+            "500",
         )
 
     def test_target_too_low(self) -> None:
         self.assert_usage_error(
-            "--target-pages", "20",
-            "--appendices", "documents",
+            "--target-pages",
+            "20",
+            "--appendices",
+            "documents",
         )
 
     def test_zero_chapters(self) -> None:
@@ -374,14 +427,18 @@ class EstimateBookTest(unittest.TestCase):
 
     def test_appendix_words_and_explicit_pages_conflict(self) -> None:
         self.assert_usage_error(
-            "--appendices", "documents:25",
-            "--appendix-words", "5000",
+            "--appendices",
+            "documents:25",
+            "--appendix-words",
+            "5000",
         )
 
     def test_back_matter_words_and_explicit_pages_conflict(self) -> None:
         self.assert_usage_error(
-            "--back-matter", "glossary:8",
-            "--back-matter-words", "5000",
+            "--back-matter",
+            "glossary:8",
+            "--back-matter-words",
+            "5000",
         )
 
 

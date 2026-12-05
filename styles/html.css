@@ -24,9 +24,10 @@
     --hover: #e9e1d2;
     --accent: #8a3324;
     --highlight: #fff0b8;
-    --serif: "Charis SIL", "EB Garamond", "Iowan Old Style",
-        "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --serif:
+        'Charis SIL', 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+        'Book Antiqua', Georgia, serif;
+    --sans: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -147,7 +148,7 @@ nav#TOC::-webkit-scrollbar-track {
 nav#TOC::before {
     display: block;
     margin-bottom: 0.75rem;
-    content: "Contents";
+    content: 'Contents';
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.1em;

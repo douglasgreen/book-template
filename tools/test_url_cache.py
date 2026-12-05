@@ -271,9 +271,7 @@ class CacheTest(unittest.TestCase):
             patch.object(url_cache, "fetch_via_tinyfish") as tinyfish,
             patch.dict(os.environ, {"TINYFISH_API_KEY": "test-key"}, clear=False),
         ):
-            status, _, stderr = self.run_main(
-                "fetch", "https://example.com/missing"
-            )
+            status, _, stderr = self.run_main("fetch", "https://example.com/missing")
         self.assertEqual(2, status)
         self.assertIn("HTTP 404", stderr)
         tinyfish.assert_not_called()
@@ -289,9 +287,7 @@ class CacheTest(unittest.TestCase):
             ),
             patch.dict(os.environ, {"TINYFISH_API_KEY": ""}, clear=False),
         ):
-            status, _, stderr = self.run_main(
-                "fetch", "https://example.com/blocked"
-            )
+            status, _, stderr = self.run_main("fetch", "https://example.com/blocked")
         self.assertEqual(2, status)
         self.assertIn("HTTP 403 Forbidden", stderr)
 

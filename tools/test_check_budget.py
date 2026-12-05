@@ -77,9 +77,7 @@ class CheckBudgetTest(unittest.TestCase):
         self.assertEqual(7, checker.actual_pages)
 
     def test_preface_row(self) -> None:
-        self.write(
-            "front/00-preface.md", "# Preface\n\nFifteen sixteen seventeen.\n"
-        )
+        self.write("front/00-preface.md", "# Preface\n\nFifteen sixteen seventeen.\n")
         self.write_outline(
             """# Outline
 
@@ -186,29 +184,21 @@ class CheckBudgetTest(unittest.TestCase):
         self.write_outline(
             OUTLINE.replace("**Measure:** 10 words per text page.\n\n", "")
         )
-        self.assertIn(
-            "budget-measure-missing", self.codes(check_budget.run(self.root))
-        )
+        self.assertIn("budget-measure-missing", self.codes(check_budget.run(self.root)))
 
     def test_measure_zero(self) -> None:
         self.write_outline(
             OUTLINE.replace("10 words per text page", "0 words per text page")
         )
-        self.assertIn(
-            "budget-measure-missing", self.codes(check_budget.run(self.root))
-        )
+        self.assertIn("budget-measure-missing", self.codes(check_budget.run(self.root)))
 
     def test_table_missing(self) -> None:
         self.write_outline("# Outline\n\nNo budget yet.\n")
-        self.assertIn(
-            "budget-table-missing", self.codes(check_budget.run(self.root))
-        )
+        self.assertIn("budget-table-missing", self.codes(check_budget.run(self.root)))
 
     def test_file_without_budget_row_warns(self) -> None:
         self.write("back/02-afterword.md", "# Afterword\n\nA close.\n")
-        self.assertIn(
-            "budget-file-unmapped", self.codes(check_budget.run(self.root))
-        )
+        self.assertIn("budget-file-unmapped", self.codes(check_budget.run(self.root)))
 
     def test_page_row_without_file_warns(self) -> None:
         self.write_outline(
@@ -217,16 +207,12 @@ class CheckBudgetTest(unittest.TestCase):
                 "| Glossary | 4 | 1 | — |\n| Appendix C | — | 1 | Missing. |",
             )
         )
-        self.assertIn(
-            "budget-row-unmapped", self.codes(check_budget.run(self.root))
-        )
+        self.assertIn("budget-row-unmapped", self.codes(check_budget.run(self.root)))
 
     def test_json_report(self) -> None:
         output = io.StringIO()
         with redirect_stdout(output):
-            status = check_budget.main(
-                ["--root", str(self.root), "--json"]
-            )
+            status = check_budget.main(["--root", str(self.root), "--json"])
         report = json.loads(output.getvalue())
         self.assertEqual(0, status)
         self.assertTrue(report["ok"])

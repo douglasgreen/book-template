@@ -455,9 +455,7 @@ def build_appendix_list(
         template = resolve_type(name)
         if template is None:
             known = ", ".join(sorted(APPENDIX_TYPES))
-            raise ValueError(
-                f"unknown appendix type {name!r}; choose from {known}"
-            )
+            raise ValueError(f"unknown appendix type {name!r}; choose from {known}")
         if separator:
             if word_override is not None:
                 raise ValueError(
@@ -467,9 +465,7 @@ def build_appendix_list(
             try:
                 pages = positive_float(page_text)
             except argparse.ArgumentTypeError as exc:
-                raise ValueError(
-                    f"invalid page allowance for {name!r}: {exc}"
-                ) from exc
+                raise ValueError(f"invalid page allowance for {name!r}: {exc}") from exc
             words = words_for_pages(pages, measure)
         elif word_override is not None:
             words = word_override
@@ -529,9 +525,7 @@ def build_back_matter_list(
         template = resolve_back_matter_type(name)
         if template is None:
             known = ", ".join(sorted(BACK_MATTER_TYPES))
-            raise ValueError(
-                f"unknown back-matter type {name!r}; choose from {known}"
-            )
+            raise ValueError(f"unknown back-matter type {name!r}; choose from {known}")
         if template.key in works_lists:
             if seen_works_list is not None:
                 raise ValueError(
@@ -549,9 +543,7 @@ def build_back_matter_list(
             try:
                 pages = positive_float(page_text)
             except argparse.ArgumentTypeError as exc:
-                raise ValueError(
-                    f"invalid page allowance for {name!r}: {exc}"
-                ) from exc
+                raise ValueError(f"invalid page allowance for {name!r}: {exc}") from exc
             words = words_for_pages(pages, measure)
         elif word_override is not None:
             words = word_override
@@ -640,9 +632,7 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
 
     def total_for(chapter_count: int, part_count: int) -> int:
         return (
-            fixed_pages
-            + framing_per_part * part_count
-            + chapter_pages * chapter_count
+            fixed_pages + framing_per_part * part_count + chapter_pages * chapter_count
         )
 
     if args.target_pages is not None:
@@ -655,9 +645,7 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
                     f"--target-pages {args.target_pages:g} is at or below the "
                     f"fixed allowance of {fixed_with_parts} pages"
                 )
-            raw_chapters = (
-                args.target_pages - fixed_with_parts
-            ) / chapter_pages
+            raw_chapters = (args.target_pages - fixed_with_parts) / chapter_pages
             chapters = half_up(raw_chapters)
             parts = args.parts
         else:
@@ -680,9 +668,7 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
                 args.target_pages - fixed_pages - framing_per_part * parts
             ) / chapter_pages
         if chapters < 1:
-            raise ValueError(
-                "the target allows no chapters; lower the fixed allowance"
-            )
+            raise ValueError("the target allows no chapters; lower the fixed allowance")
     else:
         chapters = DEFAULT_CHAPTERS if args.chapters is None else args.chapters
         if chapters < 1:
@@ -695,8 +681,7 @@ def build_estimate(args: argparse.Namespace) -> Estimate:
 
     if chapters < 1 or chapters > MAX_CHAPTERS:
         raise ValueError(
-            f"chapter count {chapters} is outside the supported range "
-            f"1–{MAX_CHAPTERS}"
+            f"chapter count {chapters} is outside the supported range 1–{MAX_CHAPTERS}"
         )
     if parts < 1 or parts > MAX_PARTS:
         raise ValueError(
@@ -795,12 +780,8 @@ def format_types(measure: int) -> str:
 
 def format_text(estimate: Estimate) -> str:
     target = estimate.target
-    chapter_low, chapter_high = page_range(
-        RANGES["chapter_words"], estimate.measure
-    )
-    intro_low, intro_high = page_range(
-        RANGES["introduction_words"], estimate.measure
-    )
+    chapter_low, chapter_high = page_range(RANGES["chapter_words"], estimate.measure)
+    intro_low, intro_high = page_range(RANGES["introduction_words"], estimate.measure)
     lines = [
         "Book sizing estimate",
         "====================",
@@ -935,8 +916,7 @@ def format_markdown(estimate: Estimate) -> str:
     )
     if estimate.appendices:
         detail = ", ".join(
-            f"{appendix.key} ({appendix.pages})"
-            for appendix in estimate.appendices
+            f"{appendix.key} ({appendix.pages})" for appendix in estimate.appendices
         )
         lines.append(
             f"| Appendices | {estimate.appendix_words:,} | "
@@ -1063,29 +1043,20 @@ def build_parser() -> argparse.ArgumentParser:
         "--chapters",
         type=nonnegative_int,
         default=None,
-        help=(
-            f"number of chapters, 1–{MAX_CHAPTERS} "
-            f"(default: {DEFAULT_CHAPTERS})"
-        ),
+        help=(f"number of chapters, 1–{MAX_CHAPTERS} (default: {DEFAULT_CHAPTERS})"),
     )
     parser.add_argument(
         "--parts",
         type=positive_int,
         default=None,
-        help=(
-            "number of body parts, 1–12 (default: about one part per four "
-            "chapters)"
-        ),
+        help=("number of body parts, 1–12 (default: about one part per four chapters)"),
     )
     chapter_group = parser.add_mutually_exclusive_group()
     chapter_group.add_argument(
         "--chapter-pages",
         type=positive_float,
         default=None,
-        help=(
-            "text-page allowance per chapter "
-            f"(default: {DEFAULT_CHAPTER_PAGES:g})"
-        ),
+        help=(f"text-page allowance per chapter (default: {DEFAULT_CHAPTER_PAGES:g})"),
     )
     chapter_group.add_argument(
         "--chapter-words",

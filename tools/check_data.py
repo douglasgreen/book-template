@@ -92,8 +92,7 @@ def known_status(value: str) -> bool:
 
 def is_data_record(directory: Path) -> bool:
     return any(
-        (directory / name).exists()
-        for name in ("contract.md", "ledger.csv")
+        (directory / name).exists() for name in ("contract.md", "ledger.csv")
     ) or bool(list(directory.glob("table-*.csv")))
 
 
@@ -158,9 +157,7 @@ class DataChecker:
         self.issues: list[check_book.Issue] = []
         self.files = 0
 
-    def add(
-        self, level: str, code: str, path: Path, line: int, message: str
-    ) -> None:
+    def add(self, level: str, code: str, path: Path, line: int, message: str) -> None:
         self.issues.append(check_book.Issue(level, code, path, line, message))
 
     def run(self) -> None:
@@ -184,9 +181,7 @@ class DataChecker:
             check_book.unquote(target.partition("#")[0])
             for _, target in check_book.local_links(text)
         }
-        for directory in sorted(
-            path for path in data.iterdir() if path.is_dir()
-        ):
+        for directory in sorted(path for path in data.iterdir() if path.is_dir()):
             if not is_data_record(directory):
                 continue
             prefix = f"data/{directory.name}/"
@@ -199,9 +194,7 @@ class DataChecker:
                     f"data record {directory.name!r} is not listed in status.md",
                 )
 
-    def check_owner(
-        self, owner: Path, ledger: Path, cells: list[Path]
-    ) -> None:
+    def check_owner(self, owner: Path, ledger: Path, cells: list[Path]) -> None:
         for name in ("README.md", "contract.md", "checks.md", "exceptions.md"):
             if not (owner / name).exists():
                 self.add(
@@ -212,9 +205,7 @@ class DataChecker:
                     "data record is missing a required file",
                 )
         if not ledger.exists():
-            self.add(
-                "error", "data-ledger-missing", ledger, 1, "ledger.csv is missing"
-            )
+            self.add("error", "data-ledger-missing", ledger, 1, "ledger.csv is missing")
             return
         if not cells:
             self.add(
@@ -396,9 +387,7 @@ class DataChecker:
             return
         self.check_manuscript(manuscript, ledger_by_table, cell_by_table)
 
-    def check_header(
-        self, path: Path, header: list[str], expected: list[str]
-    ) -> None:
+    def check_header(self, path: Path, header: list[str], expected: list[str]) -> None:
         missing = [field for field in expected if field not in header]
         if missing:
             self.add(
@@ -447,9 +436,7 @@ class DataChecker:
                 )
                 continue
             printed_rows = [
-                row
-                for row in ledger_rows
-                if row.get("status", "").strip() != "reserve"
+                row for row in ledger_rows if row.get("status", "").strip() != "reserve"
             ]
             if len(printed_rows) != len(table.rows):
                 self.add(
@@ -542,9 +529,7 @@ def main(argv: list[str] | None = None) -> int:
                         "errors": len(errors),
                         "warnings": len(warnings),
                     },
-                    "issues": [
-                        issue.as_dict(root) for issue in checker.issues
-                    ],
+                    "issues": [issue.as_dict(root) for issue in checker.issues],
                 },
                 indent=2,
                 ensure_ascii=False,

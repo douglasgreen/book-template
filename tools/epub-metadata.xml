@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  EPUB 3 accessibility metadata for the KDP and wide-distribution EPUBs.
+<!--EPUB 3 accessibility metadata for the KDP and wide-distribution EPUBs.
   Update this file before release. Do not claim accessModeSufficient
   "textual" if a map or figure carries an argument that the alt text and
   surrounding prose do not convey. Reconcile the block with the ACE report
-  and the KDP title-setup accessibility answers.
--->
-<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"
-          xmlns:schema="http://schema.org/">
+  and the KDP title-setup accessibility answers.--><metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:schema="http://schema.org/">
   <meta property="schema:accessMode">textual</meta>
   <meta property="schema:accessMode">visual</meta>
   <meta property="schema:accessModeSufficient">textual</meta>
