@@ -19,7 +19,7 @@
 
     @bottom-center {
         content: counter(page);
-        font-family: 'Georgia', 'Liberation Serif', 'Times New Roman', serif;
+        font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
         font-size: 9.5pt;
         color: #444;
     }
@@ -61,7 +61,7 @@
 
 /* === Base Typography === */
 html {
-    font-family: 'Georgia', 'Liberation Serif', 'Times New Roman', serif;
+    font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
     font-size: 10.5pt; /* Standard book body size (10.5pt–11pt) */
     line-height: 1.4; /* Comfortable reading density */
     color: #111;
@@ -85,7 +85,7 @@ nav#TOC {
 
 /* === Paragraphs === */
 p {
-    margin: 0 0 0.55em 0; /* Slight gap between paragraphs */
+    margin: 0 0 0.55em; /* Slight gap between paragraphs */
     text-align: justify;
     orphans: 3; /* Avoid stray single/double lines at page breaks */
     widows: 3;
@@ -96,34 +96,34 @@ h1,
 h2,
 h3,
 h4 {
-    font-family: 'Helvetica Neue', 'Liberation Sans', 'Arial', sans-serif;
+    font-family: 'Helvetica Neue', 'Liberation Sans', Arial, sans-serif;
     font-weight: 700;
     line-height: 1.2;
     color: #000;
-    page-break-after: avoid; /* Never leave a heading stranded at page bottom */
+    break-after: avoid; /* Never leave a heading stranded at page bottom */
     hyphens: none;
 }
 
 h1 {
     font-size: 20pt;
-    margin: 0 0 0.8em 0;
+    margin: 0 0 0.8em;
     padding-bottom: 0.25em;
     border-bottom: 1px solid #ccc;
-    page-break-before: always; /* Start each chapter on a new page */
+    break-before: page; /* Start each chapter on a new page */
 }
 
 h1:first-of-type {
-    page-break-before: avoid; /* Don't insert a blank page at the very start */
+    break-before: avoid; /* Don't insert a blank page at the very start */
 }
 
 h2 {
     font-size: 14pt;
-    margin: 1.4em 0 0.5em 0;
+    margin: 1.4em 0 0.5em;
 }
 
 h3 {
     font-size: 11.5pt;
-    margin: 1.1em 0 0.4em 0;
+    margin: 1.1em 0 0.4em;
 }
 
 /* === Book Elements (Quotes, Figures, Tables) === */
@@ -145,7 +145,7 @@ img {
 
 figure {
     margin: 1.2em 0;
-    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 figcaption {
@@ -161,7 +161,7 @@ table {
     border-collapse: collapse;
     margin: 1em 0;
     font-size: 9.5pt;
-    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 th,
@@ -180,7 +180,7 @@ pre {
     line-height: 1.35;
     white-space: pre-wrap;
     overflow-wrap: break-word;
-    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 code {
@@ -192,7 +192,7 @@ code {
 .appendix-table table {
     font-size: 8pt;
     line-height: 1.2;
-    page-break-inside: auto;
+    break-inside: auto;
 }
 
 .appendix-table th,
@@ -209,7 +209,7 @@ code {
 }
 
 .appendix-table tr {
-    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 .appendix-table.keep-together table {

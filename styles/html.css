@@ -25,9 +25,9 @@
     --accent: #8a3324;
     --highlight: #fff0b8;
     --serif:
-        'Charis SIL', 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino,
-        'Book Antiqua', Georgia, serif;
-    --sans: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        'Charis SIL', 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', palatino,
+        'Book Antiqua', georgia, serif;
+    --sans: 'Inter', 'Segoe UI', 'Helvetica Neue', arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -63,7 +63,7 @@ body {
     font-family: var(--serif);
     font-size: 1.125rem;
     line-height: 1.65;
-    text-rendering: optimizeLegibility;
+    text-rendering: optimizelegibility;
     font-kerning: normal;
 }
 
@@ -425,7 +425,7 @@ table p {
 
 /* On wide screens, let reference tables use more width than the prose
    measure without moving the reading column. */
-@media screen and (min-width: 72rem) {
+@media screen and (width >= 72rem) {
     table {
         width: calc(100% + 8rem);
         margin-left: -4rem;
@@ -553,7 +553,7 @@ hr {
 
 /* ---------- Narrow screens ---------- */
 
-@media screen and (max-width: 44rem) {
+@media screen and (width <= 44rem) {
     body {
         padding: 1.5rem 1rem 4rem;
         font-size: 1.05rem;
@@ -605,19 +605,19 @@ hr {
 
 @media print {
     :root {
-        --bg: #ffffff;
-        --text: #000000;
-        --muted: #333333;
-        --rule: #999999;
+        --bg: #fff;
+        --text: #000;
+        --muted: #333;
+        --rule: #999;
         --soft: #f2f2f2;
         --hover: #f2f2f2;
-        --accent: #000000;
+        --accent: #000;
         --highlight: #fff0b8;
     }
 
     html,
     body {
-        background: #ffffff;
+        background: #fff;
     }
 
     body {
@@ -673,12 +673,12 @@ hr {
     }
 
     a {
-        color: #000000;
+        color: #000;
         text-decoration: none;
     }
 
     .footnotes {
-        border-top: 1px solid #000000;
+        border-top: 1px solid #000;
         font-size: 9pt;
     }
 
